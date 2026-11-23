@@ -65,6 +65,24 @@ from storage.review_log import ReviewHistoryEntry, ReviewLog
 
 log = logging.getLogger("secflow.service")
 HISTOGRAM_BINS = 20
+QUIET_HOUR_FLOOR = 0.1  # a nearly empty hour advances at most 10x the average gap
+
+
+def hourly_gaps(request_ts: list[int]) -> tuple[float, ...]:
+    """Simulated seconds between requests for each UTC hour, matching the history's pace and rhythm.
+
+    The average gap is the history span divided by its request count (about 14 minutes for the demo:
+    100 requests a day). Busy hours get shorter gaps and quiet hours longer ones, so streamed traffic
+    keeps the same daily shape and per-account velocity as the baseline it is compared against.
+    """
+    if len(request_ts) < 2:
+        return (60.0,) * 24
+    mean_gap = (max(request_ts) - min(request_ts)) / (len(request_ts) - 1)
+    counts = [0] * 24
+    for ts in request_ts:
+        counts[(ts // 3_600) % 24] += 1
+    mean_count = len(request_ts) / 24
+    return tuple(mean_gap * mean_count / max(c, QUIET_HOUR_FLOOR * mean_count) for c in counts)
 
 
 @dataclass(frozen=True)
@@ -124,6 +142,7 @@ class SecFlowService:
         self._sim_epoch = last_ts + 3_600
         self._wall_epoch = time.monotonic()
         self._last_ts = self._sim_epoch
+        self._hour_gap = hourly_gaps([r.ts for r in self.dataset.requests])
         self._sim_counter = 0
         self._graph = ClusterGraphBuilder(self.bundle.dbscan) if self.bundle else None
         self.startup_seconds = round(time.perf_counter() - started, 2)
@@ -211,6 +230,10 @@ class SecFlowService:
     def simulation_now(self) -> int:
         return int(self._sim_epoch + (time.monotonic() - self._wall_epoch))
 
+    def stream_gap(self) -> float:
+        """How far one streamed request moves the simulation clock at the current simulated hour."""
+        return self._hour_gap[(self.simulation_now() // 3_600) % 24]
+
     def party(self, party_id: str) -> PartyRef:
         account = self.accounts.get(party_id)
         if account:
@@ -244,7 +267,15 @@ class SecFlowService:
     # ------------------------------------------------------------------
     # simulations
     # ------------------------------------------------------------------
-    def simulate(self, payload: SimulationRequest, producer: str = "manual") -> tuple[AssessmentDetail, bool]:
+    def simulate(
+        self, payload: SimulationRequest, producer: str = "manual", advance_seconds: float = 0.0
+    ) -> tuple[AssessmentDetail, bool]:
+        """Assess one simulated request.
+
+        `advance_seconds` moves the simulation clock forward before the request is stamped. The live
+        stream uses it to run at the history's pace; manual simulator requests keep real time. An
+        idempotent replay does not advance the clock again.
+        """
         if payload.sender_id not in self.accounts:
             raise NotFoundError(f"Unknown sender {payload.sender_id}")
         if payload.recipient_id and payload.recipient_id not in self.accounts and payload.recipient_id not in self.counterparties:
@@ -252,12 +283,14 @@ class SecFlowService:
         if payload.recipient_id == payload.sender_id:
             raise ConflictError("Sender and recipient must differ")
         record, replay = self.state.submit_once(
-            payload.request_id, _fingerprint(payload), lambda: self._assess_and_commit(payload, producer)
+            payload.request_id, _fingerprint(payload), lambda: self._assess_and_commit(payload, producer, advance_seconds)
         )
         return self._detail(record, replay), replay
 
-    def _assess_and_commit(self, payload: SimulationRequest, producer: str) -> AssessmentRecord:
+    def _assess_and_commit(self, payload: SimulationRequest, producer: str, advance_seconds: float = 0.0) -> AssessmentRecord:
         """Runs under the state lock: append session events, assess once, commit the attempt."""
+        if advance_seconds > 0:
+            self._sim_epoch += advance_seconds
         history = self.state.history
         self._sim_counter += 1
         suffix = f"{self._sim_counter:06d}"

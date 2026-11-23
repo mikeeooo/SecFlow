@@ -170,9 +170,10 @@ class StreamController:
             if not self.running:
                 break
             payload, token = self.generator.next_payload()
+            advance = self.advance_for(token)
             payload = self._resolve_burst(payload, token)
             try:
-                detail, _ = await asyncio.to_thread(self.service.simulate, payload, "stream")
+                detail, _ = await asyncio.to_thread(self.service.simulate, payload, "stream", advance)
                 if token is not None:
                     self._burst_recipients.setdefault(token, detail.recipient.id)
                 self.produced += 1
@@ -183,6 +184,17 @@ class StreamController:
                 log.warning("Stream submission failed: %s", self.last_error)
         self.last_tick_at = utc_now_iso()
         return committed
+
+    def advance_for(self, token: str | None) -> float:
+        """Simulated seconds to move the clock before this request.
+
+        Each new request follows the demo history's pace (see `SecFlowService.stream_gap`), so an
+        account's velocity looks like its baseline. Follow-up items of a burst stay back-to-back:
+        a rapid burst is the scenario being simulated, so stretching it out would hide it.
+        """
+        if token is not None and token in self._burst_recipients:
+            return 0.0
+        return self.service.stream_gap()
 
     def _resolve_burst(self, payload: SimulationRequest, token: str | None) -> SimulationRequest:
         """Later items of a burst pay the beneficiary created by the first item."""
