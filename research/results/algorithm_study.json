@@ -1,0 +1,798 @@
+{
+  "protocol": "Algorithm study: ablation, weight search, LOF diagnosis and a graded DBSCAN score.\n\nRead-only research on the frozen model bundle. Nothing in the running app changes.\n\nProtocol (same discipline as `ml.training` / `ml.evaluation`):\n* every choice (thresholds, weights, LOF variant) is made on VALIDATION (days 71-80);\n* TEST (days 81-100) is only used to report the configuration chosen on validation;\n* the decision path is model + rules only (no confirmed-evidence channel), exactly like the\n  operating-point search, so differences come from the algorithms alone.",
+  "components": {
+    "isolation_forest": {
+      "validation_ap": 0.29939709081288235,
+      "test_ap": 0.24327068368826413,
+      "test_roc_auc": 0.927379797979798
+    },
+    "lof": {
+      "validation_ap": 0.024832908284292344,
+      "test_ap": 0.012005631961758372,
+      "test_roc_auc": 0.5584825757575758
+    },
+    "dbscan": {
+      "validation_ap": 0.01940963455149502,
+      "test_ap": 0.03755029784065525,
+      "test_roc_auc": 0.7009343434343435
+    },
+    "dbscan_graded": {
+      "validation_ap": 0.06161213246684928,
+      "test_ap": 0.11110618385967017,
+      "test_roc_auc": 0.8123614898989899
+    },
+    "rules": {
+      "validation_ap": 0.41711254442128587,
+      "test_ap": 0.49552721949769263,
+      "test_roc_auc": 0.9667434343434343
+    }
+  },
+  "ablation": [
+    {
+      "config": "current (0.35/0.25/0.10/0.30)",
+      "weights": {
+        "isolation_forest": 0.35,
+        "lof": 0.25,
+        "dbscan": 0.1,
+        "rules": 0.3
+      },
+      "verify_threshold": 61.0,
+      "block_threshold": 97.0,
+      "goals_met_on_validation": true,
+      "validation_recall_verify_or_block": 0.68,
+      "validation_verify_rate": 0.0494,
+      "test_recall_verify_or_block": 0.655,
+      "test_precision_verify_or_block": 0.11293103448275862,
+      "test_verify_rate": 0.05785,
+      "test_blocks": 3,
+      "test_false_blocks": 0,
+      "validation_ap": 0.2873272981556727,
+      "test_ap": 0.342721994684357,
+      "test_roc_auc": 0.8922954545454546,
+      "validation_recall_at_5pct": 0.69,
+      "test_recall_at_5pct": 0.62
+    },
+    {
+      "config": "only isolation_forest",
+      "weights": {
+        "isolation_forest": 1.0,
+        "lof": 0.0,
+        "dbscan": 0.0,
+        "rules": 0.0
+      },
+      "verify_threshold": 30.0,
+      "block_threshold": 98.0,
+      "goals_met_on_validation": false,
+      "validation_recall_verify_or_block": 1.0,
+      "validation_verify_rate": 0.7116,
+      "test_recall_verify_or_block": 1.0,
+      "test_precision_verify_or_block": 0.013638843426077468,
+      "test_verify_rate": 0.7286,
+      "test_blocks": 92,
+      "test_false_blocks": 22,
+      "validation_ap": 0.29939709081288235,
+      "test_ap": 0.24327068368826413,
+      "test_roc_auc": 0.927379797979798,
+      "validation_recall_at_5pct": 0.68,
+      "test_recall_at_5pct": 0.635
+    },
+    {
+      "config": "only lof",
+      "weights": {
+        "isolation_forest": 0.0,
+        "lof": 1.0,
+        "dbscan": 0.0,
+        "rules": 0.0
+      },
+      "verify_threshold": 30.0,
+      "block_threshold": 98.0,
+      "goals_met_on_validation": false,
+      "validation_recall_verify_or_block": 0.86,
+      "validation_verify_rate": 0.6921,
+      "test_recall_verify_or_block": 0.755,
+      "test_precision_verify_or_block": 0.010353102502571135,
+      "test_verify_rate": 0.72905,
+      "test_blocks": 4,
+      "test_false_blocks": 0,
+      "validation_ap": 0.024832908284292344,
+      "test_ap": 0.012005631961758372,
+      "test_roc_auc": 0.5584825757575758,
+      "validation_recall_at_5pct": 0.21,
+      "test_recall_at_5pct": 0.035
+    },
+    {
+      "config": "only dbscan",
+      "weights": {
+        "isolation_forest": 0.0,
+        "lof": 0.0,
+        "dbscan": 1.0,
+        "rules": 0.0
+      },
+      "verify_threshold": 30.0,
+      "block_threshold": 45.0,
+      "goals_met_on_validation": false,
+      "validation_recall_verify_or_block": 0.27,
+      "validation_verify_rate": 0.0572,
+      "test_recall_verify_or_block": 0.465,
+      "test_precision_verify_or_block": 0.06868537666174299,
+      "test_verify_rate": 0.0643,
+      "test_blocks": 68,
+      "test_false_blocks": 10,
+      "validation_ap": 0.01940963455149502,
+      "test_ap": 0.03755029784065525,
+      "test_roc_auc": 0.7009343434343435,
+      "validation_recall_at_5pct": 0.23,
+      "test_recall_at_5pct": 0.39
+    },
+    {
+      "config": "only rules",
+      "weights": {
+        "isolation_forest": 0.0,
+        "lof": 0.0,
+        "dbscan": 0.0,
+        "rules": 1.0
+      },
+      "verify_threshold": 31.0,
+      "block_threshold": 96.0,
+      "goals_met_on_validation": true,
+      "validation_recall_verify_or_block": 0.67,
+      "validation_verify_rate": 0.0232,
+      "test_recall_verify_or_block": 0.63,
+      "test_precision_verify_or_block": 0.2475442043222004,
+      "test_verify_rate": 0.02455,
+      "test_blocks": 18,
+      "test_false_blocks": 0,
+      "validation_ap": 0.4156000484784102,
+      "test_ap": 0.4927747729654489,
+      "test_roc_auc": 0.9666209595959595,
+      "validation_recall_at_5pct": 0.82,
+      "test_recall_at_5pct": 0.745
+    },
+    {
+      "config": "without isolation_forest",
+      "weights": {
+        "isolation_forest": 0.0,
+        "lof": 0.385,
+        "dbscan": 0.154,
+        "rules": 0.462
+      },
+      "verify_threshold": 48.0,
+      "block_threshold": 96.0,
+      "goals_met_on_validation": true,
+      "validation_recall_verify_or_block": 0.59,
+      "validation_verify_rate": 0.045,
+      "test_recall_verify_or_block": 0.59,
+      "test_precision_verify_or_block": 0.11163670766319773,
+      "test_verify_rate": 0.0527,
+      "test_blocks": 3,
+      "test_false_blocks": 0,
+      "validation_ap": 0.2494191038494322,
+      "test_ap": 0.3191584506953952,
+      "test_roc_auc": 0.8256207070707071,
+      "validation_recall_at_5pct": 0.59,
+      "test_recall_at_5pct": 0.585
+    },
+    {
+      "config": "without lof",
+      "weights": {
+        "isolation_forest": 0.467,
+        "lof": 0.0,
+        "dbscan": 0.133,
+        "rules": 0.4
+      },
+      "verify_threshold": 58.0,
+      "block_threshold": 98.0,
+      "goals_met_on_validation": true,
+      "validation_recall_verify_or_block": 0.66,
+      "validation_verify_rate": 0.0415,
+      "test_recall_verify_or_block": 0.665,
+      "test_precision_verify_or_block": 0.15721040189125296,
+      "test_verify_rate": 0.04135,
+      "test_blocks": 19,
+      "test_false_blocks": 0,
+      "validation_ap": 0.3639054741122813,
+      "test_ap": 0.4856806247297032,
+      "test_roc_auc": 0.9420564393939395,
+      "validation_recall_at_5pct": 0.66,
+      "test_recall_at_5pct": 0.72
+    },
+    {
+      "config": "without dbscan",
+      "weights": {
+        "isolation_forest": 0.389,
+        "lof": 0.278,
+        "dbscan": 0.0,
+        "rules": 0.333
+      },
+      "verify_threshold": 64.0,
+      "block_threshold": 97.0,
+      "goals_met_on_validation": true,
+      "validation_recall_verify_or_block": 0.76,
+      "validation_verify_rate": 0.0466,
+      "test_recall_verify_or_block": 0.64,
+      "test_precision_verify_or_block": 0.0975609756097561,
+      "test_verify_rate": 0.06545,
+      "test_blocks": 3,
+      "test_false_blocks": 0,
+      "validation_ap": 0.3442403798072818,
+      "test_ap": 0.37020157335693776,
+      "test_roc_auc": 0.8923055555555556,
+      "validation_recall_at_5pct": 0.78,
+      "test_recall_at_5pct": 0.61
+    },
+    {
+      "config": "without rules",
+      "weights": {
+        "isolation_forest": 0.5,
+        "lof": 0.357,
+        "dbscan": 0.143,
+        "rules": 0.0
+      },
+      "verify_threshold": 30.0,
+      "block_threshold": 96.0,
+      "goals_met_on_validation": false,
+      "validation_recall_verify_or_block": 1.0,
+      "validation_verify_rate": 0.7083,
+      "test_recall_verify_or_block": 0.98,
+      "test_precision_verify_or_block": 0.013420980553273076,
+      "test_verify_rate": 0.7294,
+      "test_blocks": 16,
+      "test_false_blocks": 5,
+      "validation_ap": 0.05885801958391439,
+      "test_ap": 0.050647051451782776,
+      "test_roc_auc": 0.8247042929292929,
+      "validation_recall_at_5pct": 0.36,
+      "test_recall_at_5pct": 0.32
+    },
+    {
+      "config": "models only (no rules)",
+      "weights": {
+        "isolation_forest": 0.5,
+        "lof": 0.357,
+        "dbscan": 0.143,
+        "rules": 0.0
+      },
+      "verify_threshold": 30.0,
+      "block_threshold": 96.0,
+      "goals_met_on_validation": false,
+      "validation_recall_verify_or_block": 1.0,
+      "validation_verify_rate": 0.7083,
+      "test_recall_verify_or_block": 0.98,
+      "test_precision_verify_or_block": 0.013420980553273076,
+      "test_verify_rate": 0.7294,
+      "test_blocks": 16,
+      "test_false_blocks": 5,
+      "validation_ap": 0.05885801958391439,
+      "test_ap": 0.050647051451782776,
+      "test_roc_auc": 0.8247042929292929,
+      "validation_recall_at_5pct": 0.36,
+      "test_recall_at_5pct": 0.32
+    },
+    {
+      "config": "IF + rules",
+      "weights": {
+        "isolation_forest": 0.538,
+        "lof": 0.0,
+        "dbscan": 0.0,
+        "rules": 0.462
+      },
+      "verify_threshold": 56.0,
+      "block_threshold": 98.0,
+      "goals_met_on_validation": true,
+      "validation_recall_verify_or_block": 0.78,
+      "validation_verify_rate": 0.0493,
+      "test_recall_verify_or_block": 0.73,
+      "test_precision_verify_or_block": 0.14271749755620725,
+      "test_verify_rate": 0.05025,
+      "test_blocks": 18,
+      "test_false_blocks": 0,
+      "validation_ap": 0.4500494442476614,
+      "test_ap": 0.5179596343420911,
+      "test_roc_auc": 0.9473446969696969,
+      "validation_recall_at_5pct": 0.78,
+      "test_recall_at_5pct": 0.725
+    }
+  ],
+  "weight_search": {
+    "candidates": 1771,
+    "objective": "validation fraud recall with at most 5% of traffic flagged; tie-break validation AP",
+    "top10": [
+      {
+        "validation_recall_at_5pct": 0.82,
+        "validation_ap": 0.44581747272436406,
+        "weights": {
+          "isolation_forest": 0.35,
+          "lof": 0.0,
+          "dbscan": 0.0,
+          "rules": 0.65
+        }
+      },
+      {
+        "validation_recall_at_5pct": 0.82,
+        "validation_ap": 0.44473529034488046,
+        "weights": {
+          "isolation_forest": 0.05,
+          "lof": 0.0,
+          "dbscan": 0.0,
+          "rules": 0.95
+        }
+      },
+      {
+        "validation_recall_at_5pct": 0.82,
+        "validation_ap": 0.4447094459886454,
+        "weights": {
+          "isolation_forest": 0.1,
+          "lof": 0.0,
+          "dbscan": 0.0,
+          "rules": 0.9
+        }
+      },
+      {
+        "validation_recall_at_5pct": 0.82,
+        "validation_ap": 0.4444230844435078,
+        "weights": {
+          "isolation_forest": 0.15,
+          "lof": 0.0,
+          "dbscan": 0.0,
+          "rules": 0.85
+        }
+      },
+      {
+        "validation_recall_at_5pct": 0.82,
+        "validation_ap": 0.44366793135111826,
+        "weights": {
+          "isolation_forest": 0.3,
+          "lof": 0.0,
+          "dbscan": 0.0,
+          "rules": 0.7
+        }
+      },
+      {
+        "validation_recall_at_5pct": 0.82,
+        "validation_ap": 0.44351321810511285,
+        "weights": {
+          "isolation_forest": 0.2,
+          "lof": 0.0,
+          "dbscan": 0.0,
+          "rules": 0.8
+        }
+      },
+      {
+        "validation_recall_at_5pct": 0.82,
+        "validation_ap": 0.44343010683542616,
+        "weights": {
+          "isolation_forest": 0.25,
+          "lof": 0.0,
+          "dbscan": 0.0,
+          "rules": 0.75
+        }
+      },
+      {
+        "validation_recall_at_5pct": 0.82,
+        "validation_ap": 0.44250490042678653,
+        "weights": {
+          "isolation_forest": 0.15,
+          "lof": 0.05,
+          "dbscan": 0.0,
+          "rules": 0.8
+        }
+      },
+      {
+        "validation_recall_at_5pct": 0.82,
+        "validation_ap": 0.44229509929068733,
+        "weights": {
+          "isolation_forest": 0.1,
+          "lof": 0.05,
+          "dbscan": 0.0,
+          "rules": 0.85
+        }
+      },
+      {
+        "validation_recall_at_5pct": 0.82,
+        "validation_ap": 0.44204792795920533,
+        "weights": {
+          "isolation_forest": 0.2,
+          "lof": 0.05,
+          "dbscan": 0.0,
+          "rules": 0.75
+        }
+      }
+    ],
+    "robust_top20_average": {
+      "isolation_forest": 0.17,
+      "lof": 0.03,
+      "dbscan": 0.0,
+      "rules": 0.8
+    }
+  },
+  "optimised": [
+    {
+      "config": "optimised weights (top-20 average)",
+      "weights": {
+        "isolation_forest": 0.17,
+        "lof": 0.03,
+        "dbscan": 0.0,
+        "rules": 0.8
+      },
+      "verify_threshold": 30.0,
+      "block_threshold": 96.0,
+      "goals_met_on_validation": true,
+      "validation_recall_verify_or_block": 0.82,
+      "validation_verify_rate": 0.0449,
+      "test_recall_verify_or_block": 0.74,
+      "test_precision_verify_or_block": 0.1615720524017467,
+      "test_verify_rate": 0.0449,
+      "test_blocks": 18,
+      "test_false_blocks": 0,
+      "validation_ap": 0.4434470463379686,
+      "test_ap": 0.5103059583123348,
+      "test_roc_auc": 0.9545340909090909,
+      "validation_recall_at_5pct": 0.82,
+      "test_recall_at_5pct": 0.745
+    },
+    {
+      "config": "best single grid point",
+      "weights": {
+        "isolation_forest": 0.35,
+        "lof": 0.0,
+        "dbscan": 0.0,
+        "rules": 0.65
+      },
+      "verify_threshold": 41.0,
+      "block_threshold": 97.0,
+      "goals_met_on_validation": true,
+      "validation_recall_verify_or_block": 0.82,
+      "validation_verify_rate": 0.0486,
+      "test_recall_verify_or_block": 0.745,
+      "test_precision_verify_or_block": 0.1503531786074672,
+      "test_verify_rate": 0.04865,
+      "test_blocks": 18,
+      "test_false_blocks": 0,
+      "validation_ap": 0.44581747272436406,
+      "test_ap": 0.5154525209458247,
+      "test_roc_auc": 0.9528002525252526,
+      "validation_recall_at_5pct": 0.82,
+      "test_recall_at_5pct": 0.745
+    },
+    {
+      "config": "current weights + graded DBSCAN",
+      "weights": {
+        "isolation_forest": 0.35,
+        "lof": 0.25,
+        "dbscan": 0.1,
+        "rules": 0.3
+      },
+      "verify_threshold": 66.0,
+      "block_threshold": 97.0,
+      "goals_met_on_validation": true,
+      "validation_recall_verify_or_block": 0.75,
+      "validation_verify_rate": 0.0453,
+      "test_recall_verify_or_block": 0.64,
+      "test_precision_verify_or_block": 0.11398040961709706,
+      "test_verify_rate": 0.056,
+      "test_blocks": 3,
+      "test_false_blocks": 0,
+      "validation_ap": 0.35324241620156044,
+      "test_ap": 0.378373791264792,
+      "test_roc_auc": 0.8944362373737373,
+      "validation_recall_at_5pct": 0.76,
+      "test_recall_at_5pct": 0.63
+    }
+  ],
+  "lof_diagnosis": {
+    "validation_base_rate": 0.01,
+    "note": "AP equal to the base rate means no better than random ordering.",
+    "univariate_feature_ap": [
+      {
+        "feature": "amount_zscore_30d",
+        "validation_ap": 0.17361694222313584,
+        "direction": "high"
+      },
+      {
+        "feature": "log_amount_to_prior_max_30d",
+        "validation_ap": 0.13624674257693953,
+        "direction": "high"
+      },
+      {
+        "feature": "log_recipient_history_days",
+        "validation_ap": 0.12309661001225651,
+        "direction": "low"
+      },
+      {
+        "feature": "log_device_age_hours",
+        "validation_ap": 0.12294790733511869,
+        "direction": "low"
+      },
+      {
+        "feature": "new_recipient",
+        "validation_ap": 0.11764705882352941,
+        "direction": "high"
+      },
+      {
+        "feature": "hour_deviation",
+        "validation_ap": 0.040208104546987436,
+        "direction": "high"
+      },
+      {
+        "feature": "velocity_ratio_24h",
+        "validation_ap": 0.03547590883001034,
+        "direction": "high"
+      },
+      {
+        "feature": "log_requests_30d",
+        "validation_ap": 0.02399298006107843,
+        "direction": "low"
+      },
+      {
+        "feature": "log_incoming_24h",
+        "validation_ap": 0.023489925643143353,
+        "direction": "high"
+      },
+      {
+        "feature": "requests_1h",
+        "validation_ap": 0.019999295542351834,
+        "direction": "high"
+      },
+      {
+        "feature": "recipient_senders_24h",
+        "validation_ap": 0.019643289469875248,
+        "direction": "low"
+      },
+      {
+        "feature": "log_amount",
+        "validation_ap": 0.017573502742773035,
+        "direction": "high"
+      },
+      {
+        "feature": "auth_failures_24h",
+        "validation_ap": 0.016516836942407364,
+        "direction": "high"
+      },
+      {
+        "feature": "log_account_age_days",
+        "validation_ap": 0.016239755068751867,
+        "direction": "low"
+      },
+      {
+        "feature": "log_hours_since_last_request",
+        "validation_ap": 0.015637018269142027,
+        "direction": "low"
+      },
+      {
+        "feature": "unique_recipients_24h",
+        "validation_ap": 0.012609428956260825,
+        "direction": "low"
+      },
+      {
+        "feature": "requests_24h",
+        "validation_ap": 0.01238032524832029,
+        "direction": "low"
+      },
+      {
+        "feature": "weak_auth",
+        "validation_ap": 0.011256841095500533,
+        "direction": "high"
+      },
+      {
+        "feature": "log_sum_24h",
+        "validation_ap": 0.011173070130440225,
+        "direction": "low"
+      },
+      {
+        "feature": "foreign_ip",
+        "validation_ap": 0.010062390729823133,
+        "direction": "low"
+      }
+    ],
+    "variants": [
+      {
+        "variant": "all 20 payment features (current)",
+        "features": 20,
+        "n_neighbors": 50,
+        "validation_ap": 0.02487269901443159,
+        "seconds": 1.5
+      },
+      {
+        "variant": "all 20 payment features (current)",
+        "features": 20,
+        "n_neighbors": 200,
+        "validation_ap": 0.056644526246993336,
+        "seconds": 2.5
+      },
+      {
+        "variant": "top-6 most informative features",
+        "features": 6,
+        "n_neighbors": 50,
+        "validation_ap": 0.008886198807683356,
+        "seconds": 0.5
+      },
+      {
+        "variant": "top-6 most informative features",
+        "features": 6,
+        "n_neighbors": 200,
+        "validation_ap": 0.020249826477657624,
+        "seconds": 1.1
+      },
+      {
+        "variant": "8 behavioural deviation features",
+        "features": 8,
+        "n_neighbors": 50,
+        "validation_ap": 0.03541453188424306,
+        "seconds": 0.9
+      },
+      {
+        "variant": "8 behavioural deviation features",
+        "features": 8,
+        "n_neighbors": 200,
+        "validation_ap": 0.09529733802815939,
+        "seconds": 1.7
+      },
+      {
+        "variant": "8 behavioural deviation features",
+        "features": 8,
+        "n_neighbors": 500,
+        "validation_ap": 0.12707567418770085,
+        "seconds": 3.4
+      },
+      {
+        "variant": "8 behavioural deviation features",
+        "features": 8,
+        "n_neighbors": 1000,
+        "validation_ap": 0.060264585359082204,
+        "seconds": 6.3
+      },
+      {
+        "variant": "all 20 payment features (current)",
+        "features": 20,
+        "n_neighbors": 500,
+        "validation_ap": 0.0857653022720355,
+        "seconds": 4.2
+      },
+      {
+        "variant": "all 20 payment features (current)",
+        "features": 20,
+        "n_neighbors": 1000,
+        "validation_ap": 0.09378593232664463,
+        "seconds": 6.6
+      },
+      {
+        "variant": "8 account-context features (24h profile)",
+        "features": 8,
+        "n_neighbors": 50,
+        "validation_ap": 0.014377793491326493,
+        "seconds": 0.8
+      }
+    ]
+  },
+  "improved_components": {
+    "lof_variant": {
+      "variant": "8 behavioural deviation features",
+      "features": 8,
+      "n_neighbors": 500,
+      "validation_ap": 0.12707567418770085,
+      "seconds": 3.4
+    },
+    "components": {
+      "lof": {
+        "validation_ap": 0.12809078516358535,
+        "test_ap": 0.13563924485114578,
+        "test_roc_auc": 0.7500632575757575
+      },
+      "dbscan": {
+        "validation_ap": 0.06161213246684928,
+        "test_ap": 0.11110618385967017,
+        "test_roc_auc": 0.8123614898989899
+      }
+    },
+    "weights_free": {
+      "isolation_forest": 0.2,
+      "lof": 0.03,
+      "dbscan": 0.02,
+      "rules": 0.76
+    },
+    "weights_all_three_algorithms_at_least_0.10": {
+      "isolation_forest": 0.24,
+      "lof": 0.11,
+      "dbscan": 0.13,
+      "rules": 0.53
+    },
+    "results": [
+      {
+        "config": "improved LOF+DBSCAN, current weights",
+        "weights": {
+          "isolation_forest": 0.35,
+          "lof": 0.25,
+          "dbscan": 0.1,
+          "rules": 0.3
+        },
+        "verify_threshold": 66.0,
+        "block_threshold": 97.0,
+        "goals_met_on_validation": true,
+        "validation_recall_verify_or_block": 0.71,
+        "validation_verify_rate": 0.0458,
+        "test_recall_verify_or_block": 0.675,
+        "test_precision_verify_or_block": 0.14240506329113925,
+        "test_verify_rate": 0.04615,
+        "test_blocks": 25,
+        "test_false_blocks": 0,
+        "validation_ap": 0.4680114918999045,
+        "test_ap": 0.5116412841131369,
+        "test_roc_auc": 0.9027895202020202,
+        "validation_recall_at_5pct": 0.71,
+        "test_recall_at_5pct": 0.675
+      },
+      {
+        "config": "improved LOF+DBSCAN, optimised weights",
+        "weights": {
+          "isolation_forest": 0.198,
+          "lof": 0.03,
+          "dbscan": 0.02,
+          "rules": 0.752
+        },
+        "verify_threshold": 34.0,
+        "block_threshold": 95.0,
+        "goals_met_on_validation": true,
+        "validation_recall_verify_or_block": 0.8,
+        "validation_verify_rate": 0.0442,
+        "test_recall_verify_or_block": 0.735,
+        "test_precision_verify_or_block": 0.1674259681093394,
+        "test_verify_rate": 0.04255,
+        "test_blocks": 27,
+        "test_false_blocks": 1,
+        "validation_ap": 0.4546122013825553,
+        "test_ap": 0.5174596291881876,
+        "test_roc_auc": 0.9530440656565656,
+        "validation_recall_at_5pct": 0.81,
+        "test_recall_at_5pct": 0.745
+      },
+      {
+        "config": "improved, each algorithm >= 0.10",
+        "weights": {
+          "isolation_forest": 0.238,
+          "lof": 0.109,
+          "dbscan": 0.129,
+          "rules": 0.525
+        },
+        "verify_threshold": 50.0,
+        "block_threshold": 95.0,
+        "goals_met_on_validation": true,
+        "validation_recall_verify_or_block": 0.74,
+        "validation_verify_rate": 0.043,
+        "test_recall_verify_or_block": 0.71,
+        "test_precision_verify_or_block": 0.16765053128689492,
+        "test_verify_rate": 0.04105,
+        "test_blocks": 26,
+        "test_false_blocks": 0,
+        "validation_ap": 0.45557226862690886,
+        "test_ap": 0.5174346350104044,
+        "test_roc_auc": 0.925915909090909,
+        "validation_recall_at_5pct": 0.74,
+        "test_recall_at_5pct": 0.72
+      }
+    ]
+  },
+  "per_scenario_test_recall": {
+    "current": {
+      "account_takeover": 0.75,
+      "coordinated": 0.925,
+      "mule_flow": 0.775,
+      "social_engineering": 0.175,
+      "velocity": 0.65
+    },
+    "optimised": {
+      "account_takeover": 0.725,
+      "coordinated": 0.975,
+      "mule_flow": 0.9,
+      "social_engineering": 0.4,
+      "velocity": 0.7
+    },
+    "improved, each algorithm >= 0.10": {
+      "account_takeover": 0.725,
+      "coordinated": 0.975,
+      "mule_flow": 0.9,
+      "social_engineering": 0.275,
+      "velocity": 0.675
+    }
+  },
+  "runtime_seconds": 46.8
+}
