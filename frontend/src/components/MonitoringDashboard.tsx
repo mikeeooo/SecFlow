@@ -101,7 +101,7 @@ export function MonitoringDashboard() {
                 { to: 0.12, color: "var(--sf-verify)" },
                 { to: 0.2, color: "var(--sf-block)" },
               ]}
-              caption="training noise ≈ 6.7%"
+              caption="training noise ≈ 6.9%"
             />
           </Panel>
           <Panel title="Preventive blocks" className="md:col-span-2">
@@ -122,10 +122,11 @@ export function MonitoringDashboard() {
           <Panel title="Model scores · mean per bucket" className="col-span-2 md:col-span-6 xl:col-span-7">
             <TimeSeries
               title="Mean component scores"
-              points={pick(data.series, ["mean_isolation_forest", "mean_lof", "mean_rules"])}
+              points={pick(data.series, ["mean_isolation_forest", "mean_lof", "mean_dbscan", "mean_rules"])}
               series={[
                 { key: "mean_isolation_forest", label: "Isolation Forest", color: "var(--sf-if)", fill: true },
                 { key: "mean_lof", label: "Local Outlier Factor", color: "var(--sf-lof)" },
+                { key: "mean_dbscan", label: "DBSCAN context", color: "var(--sf-dbscan)" },
                 { key: "mean_rules", label: "Behaviour rules", color: "var(--sf-rules)" },
               ]}
               yMax={1}

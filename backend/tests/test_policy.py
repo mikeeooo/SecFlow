@@ -45,7 +45,7 @@ def evidence(**changes) -> SecurityEvidence:
 
 def test_risk_is_the_weighted_sum_of_the_components(policy) -> None:
     breakdown = combine_scores({"isolation_forest": 0.8, "lof": 0.4, "dbscan": 1.0, "rules": 0.5}, policy.weights)
-    assert breakdown.total == pytest.approx(100 * (0.65 * 0.8 + 0.05 * 0.4 + 0.0 * 1.0 + 0.30 * 0.5))
+    assert breakdown.total == pytest.approx(100 * (0.40 * 0.8 + 0.05 * 0.4 + 0.05 * 1.0 + 0.50 * 0.5))
     assert sum(breakdown.contributions.values()) == pytest.approx(breakdown.total)
 
 

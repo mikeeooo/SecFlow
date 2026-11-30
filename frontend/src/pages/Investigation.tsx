@@ -3,12 +3,14 @@ import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router";
 import { ApiError } from "../api/client";
 import { useInvestigation, useReview } from "../api/hooks";
-import type { AssessmentDetail, Investigation, TimelineEntry } from "../api/types";
+import type { AssessmentDetail, ComponentKey, Investigation, TimelineEntry } from "../api/types";
 import { DecisionBadge, LABEL_STYLE } from "../components/DecisionBadge";
 import { RiskComposition } from "../components/RiskComposition";
 import { ErrorState, LoadingState, errorMessage } from "../components/States";
 import { Button, Card, CardHeader, Chip, Field, KeyValue, PageHeader, Segmented, cx, inputClass } from "../components/ui";
 import { FAMILY_TEXT, LABEL_HINT, OUTCOME_TEXT, SOURCE_TEXT, formatDateTime, formatInt, formatMoney, formatPercent, formatScore, humanize, formatScheme } from "../lib/format";
+
+const FORMULA_NAMES: Record<ComponentKey, string> = { isolation_forest: "IF", lof: "LOF", dbscan: "DBSCAN", rules: "rules" };
 
 export function InvestigationPage() {
   const { requestId = "" } = useParams();
@@ -136,7 +138,7 @@ function ScoreMeaning({ a }: { a: AssessmentDetail }) {
         <div className="rounded-[10px] bg-surface-2 p-3">
           <p className="text-[12px] font-medium text-label-2">How it is computed</p>
           <p className="tabular mt-1 font-mono text-[13px]">
-            risk = 100 × (0.35·IF + 0.25·LOF + 0.10·DBSCAN + 0.30·rules)
+            risk = 100 × ({a.component_details.map((c) => `${c.weight.toFixed(2)}·${FORMULA_NAMES[c.key]}`).join(" + ")})
           </p>
           {a.risk_score != null ? (
             <p className="tabular mt-1 font-mono text-[13px]">

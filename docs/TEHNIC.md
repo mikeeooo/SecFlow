@@ -151,7 +151,7 @@ caracteristici de context. Șapte dintre caracteristicile de plată sunt specifi
 - `qr_merchant_mismatch`
 - `scheme_novelty`
 
-Politica `secflow-evidence-first`, revizia 3.0.0, are 19 reguli. Șase reguli sunt specifice MIA:
+Politica `secflow-evidence-first`, revizia 3.1.0, are 19 reguli. Șase reguli sunt specifice MIA:
 `NEAR_TX_CAP`, `DAILY_CAP_PRESSURE`, `CAP_STRUCTURING`, `RECENT_ALIAS_REBOUND`,
 `UNKNOWN_RTP_REQUESTER` și `QR_MERCHANT_MISMATCH`.
 
@@ -160,14 +160,22 @@ Politica `secflow-evidence-first`, revizia 3.0.0, are 19 reguli. Șase reguli su
 Ponderile sunt fixe, în `config/policy.json`:
 
 ```text
-risk_score = 100 × (0.65 × IF + 0.05 × LOF + 0.00 × DBSCAN + 0.30 × rules)
+risk_score = 100 × (0.40 × IF + 0.05 × LOF + 0.05 × DBSCAN + 0.50 × rules)
 ```
+
+Scorul DBSCAN este distanța medie a profilului pe 24h până la cele mai apropiate 5 nuclee din
+antrenare, transformată în percentilă față de profilurile din validare, la fel ca IF și LOF. Un
+scor de 0,9 înseamnă că profilul e mai departe de nuclee decât 90% din profilurile de validare.
+Conturile fără istoric primesc 0. Statutul „în context” sau „în afara contextului” rămâne decis de
+nucleul cel mai apropiat și de raza `eps`.
 
 Pragurile sunt alese printr-o căutare pe grilă pe `validation.json`. Căutarea păstrează perechile cu
 cel mult 4% plăți trimise la Verify, cel mult 0,1% plăți legitime blocate și cel puțin 99% fraude
 printre blocări, apoi o alege pe cea care prinde cele mai multe fraude. Obiectivul Verify este 5%,
 dar un punct procentual rămâne liber pentru conturile noi, care lipsesc din validare. Pragurile alese
-sunt **Verify de la 68** și **Block de la 86**, aceleași pentru persoane fizice și firme.
+sunt **Verify de la 51** și **Block de la 95**, aceleași pentru persoane fizice și firme. Pragul
+Block este înalt pentru că la ~100 de blocări pe validare ținta de 99% admite cel mult o blocare
+falsă, iar o singură plată legitimă cu scor ~94 l-a împins peste ea.
 
 Block pe baza scorului cere cel puțin două familii de reguli diferite. O dovadă de securitate de
 încredere și activă blochează plata indiferent de scor. Dovezile expirate, retrase, neconfirmate
@@ -180,14 +188,19 @@ reale.
 
 | Metrică | Valoare |
 |---|---|
-| Fraude trimise la Verify sau Block | 78,6% (283 din 360) |
-| Fraude blocate | 34,7% (125 din 360) |
-| Precizia blocărilor | 96,9% (125 din 129). Obiectivul de 99% nu este atins. |
-| Rata Verify | 4,49%. Obiectivul de cel mult 5% este atins. |
-| Blocări false pentru plăți legitime | 0,03% (4 din 14.640). Obiectivul de cel mult 0,1% este atins. |
+| Fraude trimise la Verify sau Block | 80,6% (290 din 360) |
+| Fraude blocate | 17,2% (62 din 360) |
+| Precizia blocărilor | 100% (62 din 62). Sub 100 de blocări, obiectivul de 99% nu poate fi stabilit. |
+| Rata Verify | 4,79%. Obiectivul de cel mult 5% este atins. |
+| Blocări false pentru plăți legitime | 0% (0 din 14.640). Obiectivul de cel mult 0,1% este atins. |
 
-Detecția este slabă pentru `romance_scam` (40%), `investment_scam` (50%) și `invoice_redirect`
-(33,3%). Tabelul complet pe tipuri de fraudă și de anomalie este în
+Față de ponderile anterioare (0,65 / 0,05 / 0 / 0,30, praguri 68/86), modelul prinde mai multe
+fraude (80,6% față de 78,6%) cu mai puține alarme false (490 față de 519), dar blochează direct mai
+puține (62 față de 125); restul merg la Verify. DBSCAN singur are acum ROC AUC 0,705 pe test, față
+de 0,551 cu scorul vechi.
+
+Detecția este slabă pentru `romance_scam` (43,3%), `investment_scam` (46,7%) și `invoice_redirect`
+(36,7%). Tabelul complet pe tipuri de fraudă și de anomalie este în
 [raportul de evaluare](../artifacts/evaluation.md). Comanda `uv run python -m backend.cli evaluate`
 îl regenerează.
 
@@ -247,7 +260,7 @@ Pe Vercel, `vercel.json` publică backend-ul și interfața ca două servicii î
 ## Limitări
 
 - Aplicația încarcă `validation.json` doar ca istoric și afișează plățile din `test.json`. Vede
-  zilele 71–100, iar evaluarea vede zilele 1–100. Rata Verify este circa 5% în aplicație și 4,49% în
+  zilele 71–100, iar evaluarea vede zilele 1–100. Rata Verify este circa 5% în aplicație și 4,79% în
   raport.
 - Simulările, fluxul live și reviziile există doar în memoria procesului. O repornire le șterge.
   Rulează un singur proces backend, pentru că fiecare proces are propria stare.
