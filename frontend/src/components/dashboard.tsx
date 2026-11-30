@@ -143,7 +143,7 @@ export function TimeSeries({
         {active ? (
           <div
             role="status"
-            className="pointer-events-none absolute top-0 z-10 min-w-40 rounded-[14px] bg-surface-solid/95 px-3 py-2 text-[12px] backdrop-blur-xl shadow-lg ring-1 ring-separator"
+            className="pointer-events-none absolute top-0 z-10 min-w-40 rounded-[14px] bg-surface-solid/95 px-3 py-2 text-[12px] shadow-lg ring-1 ring-separator"
             style={hover! > n / 2 ? { right: `${100 - x(hover!)}%` } : { left: `calc(${x(hover!)}% + 2.5rem)` }}
           >
             <div className="mb-1 font-semibold">{xFormat(active.t)}</div>

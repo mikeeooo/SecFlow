@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react";
 import { Link } from "react-router";
 import type { AssessmentSummary } from "../api/types";
 import { formatDateTime, formatMoney, formatScheme } from "../lib/format";
-import { DecisionBadge } from "./DecisionBadge";
+import { BadgeSlot, DecisionBadge } from "./DecisionBadge";
 import { ComponentMiniBar } from "./RiskComposition";
 import { cx } from "./ui";
 
@@ -65,7 +65,7 @@ export function AssessmentRow({ item, highlight, compact }: { item: AssessmentSu
             </span>
           ) : null}
           <span className="flex items-center gap-1">
-            <DecisionBadge label={item.decision_label} size="sm" />
+            <BadgeSlot><DecisionBadge label={item.decision_label} size="sm" /></BadgeSlot>
             <ChevronRight aria-hidden className="size-4 text-label-2" />
           </span>
         </div>

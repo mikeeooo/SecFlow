@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useHealth } from "../api/hooks";
 import type { AssessmentSummary, ComponentView, Weights } from "../api/types";
-import { DecisionBadge } from "../components/DecisionBadge";
+import { BadgeSlot, DecisionBadge } from "../components/DecisionBadge";
 import { COMPONENTS, ComponentMiniBar, RiskComposition } from "../components/RiskComposition";
 import { StreamControls } from "../components/StreamControls";
 import { EmptyState, LoadingState, errorMessage } from "../components/States";
@@ -54,14 +54,14 @@ export function LiveTransfersPage() {
               {feed.items.map((item) => (
                 <li key={item.request_id} className={cx("border-b border-separator last:border-0", feed.fresh.has(item.request_id) && "sf-arrive")}>
                   <button type="button" onClick={() => setSelectedId(item.request_id)} aria-pressed={selected?.request_id === item.request_id}
-                    className={cx("grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-5 py-3 text-left hover:bg-surface-2",
-                      selected?.request_id === item.request_id && "bg-accent-soft")}>
+                    className={cx("grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-6 py-3.5 text-left transition-colors hover:bg-white/50",
+                      selected?.request_id === item.request_id && "bg-white/70 shadow-[inset_3px_0_0_var(--sf-navy-900)]")}>
                     <span className="truncate text-[15px] font-medium">{item.sender.name} <span className="text-label-2">→</span> {item.recipient.name}</span>
-                    <span className="tabular text-right font-semibold">{formatMoney(item.amount)}</span>
+                    <span className="tabular text-right font-medium text-navy">{formatMoney(item.amount)}</span>
                     <span className="tabular truncate text-[12px] text-label-2">{formatTime(item.event_time)} · {item.producer === "manual" ? "simulator" : "stream"}</span>
                     <span className="flex items-center justify-end gap-3">
                       <span className="hidden sm:block"><ComponentMiniBar contributions={item.contributions} score={item.risk_score} /></span>
-                      <DecisionBadge size="sm" label={item.decision_label} />
+                      <BadgeSlot><DecisionBadge size="sm" label={item.decision_label} /></BadgeSlot>
                     </span>
                   </button>
                 </li>

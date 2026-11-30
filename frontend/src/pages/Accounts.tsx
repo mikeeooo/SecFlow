@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router";
 import { useAccounts } from "../api/hooks";
 import type { AccountSummary, Decision, DecisionLabel } from "../api/types";
 import { Avatar } from "../components/AssessmentRow";
-import { DecisionBadge } from "../components/DecisionBadge";
+import { BadgeSlot, DecisionBadge } from "../components/DecisionBadge";
 import { EmptyState, ErrorState, LoadingState } from "../components/States";
 import { Card, Chip, Field, PageHeader, Segmented, Stat, inputClass } from "../components/ui";
 import { formatDateTime, formatInt } from "../lib/format";
@@ -73,7 +73,7 @@ export function AccountsPage() {
             <ul>
               {items.map((a) => (
                 <li key={a.account_id} className="border-b border-separator last:border-0">
-                  <Link to={`/accounts/${a.account_id}`} className="grid grid-cols-[1fr_auto] items-center gap-3 px-6 py-3 transition-colors hover:bg-white/50 sm:grid-cols-[minmax(0,1fr)_150px_150px_auto]">
+                  <Link to={`/accounts/${a.account_id}`} className="grid grid-cols-[1fr_auto] items-center gap-3 px-6 py-3 transition-colors hover:bg-white/50 sm:grid-cols-[minmax(0,1fr)_130px_200px_auto]">
                     <div className="flex min-w-0 items-center gap-3.5">
                       <Avatar name={a.display_name} />
                       <div className="min-w-0">
@@ -88,7 +88,7 @@ export function AccountsPage() {
                     <div className="hidden text-[12px] text-label-2 sm:block">{a.last_activity ? formatDateTime(a.last_activity) : "No activity"}</div>
                     <div className="flex items-center gap-1">
                       {a.rejected ? <span className="sm:hidden"><Chip tone="block">{a.rejected} rejected</Chip></span> : null}
-                      {a.last_decision ? <DecisionBadge size="sm" label={LAST[a.last_decision]} /> : null}
+                      <BadgeSlot>{a.last_decision ? <DecisionBadge size="sm" label={LAST[a.last_decision]} /> : null}</BadgeSlot>
                       <ChevronRight aria-hidden className="size-4 text-label-2" />
                     </div>
                   </Link>

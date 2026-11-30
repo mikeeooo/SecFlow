@@ -69,6 +69,7 @@ function DecisionMixPanel({ totals }: { totals: Overview["totals"] }) {
   const total = parts.reduce((sum, p) => sum + p.value, 0) || 1;
   return (
     <section
+      data-reveal
       aria-labelledby="decision-mix-title"
       className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#5a73a3] via-[#34497a] to-[#1d2c52] p-6 text-white shadow-[0_24px_48px_-24px_rgb(39_59_105/0.9),0_0_0_1px_rgb(255_255_255/0.25)]"
     >

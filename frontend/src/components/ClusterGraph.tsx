@@ -454,7 +454,7 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
 function Legend() {
   const item = "flex items-center gap-1.5";
   return (
-    <ul className="pointer-events-none absolute bottom-2 left-2 flex max-w-[calc(100%-1rem)] flex-wrap gap-x-3 gap-y-1 rounded-full bg-[#0f1a33]/75 px-3 py-1.5 text-[11px] text-[#d1d1d6] backdrop-blur">
+    <ul className="pointer-events-none absolute bottom-2 left-2 flex max-w-[calc(100%-1rem)] flex-wrap gap-x-3 gap-y-1 rounded-full bg-[#0f1a33]/90 px-3 py-1.5 text-[11px] text-[#d1d1d6]">
       <li className={item}><span aria-hidden className="size-2.5 rounded-full" style={{ background: GRAPH.hub }} />Cluster (size = core samples)</li>
       <li className={item}><span aria-hidden className="size-1.5 rounded-full" style={{ background: GRAPH.core }} />Core sample</li>
       <li className={item}><span aria-hidden className="h-px w-4" style={{ background: GRAPH.edge }} />Link between nearby clusters</li>
@@ -472,7 +472,7 @@ function Legend() {
 function Tooltip({ node, x, y, width }: { node: SimNode; x: number; y: number; width: number }) {
   const left = x > width - 260 ? x - 250 : x + 14;
   return (
-    <div role="status" className="pointer-events-none absolute z-10 w-60 rounded-[16px] bg-surface-solid/95 p-3 text-[12px] shadow-xl ring-1 ring-white backdrop-blur-xl" style={{ left, top: y + 12 }}>
+    <div role="status" className="pointer-events-none absolute z-10 w-60 rounded-[16px] bg-surface-solid/95 p-3 text-[12px] shadow-xl ring-1 ring-white" style={{ left, top: y + 12 }}>
       {node.kind === "anomaly" ? (
         <>
           <p className="font-semibold">{node.sender} → {node.recipient}</p>

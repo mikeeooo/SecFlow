@@ -31,7 +31,7 @@ export function CardHeader({ title, subtitle, action }: { title: string; subtitl
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+    <div data-page-header className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
         <h1 className="font-display text-[32px] leading-[1.05] font-light tracking-[-0.03em] text-navy sm:text-[40px]">{title}</h1>
         {subtitle ? <p className="mt-2 max-w-3xl text-[15px] text-label-2">{subtitle}</p> : null}
