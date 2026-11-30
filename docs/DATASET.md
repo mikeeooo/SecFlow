@@ -13,9 +13,9 @@ trade. The public offices are labelled "(simulated)".
 
 | File | Days (dates) | Rows | Assessed payments | Incoming credits | Fraud | Unusual legitimate | Size |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `storage/train.json` | 1–70 (5 Jan – 15 Mar 2026) | 75,416 | 70,000 | 5,416 | 1,500 | 3,500 | 79.8 MB |
-| `storage/validation.json` | 71–85 (16 – 30 Mar 2026) | 16,138 | 15,000 | 1,138 | 300 | 750 | 17.1 MB |
-| `storage/test.json` | 86–100 (31 Mar – 14 Apr 2026) | 16,205 | 15,000 | 1,205 | 360 | 750 | 17.1 MB |
+| `storage/train.json` | 1–70 (5 Jan – 15 Mar 2026) | 75,450 | 70,000 | 5,450 | 1,800 | 3,500 | 79.9 MB |
+| `storage/validation.json` | 71–85 (16 – 30 Mar 2026) | 16,146 | 15,000 | 1,146 | 360 | 750 | 17.1 MB |
+| `storage/test.json` | 86–100 (31 Mar – 14 Apr 2026) | 16,177 | 15,000 | 1,177 | 420 | 750 | 17.1 MB |
 
 Each file is one JSON array of self-contained transaction rows. Rows are written compactly, one per
 line, so the files stay valid JSON and diff cleanly. Indented with two spaces, `train.json` would be
@@ -124,7 +124,7 @@ persons. There are also 90 diaspora remitters abroad. Payees nobody has paid bef
 over time.
 
 Routine behaviour per account is generator-only (never written): activity rate, typical amount
-(median personal payment 156 MDL, median business payment 5,381 MDL in `train.json`), weighted
+(median personal payment 155 MDL, median business payment 5,430 MDL in `train.json`), weighted
 favourite payees, one or two devices, a sign-in mix, active hours, two paydays a month (advance on
 the 5th–12th, balance on the 24th–28th) and, for a quarter of personal accounts, a monthly remittance
 from a relative abroad. Routine traffic also pays brand-new payees (6%). It includes failed sign-ins,
@@ -133,7 +133,9 @@ and QR payments at merchants.
 
 ## Fraud taxonomy (`fraud_type`)
 
-Each of the ten types below has **150 payments in train, 30 in validation and 30 in test**.
+Each of the twelve types below has **150 payments in train, 30 in validation and 30 in test**. The
+first ten hit personal accounts; the last two hit business accounts, so validation has 60 business
+fraud payments and the business segment can get its own thresholds.
 
 | Type | What happens |
 |---|---|
@@ -147,13 +149,15 @@ Each of the ten types below has **150 payments in train, 30 in validation and 30
 | `money_mule` | Several incoming credits, then rapid pass-through to one or two new beneficiaries, often with recently registered aliases. |
 | `limit_structuring` | A large sum split into payments just under the per-transaction cap (≥ 90% of 5,000 MDL), at most two a day so the daily limit holds, across two or three payees. |
 | `coordinated_beneficiary` | Several compromised accounts pay one new beneficiary within hours. |
+| `business_email_compromise` | A spoofed e-mail makes the company's own accountant pay a brand-new "supplier" a `b2b` sum 2.5–8 times the usual amount, sometimes followed by a "remaining balance" transfer. Own device, strong sign-in, home country: only the payee and the amount are unusual. |
+| `business_account_takeover` | Stolen online-banking credentials. A new device, usually after failed sign-ins and in half the cases from a VPN country, sends two to four large `b2b` payments (3–10 times the usual amount) to two or three new payees within minutes. 20% are subtle (no failed sign-ins, 1.2–2.5 times the usual amount). |
 
 The last two types appear **only in `test.json`**, 30 payments each, as a novelty check:
 
 | Type | What happens |
 |---|---|
 | `qr_code_tampering` | A static merchant QR is replaced. Customers pay a new account while `qr_payload_merchant_id` still names the real merchant. |
-| `invoice_redirect` | Business email compromise. A business pays a brand-new fake supplier (`b2b`) an amount close to a usual invoice, from a known device with strong sign-in. |
+| `invoice_redirect` | A quieter business email compromise. Several businesses pay one brand-new fake supplier (`b2b`) an amount close to a usual invoice, from a known device with strong sign-in. Unlike `business_email_compromise`, the amount is ordinary. |
 
 Every campaign stays inside one partition (multi-day campaigns start early enough to finish before
 the boundary).
@@ -177,15 +181,16 @@ in the test period: 30% of accounts adopt one from a random day between 86 and 1
 
 Measured on `train.json` (assessed payments):
 
-- Fraud uses every sign-in method legitimate traffic uses (biometric 600, password_otp 433,
-  password 313, otp 154 of 1,500 fraud payments).
-- 542 of 1,500 fraud payments are labelled `is_anomaly = false`.
-- 2,355 legitimate payments follow failed sign-ins in their session.
-- 126 legitimate payments follow an `alias_rebound` (150 fraud payments do).
-- 84 legitimate payments follow a `limit_changed` event.
-- 2,380 legitimate payments are Request-to-Pay (150 fraud payments are).
-- 124 legitimate personal payments are ≥ 4,500 MDL, close to the cap (397 fraud payments are).
-- 1,322 legitimate payments come from a session outside Moldova (70 fraud payments do).
+- Fraud uses every sign-in method legitimate traffic uses (biometric 679, password_otp 533,
+  password 352, otp 236 of 1,800 fraud payments).
+- 603 of 1,800 fraud payments are labelled `is_anomaly = false`.
+- 2,403 legitimate payments follow failed sign-ins in their session (340 fraud payments do).
+- 122 legitimate payments follow an `alias_rebound` (150 fraud payments do).
+- 84 legitimate payments follow a `limit_changed` event (38 fraud payments do).
+- 2,347 legitimate payments are Request-to-Pay (150 fraud payments are).
+- 124 legitimate personal payments are ≥ 4,500 MDL, close to the cap (382 fraud payments are).
+- 1,302 legitimate payments come from a session outside Moldova (113 fraud payments do).
+- 300 fraud payments come from business accounts, against 32,113 legitimate business payments.
 - A QR merchant mismatch occurs only in the test-only `qr_code_tampering` type, so training never
   sees it.
 
@@ -193,11 +198,12 @@ Measured on `train.json` (assessed payments):
 
 Evidence models a trusted server-side security source: sessions confirmed compromised, devices
 confirmed in a malware investigation, and beneficiaries confirmed to be controlled by a fraudulent
-operation. It covers 157 campaign records for a documented subset of campaigns: account takeover
+operation. It covers 204 campaign records for a documented subset of campaigns: account takeover
 35% (session, after the first payment), SIM swap 25% (device), vishing 15%, RTP scam 30%,
 marketplace 25%, investment 15%, romance 10%, money mule 30%, coordinated beneficiary 40%, QR
-tampering 20% (beneficiary). Structuring and invoice redirection get none. Most fraud has no
-evidence: in the test file, 24 of 360 fraud payments had active evidence at payment time.
+tampering 20% (beneficiary), business email compromise 15% (beneficiary), business account takeover
+30% (session). Structuring and invoice redirection get none. Most fraud has no evidence: in the test
+file, 36 of 420 fraud payments had active evidence at payment time.
 
 The store treats a record as active at time *t* only if it was recorded at or before *t*,
 `effective_at ≤ t < expires_at`, its status is `confirmed`, its source is trusted, and its type

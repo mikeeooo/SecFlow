@@ -33,16 +33,18 @@
       ],
       "date_range": {
         "start": "2026-01-05T00:20:15Z",
-        "end": "2026-03-15T23:53:09Z"
+        "end": "2026-03-15T23:34:48Z"
       },
-      "rows": 75416,
+      "rows": 75450,
       "assessed_payments": 70000,
-      "context_credits": 5416,
-      "fraud": 1500,
-      "fraud_is_anomaly_false": 542,
+      "context_credits": 5450,
+      "fraud": 1800,
+      "fraud_is_anomaly_false": 603,
       "unusual_legitimate": 3500,
       "fraud_by_type": {
         "account_takeover_phishing": 150,
+        "business_account_takeover": 150,
+        "business_email_compromise": 150,
         "coordinated_beneficiary": 150,
         "investment_scam": 150,
         "limit_structuring": 150,
@@ -54,36 +56,36 @@
         "vishing_impersonation": 150
       },
       "anomaly_by_type": {
-        "business_settlement": 132,
-        "diaspora_remittance_spend": 195,
-        "group_payment_new_payee": 361,
-        "holiday_spike": 284,
-        "household_repeat_payments": 442,
-        "legit_alias_change": 126,
+        "business_settlement": 130,
+        "diaspora_remittance_spend": 181,
+        "group_payment_new_payee": 347,
+        "holiday_spike": 293,
+        "household_repeat_payments": 432,
+        "legit_alias_change": 122,
         "limit_increase_then_large_payment": 84,
-        "near_limit_planned_purchase": 104,
-        "new_device_legit": 203,
-        "new_merchant_qr": 104,
-        "night_payment": 87,
-        "payroll_burst": 675,
-        "salary_day_spike": 369,
-        "travel_abroad": 334
+        "near_limit_planned_purchase": 100,
+        "new_device_legit": 210,
+        "new_merchant_qr": 105,
+        "night_payment": 92,
+        "payroll_burst": 687,
+        "salary_day_spike": 374,
+        "travel_abroad": 343
       },
       "payment_schemes": {
-        "b2b": 32989,
-        "b2p_salary": 2155,
-        "p2b_link": 5853,
-        "p2b_qr_dynamic": 6878,
-        "p2b_qr_static": 8024,
-        "p2g": 1399,
-        "p2p_alias": 10565,
-        "p2p_iban": 4770,
-        "remittance_in": 253,
-        "request_to_pay": 2530
+        "b2b": 33010,
+        "b2p_salary": 2167,
+        "p2b_link": 5919,
+        "p2b_qr_dynamic": 6824,
+        "p2b_qr_static": 7922,
+        "p2g": 1504,
+        "p2p_alias": 10694,
+        "p2p_iban": 4665,
+        "remittance_in": 248,
+        "request_to_pay": 2497
       },
       "senders": 360,
-      "sha256": "d4a24243f20b1c25eb085d0fa7551cd09da753dd49021c5c0a44316ee829f02b",
-      "bytes": 79825761
+      "sha256": "644a32636cf95e00c8d200d54542ace2f7be907ae90f95a83916d2a325b44f07",
+      "bytes": 79949220
     },
     "validation": {
       "file": "storage/validation.json",
@@ -92,17 +94,19 @@
         85
       ],
       "date_range": {
-        "start": "2026-03-16T00:08:46Z",
-        "end": "2026-03-30T23:55:48Z"
+        "start": "2026-03-16T00:08:16Z",
+        "end": "2026-03-30T23:32:40Z"
       },
-      "rows": 16138,
+      "rows": 16146,
       "assessed_payments": 15000,
-      "context_credits": 1138,
-      "fraud": 300,
-      "fraud_is_anomaly_false": 136,
+      "context_credits": 1146,
+      "fraud": 360,
+      "fraud_is_anomaly_false": 104,
       "unusual_legitimate": 750,
       "fraud_by_type": {
         "account_takeover_phishing": 30,
+        "business_account_takeover": 30,
+        "business_email_compromise": 30,
         "coordinated_beneficiary": 30,
         "investment_scam": 30,
         "limit_structuring": 30,
@@ -114,35 +118,35 @@
         "vishing_impersonation": 30
       },
       "anomaly_by_type": {
-        "business_settlement": 22,
-        "diaspora_remittance_spend": 30,
-        "group_payment_new_payee": 94,
-        "household_repeat_payments": 112,
-        "legit_alias_change": 30,
-        "limit_increase_then_large_payment": 23,
-        "near_limit_planned_purchase": 29,
+        "business_settlement": 17,
+        "diaspora_remittance_spend": 31,
+        "group_payment_new_payee": 119,
+        "household_repeat_payments": 96,
+        "legit_alias_change": 32,
+        "limit_increase_then_large_payment": 18,
+        "near_limit_planned_purchase": 26,
         "new_device_legit": 32,
-        "new_merchant_qr": 21,
-        "night_payment": 28,
-        "payroll_burst": 144,
-        "salary_day_spike": 70,
-        "travel_abroad": 115
+        "new_merchant_qr": 23,
+        "night_payment": 25,
+        "payroll_burst": 138,
+        "salary_day_spike": 80,
+        "travel_abroad": 113
       },
       "payment_schemes": {
-        "b2b": 7216,
-        "b2p_salary": 440,
-        "p2b_link": 1180,
-        "p2b_qr_dynamic": 1459,
-        "p2b_qr_static": 1682,
-        "p2g": 296,
-        "p2p_alias": 2271,
-        "p2p_iban": 1046,
+        "b2b": 7176,
+        "b2p_salary": 434,
+        "p2b_link": 1197,
+        "p2b_qr_dynamic": 1476,
+        "p2b_qr_static": 1711,
+        "p2g": 298,
+        "p2p_alias": 2262,
+        "p2p_iban": 1040,
         "remittance_in": 40,
-        "request_to_pay": 508
+        "request_to_pay": 512
       },
-      "senders": 358,
-      "sha256": "49d4a674c196c41c189a2d3cd2bf79df25fda3e8b4be136ae19cc614d930ae89",
-      "bytes": 17068055
+      "senders": 359,
+      "sha256": "2d9c11660b35cbaf314b7caa26856f4e721be6ef48c02b63a7d6aa1068fb0562",
+      "bytes": 17089065
     },
     "test": {
       "file": "storage/test.json",
@@ -151,17 +155,19 @@
         100
       ],
       "date_range": {
-        "start": "2026-03-31T00:11:30Z",
-        "end": "2026-04-14T23:51:36Z"
+        "start": "2026-03-31T01:01:04Z",
+        "end": "2026-04-14T23:36:32Z"
       },
-      "rows": 16205,
+      "rows": 16177,
       "assessed_payments": 15000,
-      "context_credits": 1205,
-      "fraud": 360,
-      "fraud_is_anomaly_false": 177,
+      "context_credits": 1177,
+      "fraud": 420,
+      "fraud_is_anomaly_false": 182,
       "unusual_legitimate": 750,
       "fraud_by_type": {
         "account_takeover_phishing": 30,
+        "business_account_takeover": 30,
+        "business_email_compromise": 30,
         "coordinated_beneficiary": 30,
         "investment_scam": 30,
         "invoice_redirect": 30,
@@ -176,35 +182,35 @@
       },
       "anomaly_by_type": {
         "business_settlement": 29,
-        "diaspora_remittance_spend": 44,
-        "group_payment_new_payee": 113,
-        "holiday_spike": 53,
-        "household_repeat_payments": 106,
-        "legit_alias_change": 20,
-        "limit_increase_then_large_payment": 18,
-        "near_limit_planned_purchase": 30,
-        "new_device_legit": 37,
-        "new_merchant_qr": 18,
-        "night_payment": 23,
-        "payroll_burst": 106,
-        "salary_day_spike": 99,
-        "travel_abroad": 54
+        "diaspora_remittance_spend": 38,
+        "group_payment_new_payee": 118,
+        "holiday_spike": 46,
+        "household_repeat_payments": 96,
+        "legit_alias_change": 28,
+        "limit_increase_then_large_payment": 19,
+        "near_limit_planned_purchase": 33,
+        "new_device_legit": 39,
+        "new_merchant_qr": 23,
+        "night_payment": 20,
+        "payroll_burst": 110,
+        "salary_day_spike": 75,
+        "travel_abroad": 76
       },
       "payment_schemes": {
-        "b2b": 6689,
-        "b2p_salary": 437,
-        "p2b_link": 1362,
-        "p2b_qr_dynamic": 1588,
-        "p2b_qr_static": 1787,
-        "p2g": 333,
-        "p2p_alias": 2319,
-        "p2p_iban": 1030,
-        "remittance_in": 63,
-        "request_to_pay": 597
+        "b2b": 6703,
+        "b2p_salary": 441,
+        "p2b_link": 1357,
+        "p2b_qr_dynamic": 1565,
+        "p2b_qr_static": 1822,
+        "p2g": 327,
+        "p2p_alias": 2245,
+        "p2p_iban": 1044,
+        "remittance_in": 60,
+        "request_to_pay": 613
       },
       "senders": 400,
-      "sha256": "99c981ff70dddcb93f6ccc2e42301476844996d23f407673f1628a2fe4f0c668",
-      "bytes": 17100018
+      "sha256": "4f94bbcad9fa60681143defb4385ab4f23cec108cb667fe672da24ac9e6d42f2",
+      "bytes": 17129348
     }
   },
   "fraud_types": [
@@ -217,7 +223,9 @@
     "romance_scam",
     "money_mule",
     "limit_structuring",
-    "coordinated_beneficiary"
+    "coordinated_beneficiary",
+    "business_email_compromise",
+    "business_account_takeover"
   ],
   "test_only_fraud_types": [
     "qr_code_tampering",
@@ -317,7 +325,7 @@
     ]
   },
   "security_evidence": {
-    "campaign_evidence_records": 157,
+    "campaign_evidence_records": 204,
     "fixtures": {
       "expired": 2,
       "retracted": 2,

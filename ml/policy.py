@@ -11,7 +11,7 @@ import hashlib
 import json
 import math
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -48,6 +48,8 @@ class Policy:
     initial_block: float
     threshold_search: Mapping[str, Mapping[str, float]]
     goals: Mapping[str, float]
+    segment_goals: Mapping[str, Mapping[str, float]]  # per-segment overrides of `goals`
+    min_segment_fraud: int  # validation fraud a segment needs before it gets its own thresholds
     new_account_verify_reserve: float
     min_families: int
     families: Mapping[str, str]
@@ -57,6 +59,9 @@ class Policy:
     trusted_sources: tuple[str, ...]
     blocking_types: tuple[str, ...]
     limits: MiaLimits
+
+    def goals_for(self, segment: str) -> dict[str, float]:
+        return {**self.goals, **self.segment_goals.get(segment, {})}
 
 
 def load_policy(path: Path) -> Policy:
@@ -73,6 +78,9 @@ def load_policy(path: Path) -> Policy:
         initial_block=float(raw["initial_thresholds"]["block"]),
         threshold_search=raw["threshold_search"],
         goals=raw["goals"],
+        segment_goals={name: {k: float(v) for k, v in goals.items() if k != "notes"}
+                       for name, goals in raw.get("segment_goals", {}).items()},
+        min_segment_fraud=int(raw.get("min_segment_fraud", 0)),
         new_account_verify_reserve=float(raw["new_account_verify_reserve"]),
         min_families=int(raw["corroboration"]["min_distinct_families"]),
         families=raw["corroboration"]["families"],
@@ -88,23 +96,33 @@ def load_policy(path: Path) -> Policy:
 
 @dataclass(frozen=True)
 class OperatingPoint:
-    """Verify and Block thresholds chosen on validation (the same pair for both segments)."""
+    """Verify and Block thresholds chosen on validation.
+
+    `verify` and `block` are the pair chosen over all validation payments. A segment with enough
+    validation fraud gets its own pair in `segment_pairs`; any other segment uses the global pair.
+    """
 
     verify: float
     block: float
     source: str
     version: str
+    segment_pairs: Mapping[str, tuple[float, float]] = field(default_factory=dict)
+
+    def for_segment(self, segment: str) -> tuple[float, float]:
+        return self.segment_pairs.get(segment, (self.verify, self.block))
 
     @property
     def segments(self) -> dict[str, tuple[float, float]]:
-        return {segment: (self.verify, self.block) for segment in SEGMENTS}
+        return {segment: self.for_segment(segment) for segment in SEGMENTS}
 
 
 def load_operating_point(directory: Path, model_version: str) -> OperatingPoint:
     raw = json.loads((directory / OPERATING_POINT_FILE).read_text())
     if raw["model_version"] != model_version:
         raise ValueError("The operating point was chosen for another model version; retrain.")
-    return OperatingPoint(float(raw["verify_threshold"]), float(raw["block_threshold"]), raw["source"], raw["version"])
+    pairs = {name: (float(v["verify"]), float(v["block"])) for name, v in raw.get("segments", {}).items()}
+    return OperatingPoint(float(raw["verify_threshold"]), float(raw["block_threshold"]), raw["source"], raw["version"],
+                          pairs)
 
 
 # ---------------------------------------------------------------------------
@@ -276,7 +294,7 @@ class PolicyResult:
 def decide_action(risk: RiskBreakdown, rules: RuleResult, evidence: Sequence[SecurityEvidence], status: str,
                   point: OperatingPoint, policy: Policy, segment: str = "personal") -> PolicyResult:
     """The decision table, highest priority first."""
-    verify, block = point.verify, point.block
+    verify, block = point.for_segment(segment)
     families = rules.corroborating_families
     if evidence:
         kinds = ", ".join(sorted({e.evidence_type.replace("_", " ") for e in evidence}))

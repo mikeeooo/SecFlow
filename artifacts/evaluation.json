@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-11-30T19:58:04Z",
+  "generated_at": "2026-11-30T20:31:14Z",
   "scope": "Synthetic final-test file storage/test.json (days 86-100, 15,000 assessed MIA instant payments in MDL). Results describe this generated data only; they are not evidence of real-world detection.",
-  "model_version": "secflow-sk-3.0-2d7b996fe1",
-  "policy_version": "secflow-evidence-first-3.1.0+f46b3943",
+  "model_version": "secflow-sk-3.0-c666d84393",
+  "policy_version": "secflow-evidence-first-3.2.0+76563420",
   "operating_point": {
     "verify": 51.0,
-    "block": 95.0,
+    "block": 86.0,
     "source": "validated",
-    "version": "op-a663a4c6"
+    "version": "op-bb286161"
   },
   "positive_definitions": {
     "verify_or_block": "A payment counts as flagged when the final action is Verify or Block.",
@@ -16,235 +16,235 @@
   "splits": {
     "train": {
       "requests": 70000,
-      "fraud": 1500,
-      "fraud_share": 0.0214
+      "fraud": 1800,
+      "fraud_share": 0.0257
     },
     "validation": {
       "requests": 15000,
-      "fraud": 300,
-      "fraud_share": 0.02
+      "fraud": 360,
+      "fraud_share": 0.024
     },
     "test": {
       "requests": 15000,
-      "fraud": 360,
-      "fraud_share": 0.024
+      "fraud": 420,
+      "fraud_share": 0.028
     }
   },
   "test_requests": 15000,
-  "test_fraud": 360,
+  "test_fraud": 420,
   "components": {
     "isolation_forest": {
       "flag_threshold": 0.9500033333333332,
       "threshold_source": "validation top-5% budget",
       "confusion_matrix": {
-        "true_positive": 227,
-        "false_positive": 766,
-        "false_negative": 133,
-        "true_negative": 13874
+        "true_positive": 251,
+        "false_positive": 818,
+        "false_negative": 169,
+        "true_negative": 13762
       },
-      "precision": 0.22860020140986909,
+      "precision": 0.23479887745556596,
       "precision_95ci": [
-        0.2036,
-        0.2557
+        0.2104,
+        0.2611
       ],
-      "recall": 0.6305555555555555,
-      "f1": 0.335550628233555,
-      "false_positive_rate": 0.052322404371584696,
-      "flag_rate": 0.0662,
-      "positives": 360,
-      "negatives": 14640,
+      "recall": 0.5976190476190476,
+      "f1": 0.33713901947615854,
+      "false_positive_rate": 0.0561042524005487,
+      "flag_rate": 0.07126666666666667,
+      "positives": 420,
+      "negatives": 14580,
       "note": null,
-      "average_precision": 0.49537025490772424,
-      "roc_auc": 0.9369474802671525
+      "average_precision": 0.4610620223278316,
+      "roc_auc": 0.9300676889411457
     },
     "lof": {
       "flag_threshold": 0.9500033333333332,
       "threshold_source": "validation top-5% budget",
       "confusion_matrix": {
-        "true_positive": 37,
-        "false_positive": 804,
-        "false_negative": 323,
-        "true_negative": 13836
+        "true_positive": 59,
+        "false_positive": 850,
+        "false_negative": 361,
+        "true_negative": 13730
       },
-      "precision": 0.04399524375743163,
+      "precision": 0.06490649064906491,
       "precision_95ci": [
-        0.0321,
-        0.0601
+        0.0507,
+        0.0828
       ],
-      "recall": 0.10277777777777777,
-      "f1": 0.061615320566194835,
-      "false_positive_rate": 0.05491803278688524,
-      "flag_rate": 0.05606666666666667,
-      "positives": 360,
-      "negatives": 14640,
+      "recall": 0.14047619047619048,
+      "f1": 0.0887885628291949,
+      "false_positive_rate": 0.05829903978052126,
+      "flag_rate": 0.0606,
+      "positives": 420,
+      "negatives": 14580,
       "note": null,
-      "average_precision": 0.05127143304808431,
-      "roc_auc": 0.5737717251062537
+      "average_precision": 0.048857397170934645,
+      "roc_auc": 0.5221600039192632
     },
     "dbscan": {
       "flag_threshold": 0.9500033333333332,
       "threshold_source": "validation top-5% budget",
       "confusion_matrix": {
-        "true_positive": 52,
-        "false_positive": 559,
-        "false_negative": 308,
-        "true_negative": 14081
+        "true_positive": 92,
+        "false_positive": 607,
+        "false_negative": 328,
+        "true_negative": 13973
       },
-      "precision": 0.0851063829787234,
+      "precision": 0.13161659513590845,
       "precision_95ci": [
-        0.0655,
-        0.1099
+        0.1086,
+        0.1587
       ],
-      "recall": 0.14444444444444443,
-      "f1": 0.10710607621009267,
-      "false_positive_rate": 0.03818306010928962,
-      "flag_rate": 0.04073333333333334,
-      "positives": 360,
-      "negatives": 14640,
+      "recall": 0.21904761904761905,
+      "f1": 0.1644325290437891,
+      "false_positive_rate": 0.04163237311385459,
+      "flag_rate": 0.0466,
+      "positives": 420,
+      "negatives": 14580,
       "note": null,
-      "average_precision": 0.06325330712702891,
-      "roc_auc": 0.7053640141165756
+      "average_precision": 0.09087416848844979,
+      "roc_auc": 0.7218300509504214
     },
     "rules": {
-      "flag_threshold": 0.15,
+      "flag_threshold": 0.15000000000000002,
       "threshold_source": "validation top-5% budget",
       "confusion_matrix": {
-        "true_positive": 310,
-        "false_positive": 602,
-        "false_negative": 50,
-        "true_negative": 14038
+        "true_positive": 361,
+        "false_positive": 722,
+        "false_negative": 59,
+        "true_negative": 13858
       },
-      "precision": 0.3399122807017544,
+      "precision": 0.3333333333333333,
       "precision_95ci": [
-        0.3099,
-        0.3713
+        0.3059,
+        0.362
       ],
-      "recall": 0.8611111111111112,
-      "f1": 0.48742138364779874,
-      "false_positive_rate": 0.04112021857923497,
-      "flag_rate": 0.0608,
-      "positives": 360,
-      "negatives": 14640,
+      "recall": 0.8595238095238096,
+      "f1": 0.4803725881570193,
+      "false_positive_rate": 0.049519890260631,
+      "flag_rate": 0.0722,
+      "positives": 420,
+      "negatives": 14580,
       "note": null,
-      "average_precision": 0.6745370138920661,
-      "roc_auc": 0.9601899286581665
+      "average_precision": 0.6758022220083505,
+      "roc_auc": 0.9673434744268078
     },
     "combined_risk_score": {
-      "average_precision": 0.6845219904879739,
-      "roc_auc": 0.9700471501214329
+      "average_precision": 0.6728219023263006,
+      "roc_auc": 0.9689798484551571
     }
   },
   "combined_policy": {
     "verify_or_block": {
       "confusion_matrix": {
-        "true_positive": 290,
-        "false_positive": 490,
-        "false_negative": 70,
-        "true_negative": 14150
+        "true_positive": 303,
+        "false_positive": 360,
+        "false_negative": 117,
+        "true_negative": 14220
       },
-      "precision": 0.3717948717948718,
+      "precision": 0.45701357466063347,
       "precision_95ci": [
-        0.3386,
-        0.4063
+        0.4195,
+        0.4951
       ],
-      "recall": 0.8055555555555556,
-      "f1": 0.5087719298245614,
-      "false_positive_rate": 0.03346994535519126,
-      "flag_rate": 0.052,
-      "positives": 360,
-      "negatives": 14640,
+      "recall": 0.7214285714285714,
+      "f1": 0.5595567867036011,
+      "false_positive_rate": 0.024691358024691357,
+      "flag_rate": 0.0442,
+      "positives": 420,
+      "negatives": 14580,
       "note": null
     },
     "block_only": {
       "confusion_matrix": {
-        "true_positive": 62,
-        "false_positive": 0,
-        "false_negative": 298,
-        "true_negative": 14640
+        "true_positive": 126,
+        "false_positive": 4,
+        "false_negative": 294,
+        "true_negative": 14576
       },
-      "precision": 1.0,
+      "precision": 0.9692307692307692,
       "precision_95ci": [
-        0.9417,
-        1.0
+        0.9236,
+        0.988
       ],
-      "recall": 0.17222222222222222,
-      "f1": 0.2938388625592417,
-      "false_positive_rate": 0.0,
-      "flag_rate": 0.0041333333333333335,
-      "positives": 360,
-      "negatives": 14640,
+      "recall": 0.3,
+      "f1": 0.45818181818181825,
+      "false_positive_rate": 0.00027434842249657066,
+      "flag_rate": 0.008666666666666666,
+      "positives": 420,
+      "negatives": 14580,
       "note": null
     },
-    "verify_rate": 0.04786666666666667,
-    "block_rate": 0.0041333333333333335,
-    "permit_rate": 0.948,
-    "legitimate_false_block_rate": 0.0,
-    "legitimate_review_rate": 0.03346994535519126,
-    "predicted_blocks": 62,
+    "verify_rate": 0.03553333333333333,
+    "block_rate": 0.008666666666666666,
+    "permit_rate": 0.9558,
+    "legitimate_false_block_rate": 0.00027434842249657066,
+    "legitimate_review_rate": 0.024417009602194787,
+    "predicted_blocks": 130,
     "block_precision_95ci": [
-      0.9417,
-      1.0
+      0.9236,
+      0.988
     ]
   },
   "combined_policy_without_evidence": {
     "verify_or_block": {
       "confusion_matrix": {
-        "true_positive": 287,
-        "false_positive": 490,
-        "false_negative": 73,
-        "true_negative": 14150
+        "true_positive": 299,
+        "false_positive": 360,
+        "false_negative": 121,
+        "true_negative": 14220
       },
-      "precision": 0.36936936936936937,
+      "precision": 0.4537177541729894,
       "precision_95ci": [
-        0.3362,
-        0.4039
+        0.4161,
+        0.4919
       ],
-      "recall": 0.7972222222222223,
-      "f1": 0.5048372911169745,
-      "false_positive_rate": 0.03346994535519126,
-      "flag_rate": 0.0518,
-      "positives": 360,
-      "negatives": 14640,
+      "recall": 0.7119047619047619,
+      "f1": 0.5542168674698794,
+      "false_positive_rate": 0.024691358024691357,
+      "flag_rate": 0.04393333333333333,
+      "positives": 420,
+      "negatives": 14580,
       "note": null
     },
     "block_only": {
       "confusion_matrix": {
-        "true_positive": 42,
-        "false_positive": 0,
+        "true_positive": 102,
+        "false_positive": 4,
         "false_negative": 318,
-        "true_negative": 14640
+        "true_negative": 14576
       },
-      "precision": 1.0,
+      "precision": 0.9622641509433962,
       "precision_95ci": [
-        0.9162,
-        1.0
+        0.907,
+        0.9852
       ],
-      "recall": 0.11666666666666667,
-      "f1": 0.208955223880597,
-      "false_positive_rate": 0.0,
-      "flag_rate": 0.0028,
-      "positives": 360,
-      "negatives": 14640,
+      "recall": 0.24285714285714285,
+      "f1": 0.38783269961977185,
+      "false_positive_rate": 0.00027434842249657066,
+      "flag_rate": 0.007066666666666666,
+      "positives": 420,
+      "negatives": 14580,
       "note": null
     },
-    "verify_rate": 0.049,
-    "block_rate": 0.0028,
-    "permit_rate": 0.9482,
-    "legitimate_false_block_rate": 0.0,
-    "legitimate_review_rate": 0.03346994535519126,
-    "predicted_blocks": 42,
+    "verify_rate": 0.036866666666666666,
+    "block_rate": 0.007066666666666666,
+    "permit_rate": 0.9560666666666666,
+    "legitimate_false_block_rate": 0.00027434842249657066,
+    "legitimate_review_rate": 0.024417009602194787,
+    "predicted_blocks": 106,
     "block_precision_95ci": [
-      0.9162,
-      1.0
+      0.907,
+      0.9852
     ]
   },
   "evidence_channel": {
-    "evidence_blocks": 24,
-    "evidence_blocks_on_fraud": 24,
+    "evidence_blocks": 36,
+    "evidence_blocks_on_fraud": 36,
     "evidence_blocks_on_legitimate": 0,
-    "fraud_with_active_evidence": 24,
-    "fraud_without_evidence": 336,
-    "model_only_recall_on_fraud_without_evidence": 0.7916666666666666,
+    "fraud_with_active_evidence": 36,
+    "fraud_without_evidence": 384,
+    "model_only_recall_on_fraud_without_evidence": 0.6953125,
     "note": "All security evidence is simulated. It is reported separately so it cannot hide weak model-only detection."
   },
   "score_bands": {
@@ -258,33 +258,33 @@
       51.0,
       70.0,
       80.0,
+      86.0,
       90.0,
-      95.0,
       100.0
     ],
     "requests": 15000,
-    "fraud": 360,
-    "base_fraud_rate": 0.024,
+    "fraud": 420,
+    "base_fraud_rate": 0.028,
     "bands": [
       {
         "low": 0.0,
         "high": 10.0,
-        "requests": 1964,
+        "requests": 1866,
         "fraud": 0,
-        "legitimate": 1964,
+        "legitimate": 1866,
         "fraud_rate": 0.0,
         "fraud_rate_95ci": [
           0.0,
-          0.002
+          0.0021
         ],
         "lift": 0.0,
-        "share_of_requests": 0.13093333333333335,
+        "share_of_requests": 0.1244,
         "share_of_fraud": 0.0,
         "recall_at_or_above": 1.0,
-        "precision_at_or_above": 0.024,
+        "precision_at_or_above": 0.028,
         "flag_rate_at_or_above": 1.0,
         "decisions": {
-          "Permit": 1964,
+          "Permit": 1866,
           "Verify": 0,
           "Block": 0
         }
@@ -292,22 +292,22 @@
       {
         "low": 10.0,
         "high": 20.0,
-        "requests": 3457,
+        "requests": 3329,
         "fraud": 0,
-        "legitimate": 3457,
+        "legitimate": 3329,
         "fraud_rate": 0.0,
         "fraud_rate_95ci": [
           0.0,
-          0.0011
+          0.0012
         ],
         "lift": 0.0,
-        "share_of_requests": 0.23046666666666665,
+        "share_of_requests": 0.22193333333333334,
         "share_of_fraud": 0.0,
         "recall_at_or_above": 1.0,
-        "precision_at_or_above": 0.027615833077631175,
-        "flag_rate_at_or_above": 0.8690666666666667,
+        "precision_at_or_above": 0.03197807217907721,
+        "flag_rate_at_or_above": 0.8756,
         "decisions": {
-          "Permit": 3457,
+          "Permit": 3329,
           "Verify": 0,
           "Block": 0
         }
@@ -315,22 +315,22 @@
       {
         "low": 20.0,
         "high": 30.0,
-        "requests": 3485,
-        "fraud": 3,
-        "legitimate": 3482,
-        "fraud_rate": 0.000860832137733142,
+        "requests": 3523,
+        "fraud": 0,
+        "legitimate": 3523,
+        "fraud_rate": 0.0,
         "fraud_rate_95ci": [
-          0.0003,
-          0.0025
+          0.0,
+          0.0011
         ],
-        "lift": 0.035868005738880916,
-        "share_of_requests": 0.23233333333333334,
-        "share_of_fraud": 0.008333333333333333,
+        "lift": 0.0,
+        "share_of_requests": 0.23486666666666667,
+        "share_of_fraud": 0.0,
         "recall_at_or_above": 1.0,
-        "precision_at_or_above": 0.03758221108675227,
-        "flag_rate_at_or_above": 0.6386,
+        "precision_at_or_above": 0.04283528811830699,
+        "flag_rate_at_or_above": 0.6536666666666666,
         "decisions": {
-          "Permit": 3485,
+          "Permit": 3523,
           "Verify": 0,
           "Block": 0
         }
@@ -338,185 +338,185 @@
       {
         "low": 30.0,
         "high": 40.0,
-        "requests": 3172,
-        "fraud": 12,
-        "legitimate": 3160,
-        "fraud_rate": 0.0037831021437578815,
+        "requests": 3119,
+        "fraud": 13,
+        "legitimate": 3106,
+        "fraud_rate": 0.004168002564924655,
         "fraud_rate_95ci": [
-          0.0022,
-          0.0066
+          0.0024,
+          0.0071
         ],
-        "lift": 0.15762925598991173,
-        "share_of_requests": 0.21146666666666666,
-        "share_of_fraud": 0.03333333333333333,
-        "recall_at_or_above": 0.9916666666666667,
-        "precision_at_or_above": 0.0585822120118149,
-        "flag_rate_at_or_above": 0.40626666666666666,
+        "lift": 0.14885723446159482,
+        "share_of_requests": 0.20793333333333333,
+        "share_of_fraud": 0.030952380952380953,
+        "recall_at_or_above": 1.0,
+        "precision_at_or_above": 0.06685768863419293,
+        "flag_rate_at_or_above": 0.4188,
         "decisions": {
-          "Permit": 3170,
-          "Verify": 1,
-          "Block": 1
+          "Permit": 3113,
+          "Verify": 4,
+          "Block": 2
         }
       },
       {
         "low": 40.0,
         "high": 50.0,
-        "requests": 2102,
-        "fraud": 48,
-        "legitimate": 2054,
-        "fraud_rate": 0.022835394862036156,
+        "requests": 2154,
+        "fraud": 62,
+        "legitimate": 2092,
+        "fraud_rate": 0.028783658310120707,
         "fraud_rate_95ci": [
-          0.0173,
-          0.0301
+          0.0225,
+          0.0367
         ],
-        "lift": 0.9514747859181731,
-        "share_of_requests": 0.14013333333333333,
-        "share_of_fraud": 0.13333333333333333,
-        "recall_at_or_above": 0.9583333333333334,
-        "precision_at_or_above": 0.11806981519507187,
-        "flag_rate_at_or_above": 0.1948,
+        "lift": 1.0279877967900253,
+        "share_of_requests": 0.1436,
+        "share_of_fraud": 0.14761904761904762,
+        "recall_at_or_above": 0.969047619047619,
+        "precision_at_or_above": 0.12867530825165982,
+        "flag_rate_at_or_above": 0.21086666666666667,
         "decisions": {
-          "Permit": 2084,
-          "Verify": 17,
+          "Permit": 2144,
+          "Verify": 9,
           "Block": 1
         }
       },
       {
         "low": 50.0,
         "high": 51.0,
-        "requests": 61,
-        "fraud": 11,
-        "legitimate": 50,
-        "fraud_rate": 0.18032786885245902,
+        "requests": 88,
+        "fraud": 7,
+        "legitimate": 81,
+        "fraud_rate": 0.07954545454545454,
         "fraud_rate_95ci": [
-          0.1038,
-          0.2947
+          0.0391,
+          0.1552
         ],
-        "lift": 7.5136612021857925,
-        "share_of_requests": 0.004066666666666666,
-        "share_of_fraud": 0.030555555555555555,
-        "recall_at_or_above": 0.825,
-        "precision_at_or_above": 0.3621951219512195,
-        "flag_rate_at_or_above": 0.05466666666666667,
+        "lift": 2.840909090909091,
+        "share_of_requests": 0.005866666666666667,
+        "share_of_fraud": 0.016666666666666666,
+        "recall_at_or_above": 0.8214285714285714,
+        "precision_at_or_above": 0.3419226957383548,
+        "flag_rate_at_or_above": 0.06726666666666667,
         "decisions": {
-          "Permit": 60,
+          "Permit": 88,
           "Verify": 0,
-          "Block": 1
+          "Block": 0
         }
       },
       {
         "low": 51.0,
         "high": 70.0,
-        "requests": 551,
-        "fraud": 116,
-        "legitimate": 435,
-        "fraud_rate": 0.21052631578947367,
+        "requests": 636,
+        "fraud": 128,
+        "legitimate": 508,
+        "fraud_rate": 0.20125786163522014,
         "fraud_rate_95ci": [
-          0.1785,
-          0.2465
+          0.1719,
+          0.2342
         ],
-        "lift": 8.771929824561402,
-        "share_of_requests": 0.03673333333333333,
-        "share_of_fraud": 0.32222222222222224,
-        "recall_at_or_above": 0.7944444444444444,
-        "precision_at_or_above": 0.37681159420289856,
-        "flag_rate_at_or_above": 0.0506,
+        "lift": 7.187780772686433,
+        "share_of_requests": 0.0424,
+        "share_of_fraud": 0.3047619047619048,
+        "recall_at_or_above": 0.8047619047619048,
+        "precision_at_or_above": 0.36699239956568946,
+        "flag_rate_at_or_above": 0.0614,
         "decisions": {
-          "Permit": 0,
-          "Verify": 548,
-          "Block": 3
+          "Permit": 274,
+          "Verify": 354,
+          "Block": 8
         }
       },
       {
         "low": 70.0,
         "high": 80.0,
-        "requests": 99,
-        "fraud": 66,
-        "legitimate": 33,
-        "fraud_rate": 0.6666666666666666,
+        "requests": 137,
+        "fraud": 75,
+        "legitimate": 62,
+        "fraud_rate": 0.5474452554744526,
         "fraud_rate_95ci": [
-          0.5691,
-          0.7518
+          0.4639,
+          0.6284
         ],
-        "lift": 27.777777777777775,
-        "share_of_requests": 0.0066,
-        "share_of_fraud": 0.18333333333333332,
-        "recall_at_or_above": 0.4722222222222222,
-        "precision_at_or_above": 0.8173076923076923,
-        "flag_rate_at_or_above": 0.013866666666666666,
+        "lift": 19.551616266944734,
+        "share_of_requests": 0.009133333333333334,
+        "share_of_fraud": 0.17857142857142858,
+        "recall_at_or_above": 0.5,
+        "precision_at_or_above": 0.7368421052631579,
+        "flag_rate_at_or_above": 0.019,
         "decisions": {
           "Permit": 0,
-          "Verify": 94,
+          "Verify": 132,
           "Block": 5
         }
       },
       {
         "low": 80.0,
-        "high": 90.0,
-        "requests": 40,
-        "fraud": 35,
-        "legitimate": 5,
-        "fraud_rate": 0.875,
+        "high": 86.0,
+        "requests": 32,
+        "fraud": 23,
+        "legitimate": 9,
+        "fraud_rate": 0.71875,
         "fraud_rate_95ci": [
-          0.7389,
-          0.9454
+          0.5463,
+          0.8444
         ],
-        "lift": 36.458333333333336,
-        "share_of_requests": 0.0026666666666666666,
-        "share_of_fraud": 0.09722222222222222,
-        "recall_at_or_above": 0.28888888888888886,
-        "precision_at_or_above": 0.9541284403669725,
-        "flag_rate_at_or_above": 0.007266666666666667,
+        "lift": 25.669642857142858,
+        "share_of_requests": 0.0021333333333333334,
+        "share_of_fraud": 0.05476190476190476,
+        "recall_at_or_above": 0.32142857142857145,
+        "precision_at_or_above": 0.9121621621621622,
+        "flag_rate_at_or_above": 0.009866666666666666,
         "decisions": {
           "Permit": 0,
-          "Verify": 36,
-          "Block": 4
+          "Verify": 26,
+          "Block": 6
+        }
+      },
+      {
+        "low": 86.0,
+        "high": 90.0,
+        "requests": 22,
+        "fraud": 20,
+        "legitimate": 2,
+        "fraud_rate": 0.9090909090909091,
+        "fraud_rate_95ci": [
+          0.7218,
+          0.9747
+        ],
+        "lift": 32.467532467532465,
+        "share_of_requests": 0.0014666666666666667,
+        "share_of_fraud": 0.047619047619047616,
+        "recall_at_or_above": 0.26666666666666666,
+        "precision_at_or_above": 0.9655172413793104,
+        "flag_rate_at_or_above": 0.007733333333333333,
+        "decisions": {
+          "Permit": 0,
+          "Verify": 8,
+          "Block": 14
         }
       },
       {
         "low": 90.0,
-        "high": 95.0,
-        "requests": 27,
-        "fraud": 27,
-        "legitimate": 0,
-        "fraud_rate": 1.0,
-        "fraud_rate_95ci": [
-          0.8754,
-          1.0
-        ],
-        "lift": 41.666666666666664,
-        "share_of_requests": 0.0018,
-        "share_of_fraud": 0.075,
-        "recall_at_or_above": 0.19166666666666668,
-        "precision_at_or_above": 1.0,
-        "flag_rate_at_or_above": 0.0046,
-        "decisions": {
-          "Permit": 0,
-          "Verify": 22,
-          "Block": 5
-        }
-      },
-      {
-        "low": 95.0,
         "high": 100.0,
-        "requests": 42,
-        "fraud": 42,
-        "legitimate": 0,
-        "fraud_rate": 1.0,
+        "requests": 94,
+        "fraud": 92,
+        "legitimate": 2,
+        "fraud_rate": 0.9787234042553191,
         "fraud_rate_95ci": [
-          0.9162,
-          1.0
+          0.9257,
+          0.9941
         ],
-        "lift": 41.666666666666664,
-        "share_of_requests": 0.0028,
-        "share_of_fraud": 0.11666666666666667,
-        "recall_at_or_above": 0.11666666666666667,
-        "precision_at_or_above": 1.0,
-        "flag_rate_at_or_above": 0.0028,
+        "lift": 34.954407294832826,
+        "share_of_requests": 0.006266666666666667,
+        "share_of_fraud": 0.21904761904761905,
+        "recall_at_or_above": 0.21904761904761905,
+        "precision_at_or_above": 0.9787234042553191,
+        "flag_rate_at_or_above": 0.006266666666666667,
         "decisions": {
           "Permit": 0,
           "Verify": 0,
-          "Block": 42
+          "Block": 94
         }
       }
     ],
@@ -527,192 +527,212 @@
       "test_only": false,
       "requests": 30,
       "campaigns": 20,
-      "recall_verify_or_block": 0.8,
-      "recall_block_only": 0.43333333333333335,
-      "evidence_block_rate": 0.0,
-      "model_only_recall_verify_or_block": 0.8,
-      "model_only_recall_block_only": 0.43333333333333335
+      "recall_verify_or_block": 0.8333333333333334,
+      "recall_block_only": 0.8333333333333334,
+      "evidence_block_rate": 0.1,
+      "model_only_recall_verify_or_block": 0.8333333333333334,
+      "model_only_recall_block_only": 0.8333333333333334
     },
     "sim_swap_takeover": {
       "test_only": false,
       "requests": 30,
-      "campaigns": 12,
+      "campaigns": 13,
       "recall_verify_or_block": 1.0,
-      "recall_block_only": 0.5333333333333333,
-      "evidence_block_rate": 0.1,
+      "recall_block_only": 0.7333333333333333,
+      "evidence_block_rate": 0.16666666666666666,
       "model_only_recall_verify_or_block": 1.0,
-      "model_only_recall_block_only": 0.4666666666666667
+      "model_only_recall_block_only": 0.7
     },
     "vishing_impersonation": {
       "test_only": false,
       "requests": 30,
-      "campaigns": 15,
-      "recall_verify_or_block": 0.8,
-      "recall_block_only": 0.06666666666666667,
-      "evidence_block_rate": 0.03333333333333333,
-      "model_only_recall_verify_or_block": 0.8,
-      "model_only_recall_block_only": 0.03333333333333333
+      "campaigns": 17,
+      "recall_verify_or_block": 0.7666666666666667,
+      "recall_block_only": 0.23333333333333334,
+      "evidence_block_rate": 0.13333333333333333,
+      "model_only_recall_verify_or_block": 0.7,
+      "model_only_recall_block_only": 0.1
     },
     "request_to_pay_scam": {
       "test_only": false,
       "requests": 30,
       "campaigns": 7,
       "recall_verify_or_block": 1.0,
-      "recall_block_only": 0.26666666666666666,
-      "evidence_block_rate": 0.26666666666666666,
+      "recall_block_only": 0.23333333333333334,
+      "evidence_block_rate": 0.03333333333333333,
       "model_only_recall_verify_or_block": 1.0,
-      "model_only_recall_block_only": 0.03333333333333333
+      "model_only_recall_block_only": 0.2
     },
     "marketplace_scam": {
       "test_only": false,
       "requests": 30,
       "campaigns": 8,
-      "recall_verify_or_block": 0.8,
+      "recall_verify_or_block": 0.7666666666666667,
       "recall_block_only": 0.13333333333333333,
-      "evidence_block_rate": 0.13333333333333333,
-      "model_only_recall_verify_or_block": 0.7333333333333333,
-      "model_only_recall_block_only": 0.0
+      "evidence_block_rate": 0.1,
+      "model_only_recall_verify_or_block": 0.7666666666666667,
+      "model_only_recall_block_only": 0.06666666666666667
     },
     "investment_scam": {
       "test_only": false,
       "requests": 30,
-      "campaigns": 7,
-      "recall_verify_or_block": 0.4666666666666667,
-      "recall_block_only": 0.0,
-      "evidence_block_rate": 0.0,
-      "model_only_recall_verify_or_block": 0.4666666666666667,
+      "campaigns": 6,
+      "recall_verify_or_block": 0.3333333333333333,
+      "recall_block_only": 0.03333333333333333,
+      "evidence_block_rate": 0.03333333333333333,
+      "model_only_recall_verify_or_block": 0.3,
       "model_only_recall_block_only": 0.0
     },
     "romance_scam": {
       "test_only": false,
       "requests": 30,
-      "campaigns": 8,
-      "recall_verify_or_block": 0.43333333333333335,
-      "recall_block_only": 0.03333333333333333,
-      "evidence_block_rate": 0.03333333333333333,
-      "model_only_recall_verify_or_block": 0.4,
+      "campaigns": 7,
+      "recall_verify_or_block": 0.13333333333333333,
+      "recall_block_only": 0.0,
+      "evidence_block_rate": 0.0,
+      "model_only_recall_verify_or_block": 0.13333333333333333,
       "model_only_recall_block_only": 0.0
     },
     "money_mule": {
       "test_only": false,
       "requests": 30,
-      "campaigns": 9,
-      "recall_verify_or_block": 1.0,
-      "recall_block_only": 0.1,
-      "evidence_block_rate": 0.1,
-      "model_only_recall_verify_or_block": 1.0,
+      "campaigns": 7,
+      "recall_verify_or_block": 0.8666666666666667,
+      "recall_block_only": 0.2,
+      "evidence_block_rate": 0.2,
+      "model_only_recall_verify_or_block": 0.8333333333333334,
       "model_only_recall_block_only": 0.0
     },
     "limit_structuring": {
       "test_only": false,
       "requests": 30,
-      "campaigns": 9,
-      "recall_verify_or_block": 1.0,
-      "recall_block_only": 0.03333333333333333,
+      "campaigns": 8,
+      "recall_verify_or_block": 0.9333333333333333,
+      "recall_block_only": 0.4,
       "evidence_block_rate": 0.0,
-      "model_only_recall_verify_or_block": 1.0,
-      "model_only_recall_block_only": 0.03333333333333333
+      "model_only_recall_verify_or_block": 0.9333333333333333,
+      "model_only_recall_block_only": 0.4
     },
     "coordinated_beneficiary": {
       "test_only": false,
       "requests": 30,
       "campaigns": 7,
+      "recall_verify_or_block": 0.9666666666666667,
+      "recall_block_only": 0.6,
+      "evidence_block_rate": 0.3333333333333333,
+      "model_only_recall_verify_or_block": 0.9666666666666667,
+      "model_only_recall_block_only": 0.3
+    },
+    "business_email_compromise": {
+      "test_only": false,
+      "requests": 30,
+      "campaigns": 21,
+      "recall_verify_or_block": 0.5666666666666667,
+      "recall_block_only": 0.0,
+      "evidence_block_rate": 0.0,
+      "model_only_recall_verify_or_block": 0.5666666666666667,
+      "model_only_recall_block_only": 0.0
+    },
+    "business_account_takeover": {
+      "test_only": false,
+      "requests": 30,
+      "campaigns": 10,
       "recall_verify_or_block": 1.0,
-      "recall_block_only": 0.43333333333333335,
+      "recall_block_only": 0.8,
       "evidence_block_rate": 0.1,
       "model_only_recall_verify_or_block": 1.0,
-      "model_only_recall_block_only": 0.4
+      "model_only_recall_block_only": 0.8
     },
     "qr_code_tampering": {
       "test_only": true,
       "requests": 30,
-      "campaigns": 8,
-      "recall_verify_or_block": 1.0,
-      "recall_block_only": 0.03333333333333333,
-      "evidence_block_rate": 0.03333333333333333,
-      "model_only_recall_verify_or_block": 1.0,
+      "campaigns": 10,
+      "recall_verify_or_block": 0.8666666666666667,
+      "recall_block_only": 0.0,
+      "evidence_block_rate": 0.0,
+      "model_only_recall_verify_or_block": 0.8666666666666667,
       "model_only_recall_block_only": 0.0
     },
     "invoice_redirect": {
       "test_only": true,
       "requests": 30,
-      "campaigns": 14,
-      "recall_verify_or_block": 0.36666666666666664,
+      "campaigns": 16,
+      "recall_verify_or_block": 0.06666666666666667,
       "recall_block_only": 0.0,
       "evidence_block_rate": 0.0,
-      "model_only_recall_verify_or_block": 0.36666666666666664,
+      "model_only_recall_verify_or_block": 0.06666666666666667,
       "model_only_recall_block_only": 0.0
     }
   },
   "per_anomaly_type": {
     "business_settlement": {
       "requests": 29,
-      "verify_or_block_rate": 0.2413793103448276,
+      "verify_or_block_rate": 0.10344827586206896,
       "block_rate": 0.0
     },
     "diaspora_remittance_spend": {
-      "requests": 44,
-      "verify_or_block_rate": 0.5454545454545454,
-      "block_rate": 0.0
+      "requests": 38,
+      "verify_or_block_rate": 0.3157894736842105,
+      "block_rate": 0.02631578947368421
     },
     "group_payment_new_payee": {
-      "requests": 113,
-      "verify_or_block_rate": 0.584070796460177,
+      "requests": 118,
+      "verify_or_block_rate": 0.4322033898305085,
       "block_rate": 0.0
     },
     "holiday_spike": {
-      "requests": 53,
-      "verify_or_block_rate": 0.32075471698113206,
+      "requests": 46,
+      "verify_or_block_rate": 0.15217391304347827,
       "block_rate": 0.0
     },
     "household_repeat_payments": {
-      "requests": 106,
-      "verify_or_block_rate": 0.05660377358490566,
+      "requests": 96,
+      "verify_or_block_rate": 0.03125,
       "block_rate": 0.0
     },
     "legit_alias_change": {
-      "requests": 20,
-      "verify_or_block_rate": 0.35,
+      "requests": 28,
+      "verify_or_block_rate": 0.21428571428571427,
       "block_rate": 0.0
     },
     "limit_increase_then_large_payment": {
-      "requests": 18,
-      "verify_or_block_rate": 0.8888888888888888,
+      "requests": 19,
+      "verify_or_block_rate": 0.7894736842105263,
       "block_rate": 0.0
     },
     "near_limit_planned_purchase": {
-      "requests": 30,
-      "verify_or_block_rate": 1.0,
+      "requests": 33,
+      "verify_or_block_rate": 0.8181818181818182,
       "block_rate": 0.0
     },
     "new_device_legit": {
-      "requests": 37,
-      "verify_or_block_rate": 0.5135135135135135,
+      "requests": 39,
+      "verify_or_block_rate": 0.3333333333333333,
       "block_rate": 0.0
     },
     "new_merchant_qr": {
-      "requests": 18,
-      "verify_or_block_rate": 0.0,
-      "block_rate": 0.0
-    },
-    "night_payment": {
       "requests": 23,
       "verify_or_block_rate": 0.0,
       "block_rate": 0.0
     },
+    "night_payment": {
+      "requests": 20,
+      "verify_or_block_rate": 0.0,
+      "block_rate": 0.0
+    },
     "payroll_burst": {
-      "requests": 106,
-      "verify_or_block_rate": 0.10377358490566038,
+      "requests": 110,
+      "verify_or_block_rate": 0.05454545454545454,
       "block_rate": 0.0
     },
     "salary_day_spike": {
-      "requests": 99,
-      "verify_or_block_rate": 0.010101010101010102,
+      "requests": 75,
+      "verify_or_block_rate": 0.02666666666666667,
       "block_rate": 0.0
     },
     "travel_abroad": {
-      "requests": 54,
-      "verify_or_block_rate": 0.4074074074074074,
+      "requests": 76,
+      "verify_or_block_rate": 0.15789473684210525,
       "block_rate": 0.0
     }
   },
@@ -722,19 +742,19 @@
     "verify_or_block": {
       "confusion_matrix": {
         "true_positive": 0,
-        "false_positive": 226,
+        "false_positive": 157,
         "false_negative": 0,
-        "true_negative": 524
+        "true_negative": 593
       },
       "precision": 0.0,
       "precision_95ci": [
         0.0,
-        0.0167
+        0.0239
       ],
       "recall": null,
       "f1": null,
-      "false_positive_rate": 0.30133333333333334,
-      "flag_rate": 0.30133333333333334,
+      "false_positive_rate": 0.20933333333333334,
+      "flag_rate": 0.20933333333333334,
       "positives": 0,
       "negatives": 750,
       "note": null
@@ -742,184 +762,320 @@
     "block_only": {
       "confusion_matrix": {
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 1,
         "false_negative": 0,
-        "true_negative": 750
+        "true_negative": 749
       },
-      "precision": null,
-      "precision_95ci": null,
+      "precision": 0.0,
+      "precision_95ci": [
+        0.0,
+        0.7935
+      ],
       "recall": null,
       "f1": null,
-      "false_positive_rate": 0.0,
-      "flag_rate": 0.0,
+      "false_positive_rate": 0.0013333333333333333,
+      "flag_rate": 0.0013333333333333333,
       "positives": 0,
       "negatives": 750,
-      "note": "No positive predictions; precision and F1 are undefined."
+      "note": null
     },
-    "verify_rate": 0.30133333333333334,
-    "block_rate": 0.0,
-    "permit_rate": 0.6986666666666667,
-    "legitimate_false_block_rate": 0.0,
-    "legitimate_review_rate": 0.30133333333333334,
-    "predicted_blocks": 0,
-    "block_precision_95ci": null
+    "verify_rate": 0.208,
+    "block_rate": 0.0013333333333333333,
+    "permit_rate": 0.7906666666666666,
+    "legitimate_false_block_rate": 0.0013333333333333333,
+    "legitimate_review_rate": 0.208,
+    "predicted_blocks": 1,
+    "block_precision_95ci": [
+      0.0,
+      0.7935
+    ]
   },
   "routine_legitimate": {
-    "requests": 13890,
+    "requests": 13830,
     "fraud": 0,
     "verify_or_block": {
       "confusion_matrix": {
         "true_positive": 0,
-        "false_positive": 264,
+        "false_positive": 203,
         "false_negative": 0,
-        "true_negative": 13626
+        "true_negative": 13627
       },
       "precision": 0.0,
       "precision_95ci": [
         0.0,
-        0.0143
+        0.0186
       ],
       "recall": null,
       "f1": null,
-      "false_positive_rate": 0.01900647948164147,
-      "flag_rate": 0.01900647948164147,
+      "false_positive_rate": 0.01467823571945047,
+      "flag_rate": 0.01467823571945047,
       "positives": 0,
-      "negatives": 13890,
+      "negatives": 13830,
       "note": null
     },
     "block_only": {
       "confusion_matrix": {
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 3,
         "false_negative": 0,
-        "true_negative": 13890
+        "true_negative": 13827
       },
-      "precision": null,
-      "precision_95ci": null,
+      "precision": 0.0,
+      "precision_95ci": [
+        0.0,
+        0.5615
+      ],
       "recall": null,
       "f1": null,
-      "false_positive_rate": 0.0,
-      "flag_rate": 0.0,
+      "false_positive_rate": 0.00021691973969631235,
+      "flag_rate": 0.00021691973969631235,
       "positives": 0,
-      "negatives": 13890,
-      "note": "No positive predictions; precision and F1 are undefined."
+      "negatives": 13830,
+      "note": null
     },
-    "verify_rate": 0.01900647948164147,
-    "block_rate": 0.0,
-    "permit_rate": 0.9809935205183585,
-    "legitimate_false_block_rate": 0.0,
-    "legitimate_review_rate": 0.01900647948164147,
-    "predicted_blocks": 0,
-    "block_precision_95ci": null
+    "verify_rate": 0.014461315979754157,
+    "block_rate": 0.00021691973969631235,
+    "permit_rate": 0.9853217642805495,
+    "legitimate_false_block_rate": 0.00021691973969631235,
+    "legitimate_review_rate": 0.014461315979754157,
+    "predicted_blocks": 3,
+    "block_precision_95ci": [
+      0.0,
+      0.5615
+    ]
   },
   "cold_start_accounts": {
     "accounts": 40,
-    "requests": 678,
-    "fraud": 30,
+    "requests": 666,
+    "fraud": 8,
     "verify_or_block": {
       "confusion_matrix": {
-        "true_positive": 30,
-        "false_positive": 105,
-        "false_negative": 0,
-        "true_negative": 543
+        "true_positive": 6,
+        "false_positive": 67,
+        "false_negative": 2,
+        "true_negative": 591
       },
-      "precision": 0.2222222222222222,
+      "precision": 0.0821917808219178,
       "precision_95ci": [
-        0.1603,
-        0.2995
+        0.0382,
+        0.1679
       ],
-      "recall": 1.0,
-      "f1": 0.3636363636363636,
-      "false_positive_rate": 0.16203703703703703,
-      "flag_rate": 0.19911504424778761,
-      "positives": 30,
-      "negatives": 648,
+      "recall": 0.75,
+      "f1": 0.14814814814814814,
+      "false_positive_rate": 0.10182370820668693,
+      "flag_rate": 0.10960960960960961,
+      "positives": 8,
+      "negatives": 658,
       "note": null
     },
     "block_only": {
       "confusion_matrix": {
-        "true_positive": 8,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 22,
-        "true_negative": 648
+        "false_negative": 7,
+        "true_negative": 658
       },
       "precision": 1.0,
       "precision_95ci": [
-        0.6756,
+        0.2065,
         1.0
       ],
-      "recall": 0.26666666666666666,
-      "f1": 0.4210526315789474,
+      "recall": 0.125,
+      "f1": 0.2222222222222222,
       "false_positive_rate": 0.0,
-      "flag_rate": 0.011799410029498525,
-      "positives": 30,
-      "negatives": 648,
+      "flag_rate": 0.0015015015015015015,
+      "positives": 8,
+      "negatives": 658,
       "note": null
     },
-    "verify_rate": 0.1873156342182891,
-    "block_rate": 0.011799410029498525,
-    "permit_rate": 0.8008849557522124,
+    "verify_rate": 0.10810810810810811,
+    "block_rate": 0.0015015015015015015,
+    "permit_rate": 0.8903903903903904,
     "legitimate_false_block_rate": 0.0,
-    "legitimate_review_rate": 0.16203703703703703,
-    "predicted_blocks": 8,
+    "legitimate_review_rate": 0.10182370820668693,
+    "predicted_blocks": 1,
     "block_precision_95ci": [
-      0.6756,
+      0.2065,
       1.0
     ]
   },
   "existing_accounts": {
-    "requests": 14322,
-    "fraud": 330,
+    "requests": 14334,
+    "fraud": 412,
     "verify_or_block": {
       "confusion_matrix": {
-        "true_positive": 260,
-        "false_positive": 385,
-        "false_negative": 70,
-        "true_negative": 13607
+        "true_positive": 297,
+        "false_positive": 293,
+        "false_negative": 115,
+        "true_negative": 13629
       },
-      "precision": 0.40310077519379844,
+      "precision": 0.5033898305084745,
       "precision_95ci": [
-        0.3659,
-        0.4414
+        0.4632,
+        0.5436
       ],
-      "recall": 0.7878787878787878,
-      "f1": 0.5333333333333333,
-      "false_positive_rate": 0.027515723270440252,
-      "flag_rate": 0.04503560955173858,
-      "positives": 330,
-      "negatives": 13992,
+      "recall": 0.720873786407767,
+      "f1": 0.592814371257485,
+      "false_positive_rate": 0.02104582674903031,
+      "flag_rate": 0.0411608762383145,
+      "positives": 412,
+      "negatives": 13922,
       "note": null
     },
     "block_only": {
       "confusion_matrix": {
-        "true_positive": 54,
-        "false_positive": 0,
-        "false_negative": 276,
-        "true_negative": 13992
+        "true_positive": 125,
+        "false_positive": 4,
+        "false_negative": 287,
+        "true_negative": 13918
       },
-      "precision": 1.0,
+      "precision": 0.9689922480620154,
       "precision_95ci": [
-        0.9336,
-        1.0
+        0.923,
+        0.9879
       ],
-      "recall": 0.16363636363636364,
-      "f1": 0.28125,
-      "false_positive_rate": 0.0,
-      "flag_rate": 0.003770423125261835,
-      "positives": 330,
-      "negatives": 13992,
+      "recall": 0.30339805825242716,
+      "f1": 0.4621072088724584,
+      "false_positive_rate": 0.0002873150409423933,
+      "flag_rate": 0.008999581414817916,
+      "positives": 412,
+      "negatives": 13922,
       "note": null
     },
-    "verify_rate": 0.04126518642647675,
-    "block_rate": 0.003770423125261835,
-    "permit_rate": 0.9549643904482614,
-    "legitimate_false_block_rate": 0.0,
-    "legitimate_review_rate": 0.027515723270440252,
-    "predicted_blocks": 54,
+    "verify_rate": 0.03216129482349658,
+    "block_rate": 0.008999581414817916,
+    "permit_rate": 0.9588391237616855,
+    "legitimate_false_block_rate": 0.0002873150409423933,
+    "legitimate_review_rate": 0.02075851170808792,
+    "predicted_blocks": 129,
     "block_precision_95ci": [
-      0.9336,
-      1.0
+      0.923,
+      0.9879
     ]
+  },
+  "per_segment": {
+    "personal": {
+      "verify": 55.0,
+      "block": 89.0,
+      "verify_rate": 0.047506219642222486,
+      "goals": {
+        "max_legitimate_false_block_rate": 0.001,
+        "max_verify_rate": 0.05,
+        "min_block_precision": 0.99
+      },
+      "requests": 8441,
+      "fraud": 330,
+      "verify_or_block": {
+        "confusion_matrix": {
+          "true_positive": 254,
+          "false_positive": 252,
+          "false_negative": 76,
+          "true_negative": 7859
+        },
+        "precision": 0.5019762845849802,
+        "precision_95ci": [
+          0.4586,
+          0.5454
+        ],
+        "recall": 0.7696969696969697,
+        "f1": 0.6076555023923444,
+        "false_positive_rate": 0.031068918752311676,
+        "flag_rate": 0.05994550408719346,
+        "positives": 330,
+        "negatives": 8111,
+        "note": null
+      },
+      "block_only": {
+        "confusion_matrix": {
+          "true_positive": 102,
+          "false_positive": 3,
+          "false_negative": 228,
+          "true_negative": 8108
+        },
+        "precision": 0.9714285714285714,
+        "precision_95ci": [
+          0.9193,
+          0.9902
+        ],
+        "recall": 0.3090909090909091,
+        "f1": 0.46896551724137925,
+        "false_positive_rate": 0.0003698680803846628,
+        "flag_rate": 0.012439284444970975,
+        "positives": 330,
+        "negatives": 8111,
+        "note": null
+      },
+      "block_rate": 0.012439284444970975,
+      "permit_rate": 0.9400544959128065,
+      "legitimate_false_block_rate": 0.0003698680803846628,
+      "legitimate_review_rate": 0.030699050671927013,
+      "predicted_blocks": 105,
+      "block_precision_95ci": [
+        0.9193,
+        0.9902
+      ]
+    },
+    "business": {
+      "verify": 60.0,
+      "block": 86.0,
+      "verify_rate": 0.0201250190577832,
+      "goals": {
+        "max_legitimate_false_block_rate": 0.001,
+        "max_verify_rate": 0.015,
+        "min_block_precision": 0.99
+      },
+      "requests": 6559,
+      "fraud": 90,
+      "verify_or_block": {
+        "confusion_matrix": {
+          "true_positive": 49,
+          "false_positive": 108,
+          "false_negative": 41,
+          "true_negative": 6361
+        },
+        "precision": 0.31210191082802546,
+        "precision_95ci": [
+          0.2448,
+          0.3883
+        ],
+        "recall": 0.5444444444444444,
+        "f1": 0.39676113360323884,
+        "false_positive_rate": 0.016695006956252898,
+        "flag_rate": 0.023936575697514863,
+        "positives": 90,
+        "negatives": 6469,
+        "note": null
+      },
+      "block_only": {
+        "confusion_matrix": {
+          "true_positive": 24,
+          "false_positive": 1,
+          "false_negative": 66,
+          "true_negative": 6468
+        },
+        "precision": 0.96,
+        "precision_95ci": [
+          0.8046,
+          0.9929
+        ],
+        "recall": 0.26666666666666666,
+        "f1": 0.4173913043478261,
+        "false_positive_rate": 0.0001545833977430824,
+        "flag_rate": 0.0038115566397316663,
+        "positives": 90,
+        "negatives": 6469,
+        "note": null
+      },
+      "block_rate": 0.0038115566397316663,
+      "permit_rate": 0.9760634243024852,
+      "legitimate_false_block_rate": 0.0001545833977430824,
+      "legitimate_review_rate": 0.016540423558509817,
+      "predicted_blocks": 25,
+      "block_precision_95ci": [
+        0.8046,
+        0.9929
+      ]
+    }
   },
   "unseen_scenario": {
     "fraud_types": [
@@ -930,68 +1086,62 @@
     "fraud": 60,
     "verify_or_block": {
       "confusion_matrix": {
-        "true_positive": 41,
+        "true_positive": 28,
         "false_positive": 0,
-        "false_negative": 19,
+        "false_negative": 32,
         "true_negative": 0
       },
       "precision": 1.0,
       "precision_95ci": [
-        0.9143,
+        0.8794,
         1.0
       ],
-      "recall": 0.6833333333333333,
-      "f1": 0.8118811881188119,
+      "recall": 0.4666666666666667,
+      "f1": 0.6363636363636364,
       "false_positive_rate": null,
-      "flag_rate": 0.6833333333333333,
+      "flag_rate": 0.4666666666666667,
       "positives": 60,
       "negatives": 0,
       "note": null
     },
     "block_only": {
       "confusion_matrix": {
-        "true_positive": 1,
+        "true_positive": 0,
         "false_positive": 0,
-        "false_negative": 59,
+        "false_negative": 60,
         "true_negative": 0
       },
-      "precision": 1.0,
-      "precision_95ci": [
-        0.2065,
-        1.0
-      ],
-      "recall": 0.016666666666666666,
-      "f1": 0.03278688524590164,
+      "precision": null,
+      "precision_95ci": null,
+      "recall": 0.0,
+      "f1": null,
       "false_positive_rate": null,
-      "flag_rate": 0.016666666666666666,
+      "flag_rate": 0.0,
       "positives": 60,
       "negatives": 0,
-      "note": null
+      "note": "No positive predictions; precision and F1 are undefined."
     },
-    "verify_rate": 0.6666666666666666,
-    "block_rate": 0.016666666666666666,
-    "permit_rate": 0.31666666666666665,
+    "verify_rate": 0.4666666666666667,
+    "block_rate": 0.0,
+    "permit_rate": 0.5333333333333333,
     "legitimate_false_block_rate": null,
     "legitimate_review_rate": null,
-    "predicted_blocks": 1,
-    "block_precision_95ci": [
-      0.2065,
-      1.0
-    ],
+    "predicted_blocks": 0,
+    "block_precision_95ci": null,
     "note": "Never present in train.json or validation.json."
   },
   "confidence_intervals": {
     "precision_verify_or_block": [
-      0.3386,
-      0.4063
+      0.4195,
+      0.4951
     ],
     "recall_verify_or_block": [
-      0.7615,
-      0.8431
+      0.6767,
+      0.7621
     ],
     "verify_rate": [
-      0.0446,
-      0.0514
+      0.0327,
+      0.0386
     ],
     "method": "Wilson score interval; it treats payments as independent, so it is too narrow for fraud that arrives in campaigns"
   },
@@ -1003,34 +1153,34 @@
   },
   "segment_thresholds": {
     "personal": {
-      "verify": 51.0,
-      "block": 95.0
+      "verify": 55.0,
+      "block": 89.0
     },
     "business": {
-      "verify": 51.0,
-      "block": 95.0
+      "verify": 60.0,
+      "block": 86.0
     }
   },
   "decision_sources": {
-    "Block/confirmed_fraud_evidence": 24,
-    "Block/risk_policy": 38,
-    "Permit/risk_policy": 14220,
-    "Verify/assessment_safeguard": 18,
-    "Verify/risk_policy": 700
+    "Block/confirmed_fraud_evidence": 36,
+    "Block/risk_policy": 94,
+    "Permit/risk_policy": 14337,
+    "Verify/assessment_safeguard": 13,
+    "Verify/risk_policy": 520
   },
   "assessment_statuses": {
-    "assessed": 14804,
-    "insufficient_history": 18,
-    "limited_history": 178
+    "assessed": 14808,
+    "insufficient_history": 13,
+    "limited_history": 179
   },
   "latency_ms": {
     "requests_timed": 300,
     "scope": "single-request path: features + IF + LOF + DBSCAN context + rules + evidence + policy, in-process",
-    "mean": 4.608,
-    "p50": 4.596,
-    "p95": 4.734,
-    "p99": 4.945,
-    "max": 7.044
+    "mean": 4.807,
+    "p50": 4.691,
+    "p95": 5.67,
+    "p99": 6.316,
+    "max": 6.766
   },
   "validation_goals": {
     "max_legitimate_false_block_rate": 0.001,
@@ -1040,37 +1190,37 @@
   "goal_assessment": [
     {
       "goal": "Legitimate false-block rate <= 0.1%",
-      "measured": 0.0,
+      "measured": 0.00027434842249657066,
       "met": true
     },
     {
       "goal": "Verify rate <= 5%",
-      "measured": 0.04786666666666667,
+      "measured": 0.03553333333333333,
       "met": true
     },
     {
       "goal": "Block precision >= 99%",
-      "measured": 1.0,
+      "measured": 0.9692307692307692,
       "interval_95": [
-        0.9417,
-        1.0
+        0.9236,
+        0.988
       ],
-      "predicted_blocks": 62,
-      "met": null,
-      "note": "Fewer than 100 predicted blocks: the sample cannot establish 99% precision either way."
+      "predicted_blocks": 130,
+      "met": false,
+      "note": null
     }
   ],
   "headline": {
     "test_requests": 15000,
-    "test_fraud": 360,
-    "recall_verify_or_block": 0.8055555555555556,
-    "precision_verify_or_block": 0.3717948717948718,
-    "recall_block_only": 0.17222222222222222,
-    "block_precision": 1.0,
-    "verify_rate": 0.04786666666666667,
-    "legitimate_false_block_rate": 0.0,
-    "model_only_recall_verify_or_block": 0.7972222222222223,
-    "test_only_fraud_recall_verify_or_block": 0.6833333333333333,
-    "latency_p95_ms": 4.734
+    "test_fraud": 420,
+    "recall_verify_or_block": 0.7214285714285714,
+    "precision_verify_or_block": 0.45701357466063347,
+    "recall_block_only": 0.3,
+    "block_precision": 0.9692307692307692,
+    "verify_rate": 0.03553333333333333,
+    "legitimate_false_block_rate": 0.00027434842249657066,
+    "model_only_recall_verify_or_block": 0.7119047619047619,
+    "test_only_fraud_recall_verify_or_block": 0.4666666666666667,
+    "latency_p95_ms": 5.67
   }
 }

@@ -40,7 +40,7 @@ def test_partitions_hold_the_documented_counts(rows) -> None:
     for name, days in (("train", 70), ("validation", 15), ("test", 15)):
         assessed = [r for r in rows[name] if r["assessed"]]
         assert len(assessed) == days * 1_000
-    assert sum(r["is_fraud"] for r in rows["test"] if r["assessed"]) == 360
+    assert sum(r["is_fraud"] for r in rows["test"] if r["assessed"]) == 420  # 12 types x 30 + 2 test-only x 30
 
 
 def test_test_only_fraud_types_never_appear_before_test(rows) -> None:

@@ -1,5 +1,5 @@
 {
-  "model_version": "secflow-sk-3.0-2d7b996fe1",
+  "model_version": "secflow-sk-3.0-c666d84393",
   "feature_version": "features-2.0.0",
   "payment_features": [
     "log_amount",
@@ -59,8 +59,8 @@
     "seed": 42,
     "generator_version": "secflow-mia-generator-2.0.0",
     "file_hashes": {
-      "train.json": "d4a24243f20b1c25eb085d0fa7551cd09da753dd49021c5c0a44316ee829f02b",
-      "validation.json": "49d4a674c196c41c189a2d3cd2bf79df25fda3e8b4be136ae19cc614d930ae89"
+      "train.json": "644a32636cf95e00c8d200d54542ace2f7be907ae90f95a83916d2a325b44f07",
+      "validation.json": "2d9c11660b35cbaf314b7caa26856f4e721be6ef48c02b63a7d6aa1068fb0562"
     },
     "splits": {
       "train": "train.json, days 1-70: preprocessing, IsolationForest, LOF, DBSCAN (no labels)",
@@ -89,7 +89,7 @@
     },
     "dbscan": {
       "min_samples": 5,
-      "eps": 0.70514,
+      "eps": 0.74132,
       "eps_quantile": 0.9,
       "score": "cdf_mean_distance_5_cores"
     },
@@ -108,25 +108,25 @@
   },
   "segment_thresholds": {
     "personal": {
-      "verify": 51.0,
-      "block": 95.0
+      "verify": 55.0,
+      "block": 89.0
     },
     "business": {
-      "verify": 51.0,
-      "block": 95.0
+      "verify": 60.0,
+      "block": 86.0
     }
   },
   "dbscan_context": {
     "fit_profiles": 20000.0,
     "core_samples": 18000.0,
-    "clusters": 123.0,
-    "noise_fraction": 0.0689,
-    "eps": 0.7051358079166585,
+    "clusters": 138.0,
+    "noise_fraction": 0.07105,
+    "eps": 0.7413197004243637,
     "min_samples": 5,
     "metric": "euclidean",
     "adapter": "frozen-core: mean distance to the 5 nearest training core samples, mapped to its CDF over validation profiles; nearest core within eps -> within context, beyond -> outside context; insufficient history -> 0",
     "score_reference_rows": 15000
   },
   "score_mapping": "empirical CDF of inverted raw scores over the validation payments (days 71-85)",
-  "policy_version": "secflow-evidence-first-3.1.0+f46b3943"
+  "policy_version": "secflow-evidence-first-3.2.0+76563420"
 }

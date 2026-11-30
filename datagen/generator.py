@@ -67,6 +67,8 @@ FRAUD_TYPES = (
     "money_mule",
     "limit_structuring",
     "coordinated_beneficiary",
+    "business_email_compromise",
+    "business_account_takeover",
 )
 TEST_ONLY_FRAUD_TYPES = ("qr_code_tampering", "invoice_redirect")
 ALL_FRAUD_TYPES = FRAUD_TYPES + TEST_ONLY_FRAUD_TYPES
@@ -1067,6 +1069,60 @@ class _Generator:
                                       scheme=("b2b", None, None)))
         return drafts
 
+    def _business_victim(self, day_start: int, needed: float) -> str:
+        """An established business account with room for `needed` MDL today."""
+        candidates = [a for a in self._active_accounts(day_start) if self._is_business(a) and not self.params[a].cold_start]
+        roomy = self._with_room(candidates, day_start, needed)
+        return self._choice(roomy or candidates)
+
+    def _fraud_business_email_compromise(self, plan: _Plan, day_start: int) -> list[Draft]:
+        """A spoofed e-mail makes the company's own accountant pay a fake "new supplier" a large b2b sum.
+
+        Everything about the session is ordinary (own device, strong sign-in, home country); only the
+        payee is new and the amount is well above what this business usually pays.
+        """
+        victim = self._business_victim(day_start, needed=30_000)
+        supplier = self._new_counterparty(day_start, 0.95, recent_alias=0.0)
+        device = self.devices[victim][0]
+        method = self._choice(["password_otp", "biometric"])
+        start = self._campaign_start(day_start, plan.size * 3 * HOUR)
+        session = self._session(victim, device, start, method, 0, HOME_COUNTRY)
+        drafts, ts = [], start
+        for _ in range(plan.size):  # a second, "remaining balance" transfer sometimes follows
+            amount = self._amount(victim, float(self.rng.uniform(2.5, 8.0)), 0.25)
+            drafts.append(self._draft(ts, victim, supplier, self._must_fit(victim, ts, amount), device, session, method,
+                                      HOME_COUNTRY, fraud_type=plan.kind, is_anomaly=True, campaign_id=plan.campaign_id,
+                                      scheme=("b2b", None, None)))
+            ts = self._clamp(ts + int(self.rng.integers(HOUR, 3 * HOUR)), day_start)
+        if self.rng.random() < 0.15:
+            recorded = drafts[-1].ts + int(self.rng.integers(HOUR, 4 * HOUR))
+            self._add_evidence("fraud_controlled_beneficiary", "counterparty", supplier, recorded, recorded, None)
+        return drafts
+
+    def _fraud_business_account_takeover(self, plan: _Plan, day_start: int) -> list[Draft]:
+        """Stolen online-banking credentials: a new device sends several large payments to new payees."""
+        victim = self._business_victim(day_start, needed=60_000)
+        subtle = self.rng.random() < 0.2
+        device = self._new_device()
+        failures = 0 if subtle else int(min(5, 1 + self.rng.poisson(1.2)))
+        ip = HOME_COUNTRY if subtle or self.rng.random() < 0.5 else self._foreign_country(VPN_COUNTRIES)
+        method = self._choice(["password", "password_otp", "otp"])
+        start = self._campaign_start(day_start, plan.size * 1_200, night_bias=0.4)
+        session = self._session(victim, device, start, method, failures, ip)
+        payees = [self._new_counterparty(start, 0.5, recent_alias=0.4) for _ in range(int(self.rng.integers(2, 4)))]
+        drafts, ts = [], start
+        for index in range(plan.size):
+            factor = float(self.rng.uniform(1.2, 2.5)) if subtle else float(self.rng.uniform(3.0, 10.0))
+            amount = self._amount(victim, factor, 0.2)
+            drafts.append(self._draft(ts, victim, payees[index % len(payees)], self._must_fit(victim, ts, amount),
+                                      device, session, method, ip, fraud_type=plan.kind, is_anomaly=not subtle,
+                                      campaign_id=plan.campaign_id, scheme=("b2b", None, None)))
+            ts = self._clamp(ts + int(self.rng.integers(180, 1_200)), day_start)
+        if self.rng.random() < 0.3:
+            recorded = drafts[0].ts + int(self.rng.integers(120, 600))
+            self._add_evidence("compromised_session", "session", session, recorded, start - 300, recorded + 30 * DAY_SECONDS)
+        return drafts
+
     # -- unusual but legitimate -----------------------------------------
     def unusual(self, plan: _Plan, day_start: int) -> list[Draft]:
         drafts: list[Draft] = getattr(self, f"_unusual_{plan.kind}")(plan, day_start)
@@ -1315,6 +1371,8 @@ FRAUD_SIZES = {
     "coordinated_beneficiary": (3, 7),
     "qr_code_tampering": (2, 5),
     "invoice_redirect": (1, 3),
+    "business_email_compromise": (1, 2),
+    "business_account_takeover": (2, 4),
 }
 ANOMALY_SIZES = {
     "near_limit_planned_purchase": (1, 1),
