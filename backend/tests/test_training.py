@@ -84,10 +84,14 @@ def test_score_mapping_is_a_bounded_monotonic_cdf() -> None:
 
 def test_dbscan_context_scores_distance_from_the_frozen_cores() -> None:
     rng = np.random.default_rng(1)
-    context = DbscanContext(eps=0.5, min_samples=5).fit(rng.normal(0, 0.1, (300, 2)))
+    profiles = rng.normal(0, 0.1, (300, 2))
+    context = DbscanContext(eps=0.5, min_samples=5).fit(profiles)
+    with pytest.raises(BundleError):  # no CDF reference yet
+        context.score(profiles[:1], ["ok"])
+    context.set_reference(context.raw_scores(profiles))
     near, far, unknown = context.score(np.array([[0.0, 0.0], [50.0, 50.0], [0.0, 0.0]]),
                                        ["ok", "ok", "insufficient_history"])
-    assert (near.status, near.score) == ("within_context", 0.0)
+    assert near.status == "within_context" and near.score < 0.5  # closer to the cores than most profiles
     assert (far.status, far.score) == ("outside_context", 1.0)
     assert (unknown.status, unknown.score) == ("insufficient_history", 0.0)
 

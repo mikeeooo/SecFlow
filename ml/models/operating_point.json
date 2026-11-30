@@ -1,17 +1,17 @@
 {
-  "verify_threshold": 68.0,
-  "block_threshold": 86.0,
+  "verify_threshold": 51.0,
+  "block_threshold": 95.0,
   "source": "validated",
-  "version": "op-2a3627bb",
-  "model_version": "secflow-sk-3.0-4b97752f19",
+  "version": "op-a663a4c6",
+  "model_version": "secflow-sk-3.0-2d7b996fe1",
   "segments": {
     "personal": {
-      "verify": 68.0,
-      "block": 86.0
+      "verify": 51.0,
+      "block": 95.0
     },
     "business": {
-      "verify": 68.0,
-      "block": 86.0
+      "verify": 51.0,
+      "block": 95.0
     }
   }
 }

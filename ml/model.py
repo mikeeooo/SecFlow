@@ -4,11 +4,12 @@
 * LocalOutlierFactor (novelty mode) compares the local density of a payment's amount features with
   that of its 20 nearest training neighbours.
 * DBSCAN clusters trailing 24-hour account profiles. DBSCAN cannot score new points, so we keep the
-  training core samples and measure how far a new profile lies from the nearest one.
+  training core samples. The nearest core decides the status (within or outside a neighbourhood);
+  the mean distance to the 5 nearest cores is the raw context score.
 
-IsolationForest and LOF return raw scores on different scales. Each raw score is mapped to its
-empirical CDF over the validation payments, giving a value in [0, 1]: 0.9 means "more unusual than
-90% of validation payments". None of this reads a label.
+The three raw scores live on different scales. Each is mapped to its empirical CDF over the
+validation payments, giving a value in [0, 1]: 0.9 means "more unusual than 90% of validation
+payments". None of this reads a label.
 """
 
 from __future__ import annotations
@@ -55,11 +56,14 @@ def cdf(reference: np.ndarray, raw: np.ndarray) -> np.ndarray:
     return np.searchsorted(reference, raw, side="right") / len(reference)
 
 
+CONTEXT_NEIGHBORS = 5  # cores averaged for the raw context score, the same as DBSCAN's min_samples
+
+
 @dataclass(frozen=True)
 class ContextResult:
-    score: float  # 0 inside a core neighbourhood, up to 1 at twice eps or further
+    score: float  # CDF of the mean distance to the 5 nearest cores over validation; 0 without history
     status: str  # within_context | outside_context | insufficient_history
-    distance: float | None
+    distance: float | None  # distance to the nearest core sample
     cluster: int | None  # cluster of the core neighbourhood the profile falls in
     nearest_cluster: int  # closest cluster, also for profiles outside every neighbourhood
 
@@ -71,6 +75,7 @@ class DbscanContext:
         self.eps = float(eps)
         self.min_samples = int(min_samples)
         self.metric = "euclidean"
+        self.reference: np.ndarray | None = None  # sorted raw scores of the validation profiles
 
     def fit(self, profiles: np.ndarray) -> DbscanContext:
         self.scaler = StandardScaler().fit(profiles)
@@ -78,7 +83,7 @@ class DbscanContext:
         labels = DBSCAN(eps=self.eps, min_samples=self.min_samples).fit(scaled)
         self.core_samples = scaled[labels.core_sample_indices_]
         self.core_labels = labels.labels_[labels.core_sample_indices_]
-        self.nn = NearestNeighbors(n_neighbors=1).fit(self.core_samples)
+        self.nn = NearestNeighbors(n_neighbors=CONTEXT_NEIGHBORS).fit(self.core_samples)
         self.summary = {
             "fit_profiles": float(len(scaled)),
             "core_samples": float(len(self.core_samples)),
@@ -87,18 +92,32 @@ class DbscanContext:
         }
         return self
 
-    def score(self, profiles: np.ndarray, statuses: list[str]) -> list[ContextResult]:
+    def _neighbours(self, profiles: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Nearest-core distance, nearest-core index and mean distance to the 5 nearest cores."""
         distances, indices = self.nn.kneighbors(self.scaler.transform(profiles))
+        return distances[:, 0], indices[:, 0], distances.mean(axis=1)
+
+    def raw_scores(self, profiles: np.ndarray) -> np.ndarray:
+        return self._neighbours(profiles)[2]
+
+    def set_reference(self, raw: np.ndarray) -> None:
+        """Freeze the validation raw scores that the CDF mapping compares new profiles with."""
+        self.reference = np.sort(np.asarray(raw, dtype=np.float64))
+
+    def score(self, profiles: np.ndarray, statuses: list[str]) -> list[ContextResult]:
+        if self.reference is None:
+            raise BundleError("The DBSCAN context has no score reference; retrain the model.")
+        nearest, indices, raw = self._neighbours(profiles)
+        mapped = cdf(self.reference, raw)
         results = []
-        for distance, index, status in zip(distances[:, 0], indices[:, 0], statuses, strict=True):
+        for distance, index, score, status in zip(nearest, indices, mapped, statuses, strict=True):
             cluster = int(self.core_labels[index])
             if status != "ok":  # fewer than three earlier payments: no profile to compare
                 results.append(ContextResult(0.0, "insufficient_history", None, None, cluster))
             elif distance <= self.eps:
-                results.append(ContextResult(0.0, "within_context", float(distance), cluster, cluster))
+                results.append(ContextResult(float(score), "within_context", float(distance), cluster, cluster))
             else:
-                score = min(1.0, (distance - self.eps) / self.eps)
-                results.append(ContextResult(score, "outside_context", float(distance), None, cluster))
+                results.append(ContextResult(float(score), "outside_context", float(distance), None, cluster))
         return results
 
 

@@ -1,5 +1,5 @@
 {
-  "model_version": "secflow-sk-3.0-4b97752f19",
+  "model_version": "secflow-sk-3.0-2d7b996fe1",
   "feature_version": "features-2.0.0",
   "payment_features": [
     "log_amount",
@@ -64,7 +64,7 @@
     },
     "splits": {
       "train": "train.json, days 1-70: preprocessing, IsolationForest, LOF, DBSCAN (no labels)",
-      "validation_mapping": "validation.json, days 71-85: IF and LOF score references (no labels)",
+      "validation_mapping": "validation.json, days 71-85: IF, LOF and DBSCAN score references (no labels)",
       "validation_selection": "validation.json, days 71-85: Verify/Block threshold search (labels)"
     }
   },
@@ -90,29 +90,30 @@
     "dbscan": {
       "min_samples": 5,
       "eps": 0.70514,
-      "eps_quantile": 0.9
+      "eps_quantile": 0.9,
+      "score": "cdf_mean_distance_5_cores"
     },
     "weights": {
-      "isolation_forest": 0.65,
+      "isolation_forest": 0.4,
       "lof": 0.05,
-      "dbscan": 0.0,
-      "rules": 0.3
+      "dbscan": 0.05,
+      "rules": 0.5
     }
   },
   "combination_weights": {
-    "isolation_forest": 0.65,
+    "isolation_forest": 0.4,
     "lof": 0.05,
-    "dbscan": 0.0,
-    "rules": 0.3
+    "dbscan": 0.05,
+    "rules": 0.5
   },
   "segment_thresholds": {
     "personal": {
-      "verify": 68.0,
-      "block": 86.0
+      "verify": 51.0,
+      "block": 95.0
     },
     "business": {
-      "verify": 68.0,
-      "block": 86.0
+      "verify": 51.0,
+      "block": 95.0
     }
   },
   "dbscan_context": {
@@ -123,8 +124,9 @@
     "eps": 0.7051358079166585,
     "min_samples": 5,
     "metric": "euclidean",
-    "adapter": "frozen-core: within eps of a training core sample -> 0, beyond -> min(1, (d - eps) / eps), insufficient history -> 0"
+    "adapter": "frozen-core: mean distance to the 5 nearest training core samples, mapped to its CDF over validation profiles; nearest core within eps -> within context, beyond -> outside context; insufficient history -> 0",
+    "score_reference_rows": 15000
   },
   "score_mapping": "empirical CDF of inverted raw scores over the validation payments (days 71-85)",
-  "policy_version": "secflow-evidence-first-3.0.0+c4573fe9"
+  "policy_version": "secflow-evidence-first-3.1.0+f46b3943"
 }

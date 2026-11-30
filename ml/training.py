@@ -3,7 +3,7 @@
 1. Replay train.json and validation.json in time order and build each payment's features from the
    events before it.
 2. Fit the preprocessor, IsolationForest, LOF and DBSCAN on train.json. No labels.
-3. Score validation.json. Its raw IF and LOF scores become the CDF references. No labels.
+3. Score validation.json. Its raw IF, LOF and DBSCAN-context scores become the CDF references. No labels.
 4. Open the validation labels and grid-search the Verify/Block pair that flags the most fraud within
    the goals in config/policy.json.
 
@@ -49,6 +49,8 @@ DBSCAN_MIN_SAMPLES, DBSCAN_EPS_QUANTILE, DBSCAN_FIT_ROWS = 5, 0.90, 20_000
 WEIGHT_ALTERNATIVES = (
     {"isolation_forest": 0.25, "lof": 0.25, "dbscan": 0.25, "rules": 0.25},
     {"isolation_forest": 0.35, "lof": 0.25, "dbscan": 0.10, "rules": 0.30},
+    {"isolation_forest": 0.65, "lof": 0.05, "dbscan": 0.00, "rules": 0.30},
+    {"isolation_forest": 0.30, "lof": 0.05, "dbscan": 0.10, "rules": 0.55},
     {"isolation_forest": 0.50, "lof": 0.00, "dbscan": 0.00, "rules": 0.50},
     {"isolation_forest": 1.00, "lof": 0.00, "dbscan": 0.00, "rules": 0.00},
     {"isolation_forest": 0.00, "lof": 0.00, "dbscan": 0.00, "rules": 1.00},
@@ -170,6 +172,8 @@ def train_models(train_path: Path, validation_path: Path, models_dir: Path, poli
     x_val = fitted["preprocessor"].transform(table["payment"][is_val])
     if_raw = -fitted["iforest"].score_samples(x_val)
     lof_raw = -fitted["lof"].score_samples(x_val[:, LOF_COLUMNS])
+    val_context_ok = context_ok[is_val]
+    fitted["dbscan"].set_reference(fitted["dbscan"].raw_scores(table["context"][is_val][val_context_ok]))
     contexts = fitted["dbscan"].score(table["context"][is_val], [s.context_status for s in snapshots])
     rules = [evaluate_rules(s.facts, s.history_status, policy) for s in snapshots]
     components = np.column_stack([
@@ -193,7 +197,7 @@ def train_models(train_path: Path, validation_path: Path, models_dir: Path, poli
         "isolation_forest": {"n_estimators": IF_TREES, "max_samples": IF_SAMPLES},
         "lof": {"subspace": "amount", "n_neighbors": LOF_NEIGHBORS, "fit_rows_requested": LOF_FIT_ROWS},
         "dbscan": {"min_samples": DBSCAN_MIN_SAMPLES, "eps": round(fitted["dbscan"].eps, 5),
-                   "eps_quantile": DBSCAN_EPS_QUANTILE},
+                   "eps_quantile": DBSCAN_EPS_QUANTILE, "score": "cdf_mean_distance_5_cores"},
         "weights": weights,
     }
     material = json.dumps({"files": hashes, "selection": selection, "features": FEATURE_VERSION,
@@ -215,7 +219,7 @@ def train_models(train_path: Path, validation_path: Path, models_dir: Path, poli
             "file_hashes": hashes,
             "splits": {
                 "train": "train.json, days 1-70: preprocessing, IsolationForest, LOF, DBSCAN (no labels)",
-                "validation_mapping": "validation.json, days 71-85: IF and LOF score references (no labels)",
+                "validation_mapping": "validation.json, days 71-85: IF, LOF and DBSCAN score references (no labels)",
                 "validation_selection": "validation.json, days 71-85: Verify/Block threshold search (labels)",
             },
         },
@@ -233,8 +237,10 @@ def train_models(train_path: Path, validation_path: Path, models_dir: Path, poli
         "segment_thresholds": segment_thresholds,
         "dbscan_context": {
             **dbscan.summary, "eps": dbscan.eps, "min_samples": dbscan.min_samples, "metric": dbscan.metric,
-            "adapter": ("frozen-core: within eps of a training core sample -> 0, beyond -> min(1, (d - eps) / eps), "
+            "adapter": ("frozen-core: mean distance to the 5 nearest training core samples, mapped to its CDF over "
+                        "validation profiles; nearest core within eps -> within context, beyond -> outside context; "
                         "insufficient history -> 0"),
+            "score_reference_rows": len(dbscan.reference),
         },
         "score_mapping": "empirical CDF of inverted raw scores over the validation payments (days 71-85)",
         "policy_version": policy.version,

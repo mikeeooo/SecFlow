@@ -774,6 +774,11 @@
         "types": [
          "number"
         ]
+       },
+       "score_reference_rows": {
+        "types": [
+         "number"
+        ]
        }
       },
       "types": [
@@ -852,6 +857,11 @@
        "array"
       ]
      },
+     "policy_version": {
+      "types": [
+       "string"
+      ]
+     },
      "random_seed": {
       "types": [
        "number"
@@ -920,6 +930,11 @@
          "min_samples": {
           "types": [
            "number"
+          ]
+         },
+         "score": {
+          "types": [
+           "string"
           ]
          }
         },
@@ -1401,38 +1416,6 @@
    },
    "training": {
     "keys": {
-     "calibration_component_average_precision": {
-      "keys": {
-       "combined": {
-        "types": [
-         "number"
-        ]
-       },
-       "dbscan": {
-        "types": [
-         "number"
-        ]
-       },
-       "isolation_forest": {
-        "types": [
-         "number"
-        ]
-       },
-       "lof": {
-        "types": [
-         "number"
-        ]
-       },
-       "rules": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
      "holdout_accounts": {
       "types": [
        "number"
@@ -1549,8 +1532,7 @@
           },
           "fit_rows_requested": {
            "types": [
-            "number",
-            "string"
+            "number"
            ]
           },
           "fit_seconds": {
@@ -1566,16 +1548,6 @@
           "subspace": {
            "types": [
             "string"
-           ]
-          },
-          "training_lof_median": {
-           "types": [
-            "number"
-           ]
-          },
-          "training_lof_p99": {
-           "types": [
-            "number"
            ]
           },
           "validation_average_precision": {
@@ -1628,81 +1600,19 @@
        },
        "personal": {
         "keys": {
-         "chosen": {
-          "keys": {
-           "block_precision": {
-            "types": [
-             "number"
-            ]
-           },
-           "block_rate": {
-            "types": [
-             "number"
-            ]
-           },
-           "block_threshold": {
-            "types": [
-             "number"
-            ]
-           },
-           "false_blocks": {
-            "types": [
-             "number"
-            ]
-           },
-           "legitimate_false_block_rate": {
-            "types": [
-             "number"
-            ]
-           },
-           "meets_goals": {
-            "types": [
-             "boolean"
-            ]
-           },
-           "predicted_blocks": {
-            "types": [
-             "number"
-            ]
-           },
-           "recall_block_only": {
-            "types": [
-             "number"
-            ]
-           },
-           "recall_verify_or_block": {
-            "types": [
-             "number"
-            ]
-           },
-           "verify_rate": {
-            "types": [
-             "number"
-            ]
-           },
-           "verify_threshold": {
-            "types": [
-             "number"
-            ]
-           }
-          },
-          "types": [
-           "object"
-          ]
-         },
          "fallback": {
           "types": [
            "boolean"
           ]
          },
-         "feasible_candidates": {
+         "fraud": {
           "types": [
            "number"
           ]
          },
-         "fraud": {
+         "reason": {
           "types": [
-           "number"
+           "string"
           ]
          },
          "requests": {
@@ -1921,6 +1831,11 @@
         },
         "types": [
          "object"
+        ]
+       },
+       "verify_budget": {
+        "types": [
+         "number"
         ]
        }
       },
@@ -2401,6 +2316,11 @@
         "number"
        ]
       },
+      "mean_dbscan": {
+       "types": [
+        "number"
+       ]
+      },
       "mean_isolation_forest": {
        "types": [
         "number"
@@ -2669,6 +2589,12 @@
        ]
       },
       "latency_mean_ms": {
+       "types": [
+        "null",
+        "number"
+       ]
+      },
+      "mean_dbscan": {
        "types": [
         "null",
         "number"
@@ -4114,241 +4040,6 @@
      "object"
     ]
    },
-   "drift_billers": {
-    "keys": {
-     "biller_ids": {
-      "items": {
-       "types": [
-        "string"
-       ]
-      },
-      "types": [
-       "array"
-      ]
-     },
-     "block_only": {
-      "keys": {
-       "confusion_matrix": {
-        "keys": {
-         "false_negative": {
-          "types": [
-           "number"
-          ]
-         },
-         "false_positive": {
-          "types": [
-           "number"
-          ]
-         },
-         "true_negative": {
-          "types": [
-           "number"
-          ]
-         },
-         "true_positive": {
-          "types": [
-           "number"
-          ]
-         }
-        },
-        "types": [
-         "object"
-        ]
-       },
-       "f1": {
-        "types": [
-         "null"
-        ]
-       },
-       "false_positive_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "flag_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "negatives": {
-        "types": [
-         "number"
-        ]
-       },
-       "note": {
-        "types": [
-         "null"
-        ]
-       },
-       "positives": {
-        "types": [
-         "number"
-        ]
-       },
-       "precision": {
-        "types": [
-         "number"
-        ]
-       },
-       "precision_95ci": {
-        "items": {
-         "types": [
-          "number"
-         ]
-        },
-        "types": [
-         "array"
-        ]
-       },
-       "recall": {
-        "types": [
-         "null"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "block_precision_95ci": {
-      "items": {
-       "types": [
-        "number"
-       ]
-      },
-      "types": [
-       "array"
-      ]
-     },
-     "block_rate": {
-      "types": [
-       "number"
-      ]
-     },
-     "fraud": {
-      "types": [
-       "number"
-      ]
-     },
-     "legitimate_false_block_rate": {
-      "types": [
-       "number"
-      ]
-     },
-     "legitimate_review_rate": {
-      "types": [
-       "number"
-      ]
-     },
-     "permit_rate": {
-      "types": [
-       "number"
-      ]
-     },
-     "predicted_blocks": {
-      "types": [
-       "number"
-      ]
-     },
-     "requests": {
-      "types": [
-       "number"
-      ]
-     },
-     "verify_or_block": {
-      "keys": {
-       "confusion_matrix": {
-        "keys": {
-         "false_negative": {
-          "types": [
-           "number"
-          ]
-         },
-         "false_positive": {
-          "types": [
-           "number"
-          ]
-         },
-         "true_negative": {
-          "types": [
-           "number"
-          ]
-         },
-         "true_positive": {
-          "types": [
-           "number"
-          ]
-         }
-        },
-        "types": [
-         "object"
-        ]
-       },
-       "f1": {
-        "types": [
-         "null"
-        ]
-       },
-       "false_positive_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "flag_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "negatives": {
-        "types": [
-         "number"
-        ]
-       },
-       "note": {
-        "types": [
-         "null"
-        ]
-       },
-       "positives": {
-        "types": [
-         "number"
-        ]
-       },
-       "precision": {
-        "types": [
-         "number"
-        ]
-       },
-       "precision_95ci": {
-        "items": {
-         "types": [
-          "number"
-         ]
-        },
-        "types": [
-         "array"
-        ]
-       },
-       "recall": {
-        "types": [
-         "null"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "verify_rate": {
-      "types": [
-       "number"
-      ]
-     }
-    },
-    "types": [
-     "object"
-    ]
-   },
    "evidence_channel": {
     "keys": {
      "evidence_blocks": {
@@ -4646,12 +4337,13 @@
       },
       "met": {
        "types": [
-        "boolean"
+        "boolean",
+        "null"
        ]
       },
       "note": {
        "types": [
-        "null"
+        "string"
        ]
       },
       "predicted_blocks": {
@@ -4718,241 +4410,6 @@
      "test_requests": {
       "types": [
        "number"
-      ]
-     },
-     "verify_rate": {
-      "types": [
-       "number"
-      ]
-     }
-    },
-    "types": [
-     "object"
-    ]
-   },
-   "holdout_accounts": {
-    "keys": {
-     "accounts": {
-      "types": [
-       "number"
-      ]
-     },
-     "block_only": {
-      "keys": {
-       "confusion_matrix": {
-        "keys": {
-         "false_negative": {
-          "types": [
-           "number"
-          ]
-         },
-         "false_positive": {
-          "types": [
-           "number"
-          ]
-         },
-         "true_negative": {
-          "types": [
-           "number"
-          ]
-         },
-         "true_positive": {
-          "types": [
-           "number"
-          ]
-         }
-        },
-        "types": [
-         "object"
-        ]
-       },
-       "f1": {
-        "types": [
-         "number"
-        ]
-       },
-       "false_positive_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "flag_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "negatives": {
-        "types": [
-         "number"
-        ]
-       },
-       "note": {
-        "types": [
-         "null"
-        ]
-       },
-       "positives": {
-        "types": [
-         "number"
-        ]
-       },
-       "precision": {
-        "types": [
-         "number"
-        ]
-       },
-       "precision_95ci": {
-        "items": {
-         "types": [
-          "number"
-         ]
-        },
-        "types": [
-         "array"
-        ]
-       },
-       "recall": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "block_precision_95ci": {
-      "items": {
-       "types": [
-        "number"
-       ]
-      },
-      "types": [
-       "array"
-      ]
-     },
-     "block_rate": {
-      "types": [
-       "number"
-      ]
-     },
-     "fraud": {
-      "types": [
-       "number"
-      ]
-     },
-     "legitimate_false_block_rate": {
-      "types": [
-       "number"
-      ]
-     },
-     "legitimate_review_rate": {
-      "types": [
-       "number"
-      ]
-     },
-     "note": {
-      "types": [
-       "string"
-      ]
-     },
-     "permit_rate": {
-      "types": [
-       "number"
-      ]
-     },
-     "predicted_blocks": {
-      "types": [
-       "number"
-      ]
-     },
-     "requests": {
-      "types": [
-       "number"
-      ]
-     },
-     "verify_or_block": {
-      "keys": {
-       "confusion_matrix": {
-        "keys": {
-         "false_negative": {
-          "types": [
-           "number"
-          ]
-         },
-         "false_positive": {
-          "types": [
-           "number"
-          ]
-         },
-         "true_negative": {
-          "types": [
-           "number"
-          ]
-         },
-         "true_positive": {
-          "types": [
-           "number"
-          ]
-         }
-        },
-        "types": [
-         "object"
-        ]
-       },
-       "f1": {
-        "types": [
-         "number"
-        ]
-       },
-       "false_positive_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "flag_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "negatives": {
-        "types": [
-         "number"
-        ]
-       },
-       "note": {
-        "types": [
-         "null"
-        ]
-       },
-       "positives": {
-        "types": [
-         "number"
-        ]
-       },
-       "precision": {
-        "types": [
-         "number"
-        ]
-       },
-       "precision_95ci": {
-        "items": {
-         "types": [
-          "number"
-         ]
-        },
-        "types": [
-         "array"
-        ]
-       },
-       "recall": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
       ]
      },
      "verify_rate": {
@@ -5378,11 +4835,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "null"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -5394,11 +4846,6 @@
         ]
        },
        "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "single_victim_recall": {
         "types": [
          "number"
         ]
@@ -5435,11 +4882,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "number"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -5453,11 +4895,6 @@
        "requests": {
         "types": [
          "number"
-        ]
-       },
-       "single_victim_recall": {
-        "types": [
-         "null"
         ]
        },
        "test_only": {
@@ -5492,11 +4929,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "null"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -5508,11 +4940,6 @@
         ]
        },
        "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "single_victim_recall": {
         "types": [
          "number"
         ]
@@ -5549,11 +4976,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "number"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -5565,11 +4987,6 @@
         ]
        },
        "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "single_victim_recall": {
         "types": [
          "number"
         ]
@@ -5606,11 +5023,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "null"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -5622,11 +5034,6 @@
         ]
        },
        "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "single_victim_recall": {
         "types": [
          "number"
         ]
@@ -5663,11 +5070,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "number"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -5679,11 +5081,6 @@
         ]
        },
        "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "single_victim_recall": {
         "types": [
          "number"
         ]
@@ -5720,11 +5117,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "null"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -5736,11 +5128,6 @@
         ]
        },
        "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "single_victim_recall": {
         "types": [
          "number"
         ]
@@ -5777,11 +5164,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "number"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -5795,11 +5177,6 @@
        "requests": {
         "types": [
          "number"
-        ]
-       },
-       "single_victim_recall": {
-        "types": [
-         "null"
         ]
        },
        "test_only": {
@@ -5834,11 +5211,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "number"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -5852,11 +5224,6 @@
        "requests": {
         "types": [
          "number"
-        ]
-       },
-       "single_victim_recall": {
-        "types": [
-         "null"
         ]
        },
        "test_only": {
@@ -5891,11 +5258,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "null"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -5907,11 +5269,6 @@
         ]
        },
        "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "single_victim_recall": {
         "types": [
          "number"
         ]
@@ -5948,11 +5305,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "null"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -5964,11 +5316,6 @@
         ]
        },
        "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "single_victim_recall": {
         "types": [
          "number"
         ]
@@ -6005,11 +5352,6 @@
          "number"
         ]
        },
-       "multi_victim_recall": {
-        "types": [
-         "null"
-        ]
-       },
        "recall_block_only": {
         "types": [
          "number"
@@ -6025,1155 +5367,9 @@
          "number"
         ]
        },
-       "single_victim_recall": {
-        "types": [
-         "number"
-        ]
-       },
        "test_only": {
         "types": [
          "boolean"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     }
-    },
-    "types": [
-     "object"
-    ]
-   },
-   "per_scenario": {
-    "keys": {
-     "account_takeover_phishing": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "business_settlement": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "coordinated_beneficiary": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "diaspora_remittance_spend": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "group_payment_new_payee": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "holiday_spike": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "household_repeat_payments": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "investment_scam": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "invoice_redirect": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "legit_alias_change": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "limit_increase_then_large_payment": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "limit_structuring": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "marketplace_scam": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "money_mule": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "near_limit_planned_purchase": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "new_device_legit": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "new_merchant_qr": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "night_payment": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "payroll_burst": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "qr_code_tampering": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "request_to_pay_scam": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "romance_scam": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "routine_payment": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "salary_day_spike": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "sim_swap_takeover": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "travel_abroad": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "vishing_impersonation": {
-      "keys": {
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "evidence_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "kind": {
-        "types": [
-         "string"
-        ]
-       },
-       "model_only_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "model_only_verify_or_block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block_rate": {
-        "types": [
-         "number"
         ]
        }
       },
@@ -7261,7 +5457,7 @@
        },
        "note": {
         "types": [
-         "null"
+         "string"
         ]
        },
        "positives": {
@@ -7271,17 +5467,12 @@
        },
        "precision": {
         "types": [
-         "number"
+         "null"
         ]
        },
        "precision_95ci": {
-        "items": {
-         "types": [
-          "number"
-         ]
-        },
         "types": [
-         "array"
+         "null"
         ]
        },
        "recall": {
@@ -7295,13 +5486,8 @@
       ]
      },
      "block_precision_95ci": {
-      "items": {
-       "types": [
-        "number"
-       ]
-      },
       "types": [
-       "array"
+       "null"
       ]
      },
      "block_rate": {
@@ -7666,29 +5852,7 @@
        "object"
       ]
      },
-     "validation_mapping": {
-      "keys": {
-       "fraud": {
-        "types": [
-         "number"
-        ]
-       },
-       "fraud_share": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
-     "validation_selection": {
+     "validation": {
       "keys": {
        "fraud": {
         "types": [
@@ -7826,11 +5990,6 @@
        "number"
       ]
      },
-     "campaigns": {
-      "types": [
-       "number"
-      ]
-     },
      "fraud": {
       "types": [
        "number"
@@ -7856,355 +6015,9 @@
        "null"
       ]
      },
-     "multi_victim": {
-      "keys": {
-       "block_only": {
-        "keys": {
-         "confusion_matrix": {
-          "keys": {
-           "false_negative": {
-            "types": [
-             "number"
-            ]
-           },
-           "false_positive": {
-            "types": [
-             "number"
-            ]
-           },
-           "true_negative": {
-            "types": [
-             "number"
-            ]
-           },
-           "true_positive": {
-            "types": [
-             "number"
-            ]
-           }
-          },
-          "types": [
-           "object"
-          ]
-         },
-         "f1": {
-          "types": [
-           "number"
-          ]
-         },
-         "false_positive_rate": {
-          "types": [
-           "null"
-          ]
-         },
-         "flag_rate": {
-          "types": [
-           "number"
-          ]
-         },
-         "negatives": {
-          "types": [
-           "number"
-          ]
-         },
-         "note": {
-          "types": [
-           "null"
-          ]
-         },
-         "positives": {
-          "types": [
-           "number"
-          ]
-         },
-         "precision": {
-          "types": [
-           "number"
-          ]
-         },
-         "precision_95ci": {
-          "items": {
-           "types": [
-            "number"
-           ]
-          },
-          "types": [
-           "array"
-          ]
-         },
-         "recall": {
-          "types": [
-           "number"
-          ]
-         }
-        },
-        "types": [
-         "object"
-        ]
-       },
-       "block_precision_95ci": {
-        "items": {
-         "types": [
-          "number"
-         ]
-        },
-        "types": [
-         "array"
-        ]
-       },
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "fraud": {
-        "types": [
-         "number"
-        ]
-       },
-       "legitimate_false_block_rate": {
-        "types": [
-         "null"
-        ]
-       },
-       "legitimate_review_rate": {
-        "types": [
-         "null"
-        ]
-       },
-       "permit_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "predicted_blocks": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block": {
-        "keys": {
-         "confusion_matrix": {
-          "keys": {
-           "false_negative": {
-            "types": [
-             "number"
-            ]
-           },
-           "false_positive": {
-            "types": [
-             "number"
-            ]
-           },
-           "true_negative": {
-            "types": [
-             "number"
-            ]
-           },
-           "true_positive": {
-            "types": [
-             "number"
-            ]
-           }
-          },
-          "types": [
-           "object"
-          ]
-         },
-         "f1": {
-          "types": [
-           "number"
-          ]
-         },
-         "false_positive_rate": {
-          "types": [
-           "null"
-          ]
-         },
-         "flag_rate": {
-          "types": [
-           "number"
-          ]
-         },
-         "negatives": {
-          "types": [
-           "number"
-          ]
-         },
-         "note": {
-          "types": [
-           "null"
-          ]
-         },
-         "positives": {
-          "types": [
-           "number"
-          ]
-         },
-         "precision": {
-          "types": [
-           "number"
-          ]
-         },
-         "precision_95ci": {
-          "items": {
-           "types": [
-            "number"
-           ]
-          },
-          "types": [
-           "array"
-          ]
-         },
-         "recall": {
-          "types": [
-           "number"
-          ]
-         }
-        },
-        "types": [
-         "object"
-        ]
-       },
-       "verify_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
-      ]
-     },
      "note": {
       "types": [
        "string"
-      ]
-     },
-     "per_type": {
-      "keys": {
-       "invoice_redirect": {
-        "keys": {
-         "campaigns": {
-          "types": [
-           "number"
-          ]
-         },
-         "evidence_block_rate": {
-          "types": [
-           "number"
-          ]
-         },
-         "model_only_recall_block_only": {
-          "types": [
-           "number"
-          ]
-         },
-         "model_only_recall_verify_or_block": {
-          "types": [
-           "number"
-          ]
-         },
-         "multi_victim_recall": {
-          "types": [
-           "number"
-          ]
-         },
-         "recall_block_only": {
-          "types": [
-           "number"
-          ]
-         },
-         "recall_verify_or_block": {
-          "types": [
-           "number"
-          ]
-         },
-         "requests": {
-          "types": [
-           "number"
-          ]
-         },
-         "single_victim_recall": {
-          "types": [
-           "number"
-          ]
-         },
-         "test_only": {
-          "types": [
-           "boolean"
-          ]
-         }
-        },
-        "types": [
-         "object"
-        ]
-       },
-       "qr_code_tampering": {
-        "keys": {
-         "campaigns": {
-          "types": [
-           "number"
-          ]
-         },
-         "evidence_block_rate": {
-          "types": [
-           "number"
-          ]
-         },
-         "model_only_recall_block_only": {
-          "types": [
-           "number"
-          ]
-         },
-         "model_only_recall_verify_or_block": {
-          "types": [
-           "number"
-          ]
-         },
-         "multi_victim_recall": {
-          "types": [
-           "number"
-          ]
-         },
-         "recall_block_only": {
-          "types": [
-           "number"
-          ]
-         },
-         "recall_verify_or_block": {
-          "types": [
-           "number"
-          ]
-         },
-         "requests": {
-          "types": [
-           "number"
-          ]
-         },
-         "single_victim_recall": {
-          "types": [
-           "null"
-          ]
-         },
-         "test_only": {
-          "types": [
-           "boolean"
-          ]
-         }
-        },
-        "types": [
-         "object"
-        ]
-       }
-      },
-      "types": [
-       "object"
       ]
      },
      "permit_rate": {
@@ -8220,221 +6033,6 @@
      "requests": {
       "types": [
        "number"
-      ]
-     },
-     "single_victim": {
-      "keys": {
-       "block_only": {
-        "keys": {
-         "confusion_matrix": {
-          "keys": {
-           "false_negative": {
-            "types": [
-             "number"
-            ]
-           },
-           "false_positive": {
-            "types": [
-             "number"
-            ]
-           },
-           "true_negative": {
-            "types": [
-             "number"
-            ]
-           },
-           "true_positive": {
-            "types": [
-             "number"
-            ]
-           }
-          },
-          "types": [
-           "object"
-          ]
-         },
-         "f1": {
-          "types": [
-           "null"
-          ]
-         },
-         "false_positive_rate": {
-          "types": [
-           "null"
-          ]
-         },
-         "flag_rate": {
-          "types": [
-           "number"
-          ]
-         },
-         "negatives": {
-          "types": [
-           "number"
-          ]
-         },
-         "note": {
-          "types": [
-           "string"
-          ]
-         },
-         "positives": {
-          "types": [
-           "number"
-          ]
-         },
-         "precision": {
-          "types": [
-           "null"
-          ]
-         },
-         "precision_95ci": {
-          "types": [
-           "null"
-          ]
-         },
-         "recall": {
-          "types": [
-           "number"
-          ]
-         }
-        },
-        "types": [
-         "object"
-        ]
-       },
-       "block_precision_95ci": {
-        "types": [
-         "null"
-        ]
-       },
-       "block_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "fraud": {
-        "types": [
-         "number"
-        ]
-       },
-       "legitimate_false_block_rate": {
-        "types": [
-         "null"
-        ]
-       },
-       "legitimate_review_rate": {
-        "types": [
-         "null"
-        ]
-       },
-       "permit_rate": {
-        "types": [
-         "number"
-        ]
-       },
-       "predicted_blocks": {
-        "types": [
-         "number"
-        ]
-       },
-       "requests": {
-        "types": [
-         "number"
-        ]
-       },
-       "verify_or_block": {
-        "keys": {
-         "confusion_matrix": {
-          "keys": {
-           "false_negative": {
-            "types": [
-             "number"
-            ]
-           },
-           "false_positive": {
-            "types": [
-             "number"
-            ]
-           },
-           "true_negative": {
-            "types": [
-             "number"
-            ]
-           },
-           "true_positive": {
-            "types": [
-             "number"
-            ]
-           }
-          },
-          "types": [
-           "object"
-          ]
-         },
-         "f1": {
-          "types": [
-           "number"
-          ]
-         },
-         "false_positive_rate": {
-          "types": [
-           "null"
-          ]
-         },
-         "flag_rate": {
-          "types": [
-           "number"
-          ]
-         },
-         "negatives": {
-          "types": [
-           "number"
-          ]
-         },
-         "note": {
-          "types": [
-           "null"
-          ]
-         },
-         "positives": {
-          "types": [
-           "number"
-          ]
-         },
-         "precision": {
-          "types": [
-           "number"
-          ]
-         },
-         "precision_95ci": {
-          "items": {
-           "types": [
-            "number"
-           ]
-          },
-          "types": [
-           "array"
-          ]
-         },
-         "recall": {
-          "types": [
-           "number"
-          ]
-         }
-        },
-        "types": [
-         "object"
-        ]
-       },
-       "verify_rate": {
-        "types": [
-         "number"
-        ]
-       }
-      },
-      "types": [
-       "object"
       ]
      },
      "verify_or_block": {
@@ -8584,7 +6182,7 @@
        },
        "note": {
         "types": [
-         "null"
+         "string"
         ]
        },
        "positives": {
@@ -8594,17 +6192,12 @@
        },
        "precision": {
         "types": [
-         "number"
+         "null"
         ]
        },
        "precision_95ci": {
-        "items": {
-         "types": [
-          "number"
-         ]
-        },
         "types": [
-         "array"
+         "null"
         ]
        },
        "recall": {
@@ -8618,13 +6211,8 @@
       ]
      },
      "block_precision_95ci": {
-      "items": {
-       "types": [
-        "number"
-       ]
-      },
       "types": [
-       "array"
+       "null"
       ]
      },
      "block_rate": {
@@ -9590,8 +7178,7 @@
        },
        "recipient_relationship_hours": {
         "types": [
-         "null",
-         "number"
+         "null"
         ]
        },
        "recipient_senders_24h": {
@@ -11198,7 +8785,8 @@
        },
        "alias_rebound_age_hours": {
         "types": [
-         "null"
+         "null",
+         "number"
         ]
        },
        "amount": {
@@ -11298,7 +8886,8 @@
        },
        "limit_changed_age_hours": {
         "types": [
-         "null"
+         "null",
+         "number"
         ]
        },
        "max_amount_30d": {
@@ -11364,7 +8953,7 @@
        },
        "recipient_history_days": {
         "types": [
-         "number"
+         "null"
         ]
        },
        "recipient_inbound_24h": {
@@ -11379,8 +8968,7 @@
        },
        "recipient_relationship_hours": {
         "types": [
-         "null",
-         "number"
+         "null"
         ]
        },
        "recipient_senders_24h": {
@@ -11965,7 +9553,7 @@
    },
    "storage_note": {
     "types": [
-     "null"
+     "string"
     ]
    },
    "total": {

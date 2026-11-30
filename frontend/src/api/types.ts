@@ -386,6 +386,7 @@ export interface DashboardBucket {
   blocked_amount: number;
   mean_isolation_forest: number | null;
   mean_lof: number | null;
+  mean_dbscan: number | null;
   mean_rules: number | null;
   latency_mean_ms: number | null;
   latency_max_ms: number | null;

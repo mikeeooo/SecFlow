@@ -146,7 +146,7 @@ function ModelsAndEvaluation() {
         {([
           ["isolation_forest", "Isolation Forest score", 1],
           ["lof", "Local Outlier Factor score", 1],
-          ["dbscan", "DBSCAN context score (0 inside a core neighbourhood, 1 at twice eps)", 1],
+          ["dbscan", "DBSCAN context score (percentile of the mean distance to the 5 nearest cores)", 1],
           ["rules", "Behaviour rules score", 1],
           ["risk_score", "Combined anomaly-risk index", 100],
         ] as const).map(([key, title, max]) => (
@@ -182,7 +182,7 @@ function ModelsAndEvaluation() {
             </div>
           </Card>
           <Card>
-            <CardHeader title="Fitting and selection" subtitle="train.json days 1–70 · validation.json days 71–77 (score mapping, weights) and 78–85 (thresholds)" />
+            <CardHeader title="Fitting and selection" subtitle="train.json days 1–70 · validation.json days 71–85 (score mapping without labels, then Verify/Block threshold search)" />
             <div className="space-y-4 px-5 pb-5">
               <KeyValue items={[
                 { label: "IsolationForest", value: `${model.selected_parameters.isolation_forest.n_estimators} trees, ${model.selected_parameters.isolation_forest.max_samples} samples` },
@@ -247,7 +247,7 @@ function ModelsAndEvaluation() {
       {a.training?.weights_search ? (
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
           <Card>
-            <CardHeader title="Learned combination weights" subtitle={`Top candidates of ${formatInt(a.training.weights_search.candidates)} on validation days 71–77 (${formatInt(a.training.weights_search.rows)} requests, ${a.training.weights_search.fraud} fraud)`} />
+            <CardHeader title="Combination weights" subtitle={`Fixed policy weights next to alternatives, ${formatInt(a.training.weights_search.candidates)} candidates on validation days 71–85 (${formatInt(a.training.weights_search.rows)} requests, ${a.training.weights_search.fraud} fraud)`} />
             <div className="px-5 pb-5">
               <Table caption="Weight search" head={["IF", "LOF", "DBSCAN", "Rules", "Avg. precision"]}
                 rows={(a.training.weights_search.top as Report[]).map((r) => [num(r.isolation_forest, 2), num(r.lof, 2), num(r.dbscan, 2), num(r.rules, 2), num(r.average_precision)])} />

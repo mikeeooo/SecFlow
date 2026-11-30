@@ -9,7 +9,7 @@ acest indice în **Permit** (permite), **Verify** (verifică) sau **Block** (blo
 decizie își arată calculul, codurile de motiv și sursa acțiunii.
 
 ```text
-risk_score = 100 × (0.65 × IF + 0.05 × LOF + 0.00 × DBSCAN + 0.30 × rules)
+risk_score = 100 × (0.40 × IF + 0.05 × LOF + 0.05 × DBSCAN + 0.50 × rules)
 ```
 
 Cei trei algoritmi sunt nesupervizați și sunt antrenați doar pe `train.json`, fără etichete.
@@ -178,32 +178,32 @@ set de date generat și nu constituie dovezi de detecție sau de reducere a frau
 
 | Metrică | Valoare |
 |---|---|
-| Fraude trimise la Verify sau Block | 78,6% (283 din 360; IÎ Wilson 95% 74,1–82,5%) |
-| Fraude blocate | 34,7% (125 din 360; 24 prin dovezi confirmate, 101 preventiv) |
-| Precizia blocărilor | 96,9% din 129 blocări (IÎ 95% 92,3–98,8%; obiectiv 99%: **neatins**) |
-| Rata de blocări false pentru plăți legitime | 0,03% (4 din 14.640; obiectiv ≤ 0,1%: atins) |
-| Rata Verify | 4,49% (obiectiv ≤ 5%: atins; 3,39% pe validare) |
-| Doar model + reguli, Verify sau Block | 78,1% |
-| Tipurile doar-în-test (`qr_code_tampering`, `invoice_redirect`) | 56,7% semnalate (34 din 60) |
-| Conturi noi (40 de conturi, 678 de plăți) | toate cele 30 de fraude semnalate, 23,1% din plățile legitime revizuite |
-| Latența unei plăți | p50 4,6 ms, p95 5,3 ms (în proces) |
+| Fraude trimise la Verify sau Block | 80,6% (290 din 360; IÎ Wilson 95% 76,2–84,3%) |
+| Fraude blocate | 17,2% (62 din 360; 24 prin dovezi confirmate, 38 preventiv) |
+| Precizia blocărilor | 100% din 62 blocări (IÎ 95% 94,2–100%; obiectiv 99%: **nestabilit**, sub 100 de blocări) |
+| Rata de blocări false pentru plăți legitime | 0% (0 din 14.640; obiectiv ≤ 0,1%: atins) |
+| Rata Verify | 4,79% (obiectiv ≤ 5%: atins; 3,82% pe validare) |
+| Doar model + reguli, Verify sau Block | 79,7% |
+| Tipurile doar-în-test (`qr_code_tampering`, `invoice_redirect`) | 68,3% semnalate (41 din 60) |
+| Conturi noi (40 de conturi, 678 de plăți) | toate cele 30 de fraude semnalate, 16,2% din plățile legitime revizuite |
+| Latența unei plăți | p50 4,6 ms, p95 4,7 ms (în proces) |
 
 ### Recall pe tip de fraudă
 
 | Tip de fraudă (30 de plăți fiecare) | Verify sau Block | Block |
 |---|---:|---:|
-| `account_takeover_phishing` | 93,3% | 70,0% |
-| `sim_swap_takeover` | 100,0% | 86,7% |
-| `vishing_impersonation` | 76,7% | 20,0% |
-| `request_to_pay_scam` | 100,0% | 56,7% |
-| `marketplace_scam` | 73,3% | 20,0% |
-| `investment_scam` | 50,0% | 0,0% |
-| `romance_scam` | 40,0% | 3,3% |
-| `money_mule` | 96,7% | 26,7% |
-| `limit_structuring` | 100,0% | 46,7% |
-| `coordinated_beneficiary` | 100,0% | 73,3% |
-| `qr_code_tampering` (doar în test) | 80,0% | 13,3% |
-| `invoice_redirect` (doar în test) | 33,3% | 0,0% |
+| `account_takeover_phishing` | 80,0% | 43,3% |
+| `sim_swap_takeover` | 100,0% | 53,3% |
+| `vishing_impersonation` | 80,0% | 6,7% |
+| `request_to_pay_scam` | 100,0% | 26,7% |
+| `marketplace_scam` | 80,0% | 13,3% |
+| `investment_scam` | 46,7% | 0,0% |
+| `romance_scam` | 43,3% | 3,3% |
+| `money_mule` | 100,0% | 10,0% |
+| `limit_structuring` | 100,0% | 3,3% |
+| `coordinated_beneficiary` | 100,0% | 43,3% |
+| `qr_code_tampering` (doar în test) | 100,0% | 3,3% |
+| `invoice_redirect` (doar în test) | 36,7% | 0,0% |
 
 Escrocheriile lente (investiții, romantice) trimit sume moderate unei singure persoane noi, de pe
 dispozitivul propriu al victimei, și seamănă cu o relație obișnuită. De aceea sunt prinse rar.
@@ -219,15 +219,15 @@ investigație și în Algorithm Results):
 
 | Interval de scor | Plăți | Fraude | Rata de fraudă observată | Zonă |
 |---|---:|---:|---:|---|
-| 0–50 | 10.446 | 6 | 0,06% | Permit |
-| 50–68 | 3.769 | 73 | 1,9% | Permit |
-| 68–80 | 562 | 108 | 19,2% | Verify |
-| 80–86 | 94 | 53 | 56,4% | Verify |
-| 86–100 | 129 | 120 | 93,0% | Zona Block (cu două familii de semnale) |
+| 0–51 | 14.241 | 74 | 0,5% | Permit |
+| 51–80 | 650 | 182 | 28,0% | Verify |
+| 80–95 | 67 | 62 | 92,5% | Verify |
+| 95–100 | 42 | 42 | 100% | Zona Block (cu două familii de semnale) |
 
-Rata de bază a fraudei este 2,4%. O plată cu scor 80–86 este fraudă de aproximativ 23 de ori mai des
-decât una medie. Semnalarea tuturor plăților de la 68 în sus prinde 78,1% din fraude și atinge 5,2%
-din trafic.
+Rata de bază a fraudei este 2,4%. O plată cu scor 51–80 este fraudă de aproximativ 12 ori mai des
+decât una medie. Semnalarea tuturor plăților de la 51 în sus prinde 79,4% din fraude și atinge 5,1%
+din trafic. Pragul Block este 95: la ~100 de blocări pe validare, ținta de precizie de 99% admite
+cel mult o blocare falsă, iar o singură plată legitimă cu scor ~94 a împins pragul peste ea.
 
 Vezi [docs/ALGORITHMS.md](docs/ALGORITHMS.md) pentru detalierea pe componente și pe tipuri și
 pentru compromisurile din spatele acestor cifre.
@@ -244,7 +244,7 @@ pentru compromisurile din spatele acestor cifre.
 - **Aplicația are mai puțin istoric decât evaluarea.** Serviciul încarcă `storage/validation.json`
   doar ca istoric și afișează plățile din `storage/test.json`. Vede deci zilele 71–100, iar evaluarea
   vede zilele 1–100. Caracteristicile privesc cel mult 30 de zile în urmă, așa că rezultatele sunt
-  apropiate: circa 5% Verify în aplicație și 4,49% în raport.
+  apropiate: circa 5% Verify în aplicație și 4,79% în raport.
 - **Blocările preventive sunt rare intenționat.** Punctul de operare validat păstrează cazurile
   ambigue cu risc mare în Verify în loc să le blocheze; vezi compromisul descris în documentație.
 - **Testul nu este complet neatins.** O primă rulare a trimis 5,81% din plățile de test la Verify.

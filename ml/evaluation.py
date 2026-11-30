@@ -143,7 +143,6 @@ def run_evaluation(settings: Settings) -> dict[str, Any]:
     # Each component alone flags its top 5%; the cut-off comes from validation, before any test label.
     val_components = _components(assess("validation"))
     cutoffs = {name: float(np.quantile(val_components[:, i], 1 - REVIEW_BUDGET)) for i, name in enumerate(COMPONENTS)}
-    cutoffs["dbscan"] = 0.0  # DBSCAN flags every profile outside the frozen core neighbourhoods
 
     results = assess("test")
     labels = load_labels(paths)  # opened only now
@@ -161,10 +160,10 @@ def run_evaluation(settings: Settings) -> dict[str, Any]:
 
     component_results: dict[str, Any] = {}
     for i, name in enumerate(COMPONENTS):
-        flagged = components[:, i] > cutoffs[name] if name == "dbscan" else components[:, i] >= cutoffs[name]
+        flagged = components[:, i] >= cutoffs[name]
         component_results[name] = {
             "flag_threshold": cutoffs[name],
-            "threshold_source": "outside_context" if name == "dbscan" else "validation top-5% budget",
+            "threshold_source": "validation top-5% budget",
             **binary_metrics(flagged, y), **ranking(y, components[:, i])}
     component_results["combined_risk_score"] = ranking(y, risk)
 

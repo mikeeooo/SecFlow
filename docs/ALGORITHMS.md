@@ -62,15 +62,21 @@ Before fitting, `Preprocessor` clips every feature to its 0.5–99.5% training r
 it, so one extreme value cannot dominate a distance.
 
 DBSCAN has no `predict`. SecFlow keeps the 18,000 core samples of the fit (123 clusters, 6.9% noise)
-and scores a new profile by its distance `d` to the nearest core sample:
+and compares a new profile with them:
 
-- `d ≤ eps` gives 0 (`within_context`);
-- `d > eps` gives `min(1, (d − eps) / eps)` (`outside_context`), which reaches 1 at twice `eps`;
-- a sender with fewer than three earlier payments gives 0 (`insufficient_history`).
+- the distance `d` to the nearest core sample sets the status: `d ≤ eps` is `within_context`,
+  `d > eps` is `outside_context`;
+- the raw context score is the mean distance to the 5 nearest core samples;
+- a sender with fewer than three earlier payments scores 0 (`insufficient_history`).
 
-**Score mapping.** IsolationForest and LOF return raw scores on different scales. SecFlow inverts
-each one so that higher means more unusual, then maps it to its empirical CDF over the 15,000
-validation payments. A mapped value of 0.9 means "more unusual than 90% of validation payments".
+An earlier adapter gave 0 to every profile within `eps` and `min(1, (d − eps) / eps)` beyond it.
+More than 90% of payments scored exactly 0, so the score could not rank them (validation AP 0.028,
+ROC AUC 0.56). The mean distance to 5 cores keeps a continuous order inside the clusters too
+(validation AP 0.054, ROC AUC 0.72).
+
+**Score mapping.** IsolationForest, LOF and the DBSCAN context return raw scores on different
+scales. SecFlow orients each one so that higher means more unusual, then maps it to its empirical
+CDF over the validation payments (DBSCAN: the 15,000 validation profiles with enough history). A mapped value of 0.9 means "more unusual than 90% of validation payments".
 The mapping reads no labels.
 
 ## Rules
@@ -119,11 +125,14 @@ The rules still fire and still count as corroboration, so they keep explaining d
 ## Risk score
 
 ```text
-risk = 100 × (0.65 × IF + 0.05 × LOF + 0.00 × DBSCAN + 0.30 × rules)
+risk = 100 × (0.40 × IF + 0.05 × LOF + 0.05 × DBSCAN + 0.50 × rules)
 ```
 
-The weights are fixed in `config/policy.json`. They are the weights that an exhaustive search on
-validation picked in an earlier version of SecFlow. Because the weights sum to 1, every score splits
+The weights are fixed in `config/policy.json`. DBSCAN was asked to carry a weight, so a search on
+validation days 71–77 (step 0.05, LOF ≥ 0.05) fixed DBSCAN at 0.05 and kept the best weighting
+around it. Every DBSCAN weight above 0 ranks slightly worse on validation than 0, and the cost grows
+with the weight: 0.05 costs 0.001 AP, 0.10 costs 0.008 and 0.20 costs 0.030 (best weighting at each
+DBSCAN weight, days 71–77). Because the weights sum to 1, every score splits
 into four contributions that the interface draws as one bar.
 
 Training measures the average precision (AP) of these weights next to a few alternatives on
@@ -132,16 +141,17 @@ validation:
 | IF | LOF | DBSCAN | Rules | Validation AP |
 |---:|---:|---:|---:|---:|
 | 0.50 | 0.00 | 0.00 | 0.50 | 0.723 |
-| **0.65** | **0.05** | **0.00** | **0.30** | **0.719** |
+| **0.40** | **0.05** | **0.05** | **0.50** | **0.721** |
+| 0.65 | 0.05 | 0.00 | 0.30 | 0.719 |
+| 0.30 | 0.05 | 0.10 | 0.55 | 0.715 |
 | 0.00 | 0.00 | 0.00 | 1.00 | 0.696 |
+| 0.35 | 0.25 | 0.10 | 0.30 | 0.585 |
 | 1.00 | 0.00 | 0.00 | 0.00 | 0.566 |
-| 0.35 | 0.25 | 0.10 | 0.30 | 0.538 |
-| 0.25 | 0.25 | 0.25 | 0.25 | 0.300 |
+| 0.25 | 0.25 | 0.25 | 0.25 | 0.486 |
 
-The 50/50 mix of IsolationForest and rules ranks almost the same. We kept the fixed weights rather
-than switch after seeing this table. LOF and DBSCAN rank fraud poorly on this data (AP 0.056 and
-0.028), so they get little or no weight. Both stay in every assessment as an explanation, and
-DBSCAN drives the cluster graph.
+LOF and DBSCAN rank fraud poorly on their own (validation AP 0.056 and 0.054), so they get small
+weights. DBSCAN's 24-hour profile mostly repeats what the velocity, fan-out and sign-in rules
+already see. Both stay in every assessment as an explanation, and DBSCAN drives the cluster graph.
 
 ## Decision table
 
@@ -169,16 +179,19 @@ with model and rules only. It keeps the pairs that meet all of these goals:
 - at most 0.1% of legitimate payments are blocked;
 - at least 99% of blocks are fraud.
 
-From the 184 pairs that meet the goals, it picks the one that sends the most fraud to Verify or
+From the 267 pairs that meet the goals, it picks the one that sends the most fraud to Verify or
 Block. Ties go to more fraud blocked, then fewer reviews.
 
 The Verify goal is 5%, but validation gets only 4%. One point is kept free for brand-new accounts.
 Validation has none, while test (and the live app) has 40 of them, and their payments are reviewed
-far more often (23.1% of their legitimate payments, against 2.6% for other accounts).
+far more often (16.2% of their legitimate payments, against 2.7% for other accounts).
 
-The chosen pair is **Verify ≥ 68** and **Block ≥ 86**. On validation it sends 78.3% of fraud to
-Verify or Block, 34.0% to Block, and 3.39% of payments to Verify, with 1 false block in 103. Both
-account segments use this pair. The business segment has no fraud in validation, so it could not
+The chosen pair is **Verify ≥ 51** and **Block ≥ 95**. On validation it sends 80.3% of fraud to
+Verify or Block, 13.3% to Block, and 3.82% of payments to Verify, with no false block in 40. Both
+account segments use this pair. The Block threshold is high because the 99% precision goal allows
+at most one false block among ~100 blocks: one legitimate payment scores about 94 under every
+weighting tried, and at Block ≥ 86 it is 1 false block in 97 (98.97%), just under the goal. With the
+earlier weights it was 1 in 103 (99.03%), just over it. The business segment has no fraud in validation, so it could not
 get its own.
 
 ## Results on test.json
@@ -188,55 +201,58 @@ Verify or Block, or, in the "Block only" rows, when the decision is Block.
 
 | View | Precision | Recall | F1 | False positive rate |
 |---|---:|---:|---:|---:|
-| Verify or Block | 35.3% | **78.6%** (283 of 360) | 0.487 | 3.55% |
-| Block only | **96.9%** (125 of 129) | 34.7% | 0.511 | 0.03% |
-| Model and rules only, Verify or Block | 35.1% | 78.1% | 0.484 | 3.55% |
-| Model and rules only, Block only | 96.6% | 31.7% | 0.477 | 0.03% |
+| Verify or Block | 37.2% | **80.6%** (290 of 360) | 0.509 | 3.35% |
+| Block only | **100%** (62 of 62) | 17.2% | 0.294 | 0.00% |
+| Model and rules only, Verify or Block | 36.9% | 79.7% | 0.505 | 3.35% |
+| Model and rules only, Block only | 100% | 11.7% | 0.209 | 0.00% |
 
-- Verify rate: 4.49% (goal ≤ 5%, met).
-- Legitimate payments blocked: 0.027%, 4 of 14,640 (goal ≤ 0.1%, met).
-- Block precision: 96.9% (goal ≥ 99%, not met). The Wilson 95% interval is 92.3–98.8%.
-- Wilson 95% interval of the recall: 74.1–82.5%. Fraud arrives in campaigns, so the real
+- Verify rate: 4.79% (goal ≤ 5%, met).
+- Legitimate payments blocked: 0 of 14,640 (goal ≤ 0.1%, met).
+- Block precision: 100% over 62 blocks (goal ≥ 99%, not established: fewer than 100 blocks). The
+  Wilson 95% interval is 94.2–100%.
+- Wilson 95% interval of the recall: 76.2–84.3%.
+- Against the earlier weights (0.65 / 0.05 / 0 / 0.30, thresholds 68/86), the policy flags more
+  fraud (80.6% against 78.6%) with fewer false alarms (490 against 519), but blocks half as much
+  fraud directly (62 against 125); the rest goes to Verify. Fraud arrives in campaigns, so the real
   uncertainty is wider than this interval shows.
 
-Each component on its own, flagging its top 5% (cut-off from validation; DBSCAN flags
-`outside_context`):
+Each component on its own, flagging its top 5% (cut-off from validation):
 
 | Component | Precision | Recall | AP | ROC AUC |
 |---|---:|---:|---:|---:|
 | IsolationForest | 22.9% | 63.1% | 0.495 | 0.937 |
 | LOF | 4.4% | 10.3% | 0.051 | 0.574 |
-| DBSCAN context | 7.7% | 14.2% | 0.035 | 0.551 |
+| DBSCAN context | 8.5% | 14.4% | 0.063 | 0.705 |
 | Rules | 34.0% | 86.1% | 0.675 | 0.960 |
-| Combined risk score | | | 0.668 | 0.963 |
+| Combined risk score | | | 0.685 | 0.970 |
 
 Recall per fraud type (30 test payments each):
 
 | Fraud type | Verify or Block | Block |
 |---|---:|---:|
-| `account_takeover_phishing` | 93.3% | 70.0% |
-| `sim_swap_takeover` | 100.0% | 86.7% |
-| `vishing_impersonation` | 76.7% | 20.0% |
-| `request_to_pay_scam` | 100.0% | 56.7% |
-| `marketplace_scam` | 73.3% | 20.0% |
-| `investment_scam` | 50.0% | 0.0% |
-| `romance_scam` | 40.0% | 3.3% |
-| `money_mule` | 96.7% | 26.7% |
-| `limit_structuring` | 100.0% | 46.7% |
-| `coordinated_beneficiary` | 100.0% | 73.3% |
-| `qr_code_tampering` (test only) | 80.0% | 13.3% |
-| `invoice_redirect` (test only) | 33.3% | 0.0% |
+| `account_takeover_phishing` | 80.0% | 43.3% |
+| `sim_swap_takeover` | 100.0% | 53.3% |
+| `vishing_impersonation` | 80.0% | 6.7% |
+| `request_to_pay_scam` | 100.0% | 26.7% |
+| `marketplace_scam` | 80.0% | 13.3% |
+| `investment_scam` | 46.7% | 0.0% |
+| `romance_scam` | 43.3% | 3.3% |
+| `money_mule` | 100.0% | 10.0% |
+| `limit_structuring` | 100.0% | 3.3% |
+| `coordinated_beneficiary` | 100.0% | 43.3% |
+| `qr_code_tampering` (test only) | 100.0% | 3.3% |
+| `invoice_redirect` (test only) | 36.7% | 0.0% |
 
 Other measurements:
 
-- Evidence: 24 evidence blocks, all fraud. Model and rules flag 77.1% of the 336 fraud payments
+- Evidence: 24 evidence blocks, all fraud. Model and rules flag 79.2% of the 336 fraud payments
   that had no evidence.
-- New accounts (40 accounts, 678 payments, 30 fraud): all 30 fraud flagged, 23.1% of legitimate
-  payments reviewed, 0.31% blocked.
-- Unusual but legitimate payments (750): 26.8% reviewed, 2 blocked. Near-limit planned purchases
-  (30 of 30) and a limit increase followed by a large payment (17 of 18) are almost always reviewed.
-- Routine legitimate payments (13,890): 2.3% reviewed, 2 blocked.
-- One payment takes 4.6 ms at the median and 5.3 ms at p95, in process.
+- New accounts (40 accounts, 678 payments, 30 fraud): all 30 fraud flagged, 16.2% of legitimate
+  payments reviewed, none blocked.
+- Unusual but legitimate payments (750): 30.1% reviewed, none blocked. Near-limit planned purchases
+  (30 of 30) and a limit increase followed by a large payment (16 of 18) are almost always reviewed.
+- Routine legitimate payments (13,890): 1.9% reviewed, none blocked.
+- One payment takes 4.6 ms at the median and 4.7 ms at p95, in process.
 
 ## Limitations
 
@@ -257,4 +273,4 @@ Other measurements:
   of real-world detection.
 - **The app has less history than the evaluation.** The app loads `validation.json` as history and
   assesses `test.json`, so it sees days 71–100. The evaluation sees days 1–100. Features look back
-  at most 30 days, so the two give close results: about 5% Verify in the app and 4.49% in the report.
+  at most 30 days, so the two give close results: about 5% Verify in the app and 4.79% in the report.

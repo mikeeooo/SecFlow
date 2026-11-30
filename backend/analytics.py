@@ -32,7 +32,7 @@ def _bucket_template(start: int) -> dict[str, Any]:
     return {
         "t": start, "requests": 0, "permit": 0, "verify": 0, "block_risk": 0, "block_evidence": 0,
         "safeguard": 0, "outside_context": 0, "scored": 0, "completed_amount": 0.0, "pending_amount": 0.0,
-        "blocked_amount": 0.0, "_if": [], "_lof": [], "_rules": [], "_risk": [], "_latency": [],
+        "blocked_amount": 0.0, "_if": [], "_lof": [], "_dbscan": [], "_rules": [], "_risk": [], "_latency": [],
     }
 
 
@@ -86,6 +86,7 @@ def dashboard(
         b["scored"] += 1
         b["_if"].append(c.if_score)
         b["_lof"].append(c.lof_score)
+        b["_dbscan"].append(c.context.score)
         b["outside_context"] += int(c.context.status == "outside_context")
         b["_risk"].append(r.result.risk.total)
         b["_rules"].append(r.result.rules.score)
@@ -103,6 +104,7 @@ def dashboard(
             "t": format_ts(t),
             "mean_isolation_forest": _mean(b.pop("_if")),
             "mean_lof": _mean(b.pop("_lof")),
+            "mean_dbscan": _mean(b.pop("_dbscan")),
             "mean_rules": _mean(b.pop("_rules")),
             "latency_mean_ms": _mean(latency),
             "latency_max_ms": round(max(latency), 3) if latency else None,

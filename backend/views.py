@@ -95,10 +95,12 @@ def _context_detail(record: AssessmentRecord) -> str:
     ctx = record.result.components.context
     if ctx.status == "within_context":
         return (f"The trailing 24-hour account profile lies within a frozen DBSCAN core neighbourhood "
-                f"(distance {ctx.distance:.2f}, cluster {ctx.cluster}).")
+                f"(distance {ctx.distance:.2f}, cluster {ctx.cluster}). It is farther from the 5 nearest cores "
+                f"than {ctx.score:.0%} of validation profiles.")
     if ctx.status == "outside_context":
         return (f"The trailing 24-hour account profile lies outside every frozen core neighbourhood "
-                f"(nearest distance {ctx.distance:.2f}). This is context, not a fraud verdict.")
+                f"(nearest distance {ctx.distance:.2f}). It is farther from the 5 nearest cores than "
+                f"{ctx.score:.0%} of validation profiles. This is context, not a fraud verdict.")
     return "Fewer than three earlier payments: the context score is 0 and marked as insufficient history."
 
 

@@ -11,7 +11,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 const bucket = (t: string, overrides: Partial<Dashboard["series"][number]> = {}) => ({
   t, requests: 100, permit: 90, verify: 8, block_risk: 1, block_evidence: 1, safeguard: 0, outside_context: 6, scored: 100,
-  completed_amount: 4_000, pending_amount: 300, blocked_amount: 50, mean_isolation_forest: 0.5, mean_lof: 0.5,
+  completed_amount: 4_000, pending_amount: 300, blocked_amount: 50, mean_isolation_forest: 0.5, mean_lof: 0.5, mean_dbscan: 0.5,
   mean_rules: 0.05, latency_mean_ms: 4.2, latency_max_ms: 6, risk_p50: 30, risk_p90: 55, risk_p99: 80, ...overrides,
 });
 
