@@ -24,7 +24,7 @@ export function StreamControls({ compact = false, status: external }: { compact?
   return (
     <div className="flex flex-col items-start gap-2 sm:items-end">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-[13px] font-medium shadow-[0_0_0_1px_var(--sf-separator)]">
+        <span className="glass-pill inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[13px] font-medium text-navy">
           <span aria-hidden className={cx("size-2 rounded-full", running ? "bg-permit" : "bg-label-2")} />
           {status ? (running ? "Stream running" : "Stream stopped") : "Stream status unknown"}
         </span>
@@ -42,7 +42,7 @@ export function StreamControls({ compact = false, status: external }: { compact?
         <Segmented label="Stream pace" size="sm" value={status.mode} options={MODES} onChange={(value) => mode.mutate(value)} />
       ) : null}
       {failure ? (
-        <p role="alert" className="text-[13px] text-block">
+        <p role="alert" className="text-[13px] text-block-ink">
           {errorMessage(failure)}
           {running ? " Press Stop again to retry." : ""}
         </p>

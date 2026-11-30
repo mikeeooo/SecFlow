@@ -88,8 +88,8 @@ export function PartyPicker({
         }}
       />
       {open ? (
-        <ul id={listId} role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-[12px] bg-surface p-1 shadow-xl ring-1 ring-separator">
-          {failed ? <li className="px-3 py-2 text-[14px] text-block">Search is unavailable. Try again.</li> : null}
+        <ul id={listId} role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-[18px] bg-surface-solid/95 p-1.5 shadow-xl ring-1 ring-white backdrop-blur-xl">
+          {failed ? <li className="px-3 py-2 text-[14px] text-block-ink">Search is unavailable. Try again.</li> : null}
           {!failed && options.length === 0 ? <li className="px-3 py-2 text-[14px] text-label-2">No matches</li> : null}
           {options.map((option, index) => (
             <li
@@ -101,7 +101,7 @@ export function PartyPicker({
                 event.preventDefault();
                 choose(option);
               }}
-              className={cx("flex cursor-pointer items-center justify-between gap-3 rounded-[8px] px-3 py-2", index === active && "bg-accent-soft")}
+              className={cx("flex cursor-pointer items-center justify-between gap-3 rounded-[12px] px-3 py-2", index === active && "bg-accent-soft")}
             >
               <span className="truncate text-[15px] font-medium">{option.name}</span>
               <span className="shrink-0 text-[12px] text-label-2">

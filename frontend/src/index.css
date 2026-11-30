@@ -1,45 +1,62 @@
 @import "tailwindcss";
 
 /*
- * SecFlow tokens: a single dark appearance (Grafana-style surfaces). Text colours meet WCAG AA
- * (>= 4.5:1) on the panel surfaces: label 16.0:1, secondary 7.5:1, accent 6.8:1, status 6.3-10:1.
- * Filled buttons use the deeper *-strong fills so white text stays above 4.9:1.
+ * SecFlow "liquid glass" tokens, after the Payno visual language: a pale blue-grey canvas washed
+ * with soft navy light, frosted white panels, Helvetica Neue with light display weights, and a
+ * navy accent (Navy 900 #273B69, Navy 800 #405881, Gray 50 #EDF1F4).
+ * Text colours meet WCAG AA on the frosted panels: label 13:1, secondary 5.1:1, accent 9.6:1,
+ * status text 4.6-5.5:1. Filled buttons use navy or the deeper red so white text stays above 4.5:1.
  */
 :root {
-  color-scheme: dark;
-  --sf-canvas: #0b0c0f;
-  --sf-surface: #16171c;
-  --sf-surface-2: #202228;
-  --sf-surface-3: #2b2e35;
-  --sf-separator: rgb(204 204 220 / 0.12);
-  --sf-label: #f2f2f5;
-  --sf-label-2: #a5a7b0;
-  --sf-accent: #4da3ff;
-  --sf-accent-strong: #0a6fd6;
-  --sf-accent-soft: rgb(77 163 255 / 0.16);
-  --sf-permit: #32d74b;
-  --sf-permit-soft: rgb(50 215 75 / 0.14);
-  --sf-verify: #ffb340;
-  --sf-verify-soft: rgb(255 179 64 / 0.16);
-  --sf-block: #ff6961;
+  color-scheme: light;
+  --sf-navy-900: #273b69;
+  --sf-navy-800: #405881;
+  --sf-gray-50: #edf1f4;
+  --sf-canvas: #e9eef5;
+  --sf-surface: rgb(255 255 255 / 0.62);
+  --sf-surface-solid: #f7f9fc;
+  --sf-surface-2: rgb(39 59 105 / 0.055);
+  --sf-surface-3: rgb(39 59 105 / 0.1);
+  --sf-separator: rgb(39 59 105 / 0.1);
+  --sf-glass-edge: rgb(255 255 255 / 0.85);
+  --sf-label: #1c2a4a;
+  --sf-label-2: #5f6b85;
+  --sf-accent: #273b69;
+  --sf-accent-strong: #273b69;
+  --sf-accent-soft: rgb(39 59 105 / 0.08);
+  /* status fills (bars, dots, gauges) and status ink (text on frosted panels) */
+  --sf-permit: #2fae6a;
+  --sf-permit-ink: #18804a;
+  --sf-permit-soft: rgb(36 160 95 / 0.12);
+  --sf-verify: #f0a33a;
+  --sf-verify-ink: #a35a00;
+  --sf-verify-soft: rgb(232 150 40 / 0.16);
+  --sf-block: #e0544a;
+  --sf-block-ink: #bf342a;
   --sf-block-strong: #c4372b;
-  --sf-block-soft: rgb(255 105 97 / 0.16);
-  --sf-evidence: #f2f2f5;
-  --sf-evidence-soft: rgb(242 242 245 / 0.1);
-  /* chart categorical slots (validated with the dataviz palette validator against #16171c) */
-  --sf-if: #3987e5;
-  --sf-lof: #d55181;
-  --sf-dbscan: #9085e9;
-  --sf-rules: #199e70;
-  --sf-focus: #4da3ff;
+  --sf-block-soft: rgb(226 75 62 / 0.12);
+  --sf-evidence: #1c2a4a;
+  --sf-evidence-soft: rgb(28 42 74 / 0.08);
+  /* chart categorical slots: same hues as before, deepened for a light background */
+  --sf-if: #2f6fd0;
+  --sf-lof: #c2456f;
+  --sf-dbscan: #7a6fe0;
+  --sf-rules: #13855e;
+  --sf-focus: #405881;
+  --sf-shadow: 0 1px 0 0 rgb(255 255 255 / 0.9) inset, 0 18px 40px -18px rgb(39 59 105 / 0.28),
+    0 2px 6px -2px rgb(39 59 105 / 0.08);
 }
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-sans: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-accent: "Didot", "Bodoni 72", "Playfair Display", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --color-canvas: var(--sf-canvas);
   --color-surface: var(--sf-surface);
+  --color-surface-solid: var(--sf-surface-solid);
+  --color-navy: var(--sf-navy-900);
+  --color-navy-800: var(--sf-navy-800);
   --color-surface-2: var(--sf-surface-2);
   --color-surface-3: var(--sf-surface-3);
   --color-separator: var(--sf-separator);
@@ -50,6 +67,9 @@
   --color-accent-strong: var(--sf-accent-strong);
   --color-block-strong: var(--sf-block-strong);
   --color-permit: var(--sf-permit);
+  --color-permit-ink: var(--sf-permit-ink);
+  --color-verify-ink: var(--sf-verify-ink);
+  --color-block-ink: var(--sf-block-ink);
   --color-permit-soft: var(--sf-permit-soft);
   --color-verify: var(--sf-verify);
   --color-verify-soft: var(--sf-verify-soft);
@@ -61,7 +81,7 @@
   --color-c-lof: var(--sf-lof);
   --color-c-dbscan: var(--sf-dbscan);
   --color-c-rules: var(--sf-rules);
-  --radius-card: 14px;
+  --radius-card: 24px;
 }
 
 html {
@@ -71,12 +91,59 @@ html {
 
 body {
   margin: 0;
+  min-height: 100dvh;
   background: var(--sf-canvas);
   color: var(--sf-label);
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * The canvas: soft navy and periwinkle light bleeding through a pale page, like the Payno
+ * backgrounds. Fixed so panels slide over it, blurred so it reads as light, not shapes.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -80px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52vmax 30vmax at 44% 2%, rgb(39 59 105 / 0.95), rgb(39 59 105 / 0.4) 40%, transparent 72%),
+    radial-gradient(32vmax 22vmax at 84% 8%, rgb(64 88 129 / 0.85), transparent 72%),
+    radial-gradient(30vmax 24vmax at 10% 16%, rgb(96 122 172 / 0.8), transparent 70%),
+    radial-gradient(28vmax 30vmax at 100% 52%, rgb(140 164 208 / 0.7), transparent 70%),
+    radial-gradient(38vmax 26vmax at 0% 82%, rgb(160 182 222 / 0.8), transparent 70%),
+    radial-gradient(42vmax 28vmax at 70% 100%, rgb(64 88 129 / 0.55), transparent 72%),
+    linear-gradient(180deg, #d4deec 0%, #e7edf5 45%, #dfe6f1 100%);
+  filter: blur(36px) saturate(120%);
+}
+
+/* Frosted panel: translucent white, heavy blur, a bright hairline edge and a soft navy shadow. */
+.glass {
+  background: var(--sf-surface);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: var(--sf-shadow), 0 0 0 1px var(--sf-glass-edge);
+}
+
+/* Small round glass control (icon buttons, quick actions). */
+.glass-pill {
+  background: rgb(255 255 255 / 0.7);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.9), 0 6px 16px -8px rgb(39 59 105 / 0.3);
+}
+
+/* Payno's italic serif accent word inside a light headline. */
+.accent-serif {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--sf-navy-900);
 }
 
 .tabular {
@@ -95,6 +162,13 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-pill {
+    background: var(--sf-surface-solid);
   }
 }
 

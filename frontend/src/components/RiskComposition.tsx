@@ -40,7 +40,7 @@ export function RiskComposition({
     <figure className="@container m-0">
       <div className="flex items-baseline justify-between gap-3">
         <figcaption className="text-[13px] font-medium text-label-2">Anomaly-risk index</figcaption>
-        <div className="tabular font-display text-[34px] leading-none font-bold tracking-[-0.02em]">
+        <div className="tabular font-display text-[40px] leading-none font-light tracking-[-0.03em] text-navy">
           {formatScore(total)}
           <span className="ml-1 text-[15px] font-medium text-label-2">/ 100</span>
         </div>
@@ -53,8 +53,8 @@ export function RiskComposition({
             ) : null,
           )}
         </div>
-        <Marker at={verify} label={`Verify ${verify}`} tone="text-verify" border="border-verify" />
-        <Marker at={block} label={`Block ${block}`} tone="text-block" border="border-block" align={block > 85 ? "right" : "center"} />
+        <Marker at={verify} label={`Verify ${verify}`} tone="text-verify-ink" border="border-verify" />
+        <Marker at={block} label={`Block ${block}`} tone="text-block-ink" border="border-block" align={block > 85 ? "right" : "center"} />
       </div>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-3 @lg:grid-cols-4">
         {parts.map((p) => (

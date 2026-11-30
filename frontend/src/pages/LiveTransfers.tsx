@@ -37,8 +37,8 @@ export function LiveTransfersPage() {
         action={<StreamControls status={feed.stream ?? undefined} />}
       />
       {feed.error ? (
-        <div role="alert" className="mb-4 flex items-center gap-2 rounded-[12px] bg-verify-soft px-4 py-3 text-[14px]">
-          <WifiOff aria-hidden className="size-4 text-verify" />
+        <div role="alert" className="mb-4 flex items-center gap-2 rounded-[16px] bg-verify-soft px-4 py-3 text-[14px]">
+          <WifiOff aria-hidden className="size-4 text-verify-ink" />
           <span>Live updates are unavailable ({errorMessage(feed.error)}). Retrying automatically; Stop and Start still work.</span>
         </div>
       ) : null}

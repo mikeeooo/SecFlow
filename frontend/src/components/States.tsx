@@ -23,7 +23,7 @@ export function errorMessage(error: unknown): string {
 export function ErrorState({ error, onRetry, title = "Couldn't load this view" }: { error: unknown; onRetry?: () => void; title?: string }) {
   return (
     <div role="alert" className="flex flex-col items-start gap-3 p-5 sm:flex-row sm:items-center">
-      <AlertTriangle aria-hidden className="size-5 shrink-0 text-block" />
+      <AlertTriangle aria-hidden className="size-5 shrink-0 text-block-ink" />
       <div className="min-w-0 flex-1">
         <p className="font-semibold">{title}</p>
         <p className="text-[14px] text-label-2">{errorMessage(error)}</p>

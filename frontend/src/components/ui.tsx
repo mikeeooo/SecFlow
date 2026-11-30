@@ -11,7 +11,7 @@ export function Card({
   ...rest
 }: HTMLAttributes<HTMLElement> & { children: ReactNode; className?: string; as?: "section" | "div" | "article" }) {
   return (
-    <Tag {...rest} className={cx("rounded-[14px] bg-surface shadow-[0_0_0_1px_var(--sf-separator)]", className)}>
+    <Tag {...rest} className={cx("glass rounded-[24px]", className)}>
       {children}
     </Tag>
   );
@@ -19,9 +19,9 @@ export function Card({
 
 export function CardHeader({ title, subtitle, action }: { title: string; subtitle?: ReactNode; action?: ReactNode }) {
   return (
-    <header className="flex flex-wrap items-start justify-between gap-3 px-5 pt-4 pb-3">
+    <header className="flex flex-wrap items-start justify-between gap-3 px-6 pt-5 pb-3">
       <div className="min-w-0">
-        <h2 className="text-[17px] font-semibold tracking-[-0.01em]">{title}</h2>
+        <h2 className="text-[17px] font-normal tracking-[-0.01em] text-navy">{title}</h2>
         {subtitle ? <p className="mt-0.5 text-[13px] text-label-2">{subtitle}</p> : null}
       </div>
       {action}
@@ -31,10 +31,10 @@ export function CardHeader({ title, subtitle, action }: { title: string; subtitl
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="font-display text-[28px] leading-tight font-bold tracking-[-0.02em] sm:text-[32px]">{title}</h1>
-        {subtitle ? <p className="mt-1 max-w-3xl text-[15px] text-label-2">{subtitle}</p> : null}
+        <h1 className="font-display text-[32px] leading-[1.05] font-light tracking-[-0.03em] text-navy sm:text-[40px]">{title}</h1>
+        {subtitle ? <p className="mt-2 max-w-3xl text-[15px] text-label-2">{subtitle}</p> : null}
       </div>
       {action}
     </div>
@@ -45,17 +45,19 @@ type Variant = "primary" | "secondary" | "plain" | "destructive";
 
 export function Button({ variant = "secondary", className, children, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
   const styles: Record<Variant, string> = {
-    primary: "bg-accent-strong text-white hover:brightness-110 disabled:opacity-50",
-    secondary: "bg-surface-2 text-label hover:bg-surface-3 disabled:opacity-50",
+    primary:
+      "bg-navy text-white shadow-[0_8px_20px_-10px_rgb(39_59_105/0.8)] hover:bg-navy-800 disabled:opacity-50",
+    secondary: "glass-pill text-navy hover:bg-white disabled:opacity-50",
     plain: "text-accent hover:bg-accent-soft disabled:opacity-50",
-    destructive: "bg-block-strong text-white hover:brightness-110 disabled:opacity-50",
+    destructive:
+      "bg-block-strong text-white shadow-[0_8px_20px_-10px_rgb(196_55_43/0.8)] hover:brightness-110 disabled:opacity-50",
   };
   return (
     <button
       type="button"
       {...props}
       className={cx(
-        "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[10px] px-3.5 text-[15px] font-medium transition-[filter] disabled:cursor-not-allowed",
+        "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-4.5 text-[14px] font-medium transition-[background-color,filter] disabled:cursor-not-allowed",
         styles[variant],
         className,
       )}
@@ -81,7 +83,7 @@ export function Segmented<T extends string>({
   stretch?: boolean;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className={cx("max-w-full overflow-x-auto rounded-[9px] bg-surface-2 p-0.5", stretch ? "flex w-full" : "inline-flex")}>
+    <div role="radiogroup" aria-label={label} className={cx("max-w-full overflow-x-auto rounded-full bg-surface-2 p-1", stretch ? "flex w-full" : "inline-flex")}>
       {options.map((option) => {
         const selected = option.value === value;
         return (
@@ -92,10 +94,10 @@ export function Segmented<T extends string>({
             aria-checked={selected}
             onClick={() => onChange(option.value)}
             className={cx(
-              "shrink-0 rounded-[7px] font-medium whitespace-nowrap transition-colors",
+              "shrink-0 rounded-full font-medium whitespace-nowrap transition-colors",
               stretch && "flex-1",
-              size === "sm" ? "min-h-7 px-2.5 text-[13px]" : "min-h-8 px-3 text-[14px]",
-              selected ? "bg-surface text-label shadow-[0_1px_3px_rgb(0_0_0/0.12)]" : "text-label-2 hover:text-label",
+              size === "sm" ? "min-h-7 px-3 text-[13px]" : "min-h-8 px-3.5 text-[14px]",
+              selected ? "bg-white text-navy shadow-[0_2px_8px_-2px_rgb(39_59_105/0.25)]" : "text-label-2 hover:text-navy",
             )}
           >
             {option.label}
@@ -106,12 +108,19 @@ export function Segmented<T extends string>({
   );
 }
 
+/**
+ * Large light figure in navy, as in Payno. Status is carried by a small coloured dot beside the label
+ * rather than by colouring the number, so the figures stay calm and readable.
+ */
 export function Stat({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: ReactNode; tone?: "permit" | "verify" | "block" | "evidence" }) {
-  const toneClass = tone ? { permit: "text-permit", verify: "text-verify", block: "text-block", evidence: "text-evidence" }[tone] : "text-label";
+  const dot = tone ? { permit: "bg-permit", verify: "bg-verify", block: "bg-block", evidence: "bg-evidence" }[tone] : null;
   return (
     <div className="min-w-0">
-      <div className="text-[13px] font-medium text-label-2">{label}</div>
-      <div className={cx("tabular mt-1 font-display text-[26px] leading-none font-semibold tracking-[-0.02em]", toneClass)}>{value}</div>
+      <div className="flex items-center gap-1.5 text-[13px] text-label-2">
+        {dot ? <span aria-hidden className={cx("size-2 shrink-0 rounded-full", dot)} /> : null}
+        {label}
+      </div>
+      <div className="tabular mt-2 font-display text-[30px] leading-none font-light tracking-[-0.03em] text-navy">{value}</div>
       {hint ? <div className="mt-1.5 text-[12px] text-label-2">{hint}</div> : null}
     </div>
   );
@@ -134,28 +143,28 @@ export function KeyValue({ items }: { items: { label: string; value: ReactNode }
 
 export function Chip({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "accent" | "verify" | "block" | "evidence" | "permit" }) {
   const tones = {
-    neutral: "bg-surface-2 text-label-2",
+    neutral: "bg-white/70 text-label-2 shadow-[0_0_0_1px_var(--sf-separator)]",
     accent: "bg-accent-soft text-accent",
-    verify: "bg-verify-soft text-verify",
-    block: "bg-block-soft text-block",
+    verify: "bg-verify-soft text-verify-ink",
+    block: "bg-block-soft text-block-ink",
     evidence: "bg-evidence-soft text-evidence",
-    permit: "bg-permit-soft text-permit",
+    permit: "bg-permit-soft text-permit-ink",
   };
   return <span className={cx("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-medium", tones[tone])}>{children}</span>;
 }
 
 export const inputClass =
-  "min-h-10 w-full rounded-[10px] border border-separator bg-surface px-3 text-[15px] text-label placeholder:text-label-2 focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-accent";
+  "min-h-11 w-full rounded-[14px] border border-white/90 bg-white/70 px-3.5 text-[15px] text-label shadow-[0_1px_2px_rgb(39_59_105/0.06)] placeholder:text-label-2 focus:border-navy-800 focus:bg-white focus:outline-none focus-visible:outline-2 focus-visible:outline-accent";
 
 export function Field({ label, hint, error, children, htmlFor }: { label: string; hint?: string; error?: string; children: ReactNode; htmlFor: string }) {
   return (
     <div className="min-w-0">
-      <label htmlFor={htmlFor} className="mb-1.5 block text-[13px] font-medium text-label-2">
+      <label htmlFor={htmlFor} className="mb-1.5 block text-[13px] text-label-2">
         {label}
       </label>
       {children}
       {error ? (
-        <p role="alert" className="mt-1 text-[13px] text-block">
+        <p role="alert" className="mt-1 text-[13px] text-block-ink">
           {error}
         </p>
       ) : hint ? (

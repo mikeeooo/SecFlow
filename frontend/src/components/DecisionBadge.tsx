@@ -3,11 +3,11 @@ import type { DecisionLabel } from "../api/types";
 import { cx } from "./ui";
 
 export const LABEL_STYLE: Record<DecisionLabel, { tone: string; soft: string; Icon: typeof Ban }> = {
-  Permitted: { tone: "text-permit", soft: "bg-permit-soft", Icon: CircleCheck },
-  "Needs verification": { tone: "text-verify", soft: "bg-verify-soft", Icon: Hourglass },
-  "Preventive risk block": { tone: "text-block", soft: "bg-block-soft", Icon: Ban },
+  Permitted: { tone: "text-permit-ink", soft: "bg-permit-soft", Icon: CircleCheck },
+  "Needs verification": { tone: "text-verify-ink", soft: "bg-verify-soft", Icon: Hourglass },
+  "Preventive risk block": { tone: "text-block-ink", soft: "bg-block-soft", Icon: Ban },
   // Solid inverse badge: authoritative, and distinct from the red preventive block without another hue.
-  "Confirmed fraud evidence": { tone: "text-surface", soft: "bg-evidence", Icon: ShieldAlert },
+  "Confirmed fraud evidence": { tone: "text-white", soft: "bg-evidence", Icon: ShieldAlert },
 };
 
 /** Decision label with an icon and text: the meaning never depends on colour alone. */
