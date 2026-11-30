@@ -254,11 +254,12 @@ function ModelsAndEvaluation() {
             </div>
           </Card>
           <Card>
-            <CardHeader title="Thresholds per account segment" subtitle="Grid search on validation with the same goals for each segment" />
+            <CardHeader title="Thresholds per account segment" subtitle="Grid search on each segment's validation payments, with its own Verify budget; Block never below the global pair" />
             <div className="px-5 pb-5">
-              <Table caption="Segment thresholds" head={["Segment", "Requests", "Fraud", "Verify ≥", "Block ≥", "Source"]}
+              <Table caption="Segment thresholds" head={["Segment", "Requests", "Fraud", "Verify budget", "Verify ≥", "Block ≥", "Source"]}
                 rows={Object.entries(a.training.segment_thresholds as Record<string, Report>).map(([name, r]) => [
                   humanize(name), formatInt(r.requests), r.fraud,
+                  r.goals?.max_verify_rate != null ? formatPercent(r.goals.max_verify_rate) : "—",
                   policy.segments[name].verify, policy.segments[name].block,
                   r.fallback ? `global pair (${r.reason})` : `validated (${r.feasible_candidates} feasible pairs)`,
                 ])} />

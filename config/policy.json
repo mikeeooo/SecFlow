@@ -1,6 +1,6 @@
 {
   "policy_name": "secflow-evidence-first",
-  "policy_revision": "3.1.0",
+  "policy_revision": "3.2.0",
   "description": "Weighted anomaly-risk index with an evidence-first action table for MIA Plati Instant payments (MDL). Scores are anomaly/context indices, not fraud probabilities.",
   "mia_limits": {
     "currency": "MDL",
@@ -29,6 +29,13 @@
     "max_verify_rate": 0.05,
     "min_block_precision": 0.99
   },
+  "segment_goals": {
+    "business": {
+      "max_verify_rate": 0.015,
+      "notes": "Businesses make large, unusual payments as a matter of course (settlements, supplier runs, payroll), and stopping one of them is costly. Their verification budget is 1.5% instead of 5%, which pushes the business Verify threshold above the personal one. At 3% the search chose Verify 50, below the personal 55, because business fraud stands out clearly."
+    }
+  },
+  "min_segment_fraud": 30,
   "new_account_verify_reserve": 0.01,
   "corroboration": {
     "min_distinct_families": 2,

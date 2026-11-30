@@ -65,11 +65,13 @@ def test_retraining_reproduces_the_committed_models(trained) -> None:
 def test_evaluation_meets_the_quality_bar(tmp_path: Path) -> None:
     settings = dataclasses.replace(load_settings(), artifacts_dir=tmp_path)
     headline = run_evaluation(settings)["headline"]
-    assert headline["recall_verify_or_block"] >= 0.767
+    # 0.721 measured with the business fraud types and the 1.5% business Verify budget (policy 3.2.0).
+    assert headline["recall_verify_or_block"] >= 0.72
     assert headline["verify_rate"] <= 0.05
     assert headline["legitimate_false_block_rate"] <= 0.001
     report = json.loads((tmp_path / "evaluation.json").read_text())
-    assert len(report["per_fraud_type"]) == 12
+    assert len(report["per_fraud_type"]) == 14
+    assert report["per_segment"]["business"]["verify"] > report["per_segment"]["personal"]["verify"]
     assert report["per_fraud_type"]["qr_code_tampering"]["test_only"] is True
     committed = json.loads((ROOT / "artifacts" / "evaluation.json").read_text())
     assert {k: v for k, v in report["headline"].items() if k != "latency_p95_ms"} == {

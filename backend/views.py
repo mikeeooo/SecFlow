@@ -126,6 +126,7 @@ def _component_details(record: AssessmentRecord, policy: Policy) -> list[Compone
 def detail(record: AssessmentRecord, party: PartyLookup, policy: Policy, point: OperatingPoint, model_version: str,
            replay: bool = False) -> AssessmentDetail:
     result, request = record.result, record.request
+    verify, block = point.for_segment(result.segment)
     return AssessmentDetail(
         **summary(record, party).model_dump(),
         explanation=result.policy.explanation,
@@ -138,7 +139,7 @@ def detail(record: AssessmentRecord, party: PartyLookup, policy: Policy, point: 
                                effective_from=format_ts(e.effective_from),
                                effective_until=format_ts(e.effective_until) if e.effective_until else None,
                                note=e.note) for e in result.evidence],
-        thresholds=Thresholds(verify=point.verify, block=point.block, min_corroborating_families=policy.min_families,
+        thresholds=Thresholds(verify=verify, block=block, min_corroborating_families=policy.min_families,
                               source=point.source, segment=result.segment),
         model_version=model_version,
         policy_version=policy.version,

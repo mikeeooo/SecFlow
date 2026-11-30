@@ -191,6 +191,7 @@ def run_evaluation(settings: Settings) -> dict[str, Any]:
     earlier = {r.sender_id for r in dataset.requests if dataset.partition_of[r.request_id] != "test"}
     cold = np.array([r.request.sender_id not in earlier for r in results])
     unseen = np.isin(fraud_type, TEST_ONLY_FRAUD_TYPES)
+    segment = np.array([r.segment for r in results])
     full, model_only = policy_metrics(codes, y), policy_metrics(model_codes, y)
     summary = {
         "generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -228,6 +229,10 @@ def run_evaluation(settings: Settings) -> dict[str, Any]:
         "cold_start_accounts": {"accounts": len({r.request.sender_id for r, c in zip(results, cold, strict=True) if c}),
                                 **subset(codes, y, cold)},
         "existing_accounts": subset(codes, y, ~cold),
+        "per_segment": {
+            name: {"verify": v, "block": b, "verify_rate": rate(segment == name, codes == 1),
+                   "goals": policy.goals_for(name), **subset(codes, y, segment == name)}
+            for name, (v, b) in point.segments.items()},
         "unseen_scenario": {"fraud_types": list(TEST_ONLY_FRAUD_TYPES), **subset(codes, y, unseen),
                             "note": "Never present in train.json or validation.json."},
         "confidence_intervals": {
@@ -320,8 +325,11 @@ def render_markdown(s: dict[str, Any]) -> str:
         "# SecFlow evaluation report", "",
         f"Generated {s['generated_at']} · model `{s['model_version']}` · policy `{s['policy_version']}`", "",
         f"> {s['scope']}", "",
-        (f"Thresholds chosen on validation and frozen before test: **Verify ≥ {op['verify']:g}**, "
-        f"**Block ≥ {op['block']:g}** with at least two corroborating rule families."), "",
+        ("Thresholds chosen on validation and frozen before test, per account segment: "
+         + ", ".join(f"{name} **Verify ≥ {seg['verify']:g}**, **Block ≥ {seg['block']:g}**"
+                     for name, seg in s["per_segment"].items())
+         + f". A Block needs at least two corroborating rule families. Global pair {op['verify']:g} / "
+         f"{op['block']:g}; the score bands below use it."), "",
         "## Decisions on the final test period", "",
         "| View | Precision | Recall | F1 | FPR | TP | FP | FN | TN |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -373,6 +381,16 @@ def render_markdown(s: dict[str, Any]) -> str:
         recall = _pct(b["verify_or_block"]["recall"]) if b.get("fraud") else "n/a"
         lines.append(f"| {label} | {b['requests']:,} | {b['fraud']} | {recall} | "
                      f"{_pct(b['legitimate_review_rate'], 2)} | {_pct(b['legitimate_false_block_rate'], 3)} |")
+    lines += ["", "## Account segments", "",
+              ("| Segment | Verify / Block | Requests | Fraud | Recall (V or B) | Recall (Block) | Verify rate | "
+               "Verify goal | Legit false-block rate |"),
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for name, b in s["per_segment"].items():
+        recall = _pct(b["verify_or_block"]["recall"]) if b.get("fraud") else "n/a"
+        block_recall = _pct(b["block_only"]["recall"]) if b.get("fraud") else "n/a"
+        lines.append(f"| {name} | {b['verify']:g} / {b['block']:g} | {b['requests']:,} | {b['fraud']} | {recall} | "
+                     f"{block_recall} | {_pct(b['verify_rate'], 2)} | ≤ {_pct(b['goals']['max_verify_rate'])} | "
+                     f"{_pct(b['legitimate_false_block_rate'], 3)} |")
     ev, lat = s["evidence_channel"], s["latency_ms"]
     lines += ["", "## Evidence channel", "",
               (f"{ev['evidence_blocks']} confirmed-evidence blocks ({ev['evidence_blocks_on_fraud']} fraud, "

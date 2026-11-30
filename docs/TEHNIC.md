@@ -29,9 +29,9 @@ conține toate câmpurile plății și coloanele de etichetă.
 
 | Fișier | Zile | Plăți evaluate | Fraude | Anomalii legitime | Mărime |
 |---|---|---:|---:|---:|---:|
-| `train.json` | 1–70 | 70.000 | 1.500 | 3.500 | 79,8 MB |
-| `validation.json` | 71–85 | 15.000 | 300 | 750 | 17,1 MB |
-| `test.json` | 86–100 | 15.000 | 360 | 750 | 17,1 MB |
+| `train.json` | 1–70 | 70.000 | 1.800 | 3.500 | 79,9 MB |
+| `validation.json` | 71–85 | 15.000 | 360 | 750 | 17,1 MB |
+| `test.json` | 86–100 | 15.000 | 420 | 750 | 17,1 MB |
 
 Pe lângă plățile evaluate, fișierele conțin încasări primite, marcate cu `"assessed": false`.
 Comanda `uv run python -m backend.cli generate` produce fișiere identice octet cu octet la fiecare
@@ -72,7 +72,8 @@ Schemele de plată sunt `p2p_alias`, `p2p_iban`, `p2b_qr_static`, `p2b_qr_dynami
 
 ### Tipuri de fraudă
 
-Zece tipuri apar în toate cele trei fișiere, cu 150, 30 și 30 de plăți:
+Douăsprezece tipuri apar în toate cele trei fișiere, cu 150, 30 și 30 de plăți. Primele zece lovesc
+conturi de persoane fizice, ultimele două conturi de firmă:
 
 - `account_takeover_phishing`
 - `sim_swap_takeover`
@@ -84,6 +85,10 @@ Zece tipuri apar în toate cele trei fișiere, cu 150, 30 și 30 de plăți:
 - `money_mule`
 - `limit_structuring`
 - `coordinated_beneficiary`
+- `business_email_compromise`: un e-mail fals îl face pe contabilul firmei să plătească o sumă mare
+  unui „furnizor” nou, de pe dispozitivul și sesiunea lui obișnuite.
+- `business_account_takeover`: un atacator intră în banca online a firmei de pe un dispozitiv nou,
+  adesea după autentificări eșuate sau prin VPN, și trimite mai multe plăți mari unor beneficiari noi.
 
 Două tipuri apar doar în `test.json`, câte 30 de plăți fiecare: `qr_code_tampering` și
 `invoice_redirect`. Cu ele, evaluarea verifică dacă modelul semnalează fraude pe care nu le-a văzut
@@ -151,7 +156,7 @@ caracteristici de context. Șapte dintre caracteristicile de plată sunt specifi
 - `qr_merchant_mismatch`
 - `scheme_novelty`
 
-Politica `secflow-evidence-first`, revizia 3.1.0, are 19 reguli. Șase reguli sunt specifice MIA:
+Politica `secflow-evidence-first`, revizia 3.2.0, are 19 reguli. Șase reguli sunt specifice MIA:
 `NEAR_TX_CAP`, `DAILY_CAP_PRESSURE`, `CAP_STRUCTURING`, `RECENT_ALIAS_REBOUND`,
 `UNKNOWN_RTP_REQUESTER` și `QR_MERCHANT_MISMATCH`.
 
@@ -170,12 +175,26 @@ Conturile fără istoric primesc 0. Statutul „în context” sau „în afara 
 nucleul cel mai apropiat și de raza `eps`.
 
 Pragurile sunt alese printr-o căutare pe grilă pe `validation.json`. Căutarea păstrează perechile cu
-cel mult 4% plăți trimise la Verify, cel mult 0,1% plăți legitime blocate și cel puțin 99% fraude
-printre blocări, apoi o alege pe cea care prinde cele mai multe fraude. Obiectivul Verify este 5%,
-dar un punct procentual rămâne liber pentru conturile noi, care lipsesc din validare. Pragurile alese
-sunt **Verify de la 51** și **Block de la 95**, aceleași pentru persoane fizice și firme. Pragul
-Block este înalt pentru că la ~100 de blocări pe validare ținta de 99% admite cel mult o blocare
-falsă, iar o singură plată legitimă cu scor ~94 l-a împins peste ea.
+cel mult 0,1% plăți legitime blocate, cel puțin 99% fraude printre blocări și o rată Verify sub
+bugetul segmentului, apoi o alege pe cea care prinde cele mai multe fraude.
+
+Fiecare segment cu cel puțin 30 de fraude în validare primește o pereche proprie, căutată doar pe
+plățile lui:
+
+| Segment | Plăți în validare | Fraude | Buget Verify | Verify de la | Block de la |
+|---|---:|---:|---:|---:|---:|
+| Persoană fizică | 7.963 | 300 | 4% (5% minus 1% rezervat conturilor noi) | 55 | 89 |
+| Firmă | 7.037 | 60 | 1,5% | **60** | 86 |
+
+Firmele au un buget Verify mai mic (`segment_goals` în `config/policy.json`), pentru că fac legitim
+plăți mari și neobișnuite: decontări, plăți către furnizori, salarii. Cu un buget de 3%, căutarea
+alegea Verify 50 pentru firme, sub cel al persoanelor fizice, pentru că fraudele pe firme ies ușor
+în evidență. Bugetul de 1,5% urcă pragul la 60. Prețul se vede pe validare: se prind 83% din
+fraudele pe firme, față de 97% la Verify 50.
+
+Un segment nu poate bloca mai agresiv decât perechea globală, aleasă pe toate cele 15.000 de plăți
+(Verify 51, Block 86). Fără această limită, firmele primeau Block 76, ales pe doar 27 de blocări, iar
+pe test apăreau 14 blocări false în loc de 4.
 
 Block pe baza scorului cere cel puțin două familii de reguli diferite. O dovadă de securitate de
 încredere și activă blochează plata indiferent de scor. Dovezile expirate, retrase, neconfirmate
@@ -188,19 +207,27 @@ reale.
 
 | Metrică | Valoare |
 |---|---|
-| Fraude trimise la Verify sau Block | 80,6% (290 din 360) |
-| Fraude blocate | 17,2% (62 din 360) |
-| Precizia blocărilor | 100% (62 din 62). Sub 100 de blocări, obiectivul de 99% nu poate fi stabilit. |
-| Rata Verify | 4,79%. Obiectivul de cel mult 5% este atins. |
-| Blocări false pentru plăți legitime | 0% (0 din 14.640). Obiectivul de cel mult 0,1% este atins. |
+| Fraude trimise la Verify sau Block | 72,1% (303 din 420) |
+| Fraude blocate | 30,0% (126 din 420) |
+| Precizia blocărilor | 96,9% (126 din 130). Obiectivul de 99% nu este atins. |
+| Rata Verify | 3,55%. Obiectivul de cel mult 5% este atins. |
+| Blocări false pentru plăți legitime | 0,03% (4 din 14.580). Obiectivul de cel mult 0,1% este atins. |
 
-Față de ponderile anterioare (0,65 / 0,05 / 0 / 0,30, praguri 68/86), modelul prinde mai multe
-fraude (80,6% față de 78,6%) cu mai puține alarme false (490 față de 519), dar blochează direct mai
-puține (62 față de 125); restul merg la Verify. DBSCAN singur are acum ROC AUC 0,705 pe test, față
-de 0,551 cu scorul vechi.
+Pe segmente:
 
-Detecția este slabă pentru `romance_scam` (43,3%), `investment_scam` (46,7%) și `invoice_redirect`
-(36,7%). Tabelul complet pe tipuri de fraudă și de anomalie este în
+| Segment | Praguri | Plăți | Fraude | Prinse (V sau B) | Blocate | Rata Verify |
+|---|---:|---:|---:|---:|---:|---:|
+| Persoană fizică | 55 / 89 | 8.441 | 330 | 77,0% | 30,9% | 4,75% |
+| Firmă | 60 / 86 | 6.559 | 90 | 54,4% | 26,7% | 2,01% |
+
+Pe firme, `business_account_takeover` este prins în 100% din cazuri (80% blocat), iar
+`business_email_compromise` în 56,7%. `invoice_redirect`, tip nevăzut la antrenare și tot pe firme,
+este prins doar în 6,7%: plătește o sumă obișnuită, iar pragul Verify mai înalt al firmelor îl lasă
+să treacă. Rata Verify a firmelor pe test (2,01%) depășește bugetul de 1,5% ales pe validare.
+
+Cifrele nu se compară direct cu versiunea anterioară (80,6% prinse din 360): setul de date a fost
+regenerat cu cele două tipuri noi, iar fraudele celorlalte tipuri sunt alte plăți. Detecția este
+slabă pentru `romance_scam` (13,3%), `investment_scam` (33,3%) și `invoice_redirect` (6,7%). Tabelul complet pe tipuri de fraudă și de anomalie este în
 [raportul de evaluare](../artifacts/evaluation.md). Comanda `uv run python -m backend.cli evaluate`
 îl regenerează.
 
@@ -260,7 +287,7 @@ Pe Vercel, `vercel.json` publică backend-ul și interfața ca două servicii î
 ## Limitări
 
 - Aplicația încarcă `validation.json` doar ca istoric și afișează plățile din `test.json`. Vede
-  zilele 71–100, iar evaluarea vede zilele 1–100. Rata Verify este circa 5% în aplicație și 4,79% în
+  zilele 71–100, iar evaluarea vede zilele 1–100. Rata Verify din aplicație e apropiată de cea din
   raport.
 - Simulările, fluxul live și reviziile există doar în memoria procesului. O repornire le șterge.
   Rulează un singur proces backend, pentru că fiecare proces are propria stare.

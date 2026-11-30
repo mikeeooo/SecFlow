@@ -106,20 +106,25 @@ def fit_detectors(payment: np.ndarray, context: np.ndarray, context_ok: np.ndarr
 
 
 def select_thresholds(risk: np.ndarray, families: np.ndarray, unsafe: np.ndarray, y: np.ndarray,
-                      policy: Policy) -> tuple[OperatingPoint, dict[str, Any]]:
+                      policy: Policy, segment: str | None = None,
+                      min_block: float | None = None) -> tuple[OperatingPoint, dict[str, Any]]:
     """Grid-search Verify/Block on validation: most fraud flagged within the goals.
 
-    Validation has no brand-new accounts, but the live system does and they are reviewed far more
-    often, so part of the Verify budget (`new_account_verify_reserve`) is kept free for them.
+    With `segment`, the rows are that segment's payments and its goals from `segment_goals` apply.
+    Validation has no brand-new accounts, but the live system does. They are personal accounts and
+    are reviewed far more often, so part of the personal Verify budget (`new_account_verify_reserve`)
+    is kept free for them. `min_block` keeps a segment from blocking more aggressively than the
+    global pair, which was chosen on every validation payment rather than one segment's few blocks.
     """
-    goals = policy.goals
-    verify_budget = goals["max_verify_rate"] - policy.new_account_verify_reserve
+    goals = policy.goals_for(segment) if segment else dict(policy.goals)
+    reserve = policy.new_account_verify_reserve if segment in (None, "personal") else 0.0
+    verify_budget = goals["max_verify_rate"] - reserve
     search = policy.threshold_search
     grid = {name: np.arange(s["start"], s["stop"] + 1e-9, s["step"]) for name, s in search.items()}
     candidates, frontier = [], {}
     for verify in grid["verify"]:
         for block in grid["block"]:
-            if block <= verify:
+            if block <= verify or (min_block is not None and block < min_block):
                 continue
             codes = decision_codes(risk, families, unsafe, verify, block, policy.min_families)
             blocked = codes == 2
@@ -191,6 +196,33 @@ def train_models(train_path: Path, validation_path: Path, models_dir: Path, poli
     risk = 100.0 * components @ np.array([weights[c] for c in COMPONENTS])
     point, thresholds = select_thresholds(risk, families, unsafe, y, policy)
 
+    # A segment with enough validation fraud gets its own pair, searched on its own rows and goals.
+    val_segment = table["segment"][is_val]
+    segment_pairs: dict[str, tuple[float, float]] = {}
+    segment_report: dict[str, dict[str, Any]] = {}
+    for name in SEGMENTS:
+        rows = val_segment == name
+        fraud = int(y[rows].sum())
+        entry: dict[str, Any] = {"requests": int(rows.sum()), "fraud": fraud, "goals": policy.goals_for(name)}
+        if fraud >= policy.min_segment_fraud:
+            try:
+                own, selection_report = select_thresholds(risk[rows], families[rows], unsafe[rows], y[rows], policy,
+                                                          name, min_block=point.block)
+            except RuntimeError as error:  # no pair meets this segment's goals
+                entry.update(fallback=True, reason=str(error))
+            else:
+                segment_pairs[name] = (own.verify, own.block)
+                entry.update(fallback=False, reason="searched on this segment's validation payments",
+                             chosen=selection_report["chosen"],
+                             feasible_candidates=selection_report["feasible_candidates"])
+        else:
+            entry.update(fallback=True,
+                         reason=f"{fraud} validation fraud, fewer than {policy.min_segment_fraud}: global pair")
+        segment_report[name] = entry
+    pairs_digest = hashlib.sha256(json.dumps({"global": [point.verify, point.block], "segments": segment_pairs},
+                                             sort_keys=True).encode()).hexdigest()[:8]
+    point = OperatingPoint(point.verify, point.block, point.source, f"op-{pairs_digest}", segment_pairs)
+
     hashes = file_hashes([train_path, validation_path])
     manifest = read_manifest(manifest_path) if manifest_path is not None and manifest_path.exists() else {}
     selection = {
@@ -202,7 +234,7 @@ def train_models(train_path: Path, validation_path: Path, models_dir: Path, poli
     }
     material = json.dumps({"files": hashes, "selection": selection, "features": FEATURE_VERSION,
                            "sklearn": sklearn.__version__}, sort_keys=True)
-    segment_thresholds = {name: {"verify": point.verify, "block": point.block} for name in SEGMENTS}
+    segment_thresholds = {name: {"verify": v, "block": b} for name, (v, b) in point.segments.items()}
     dbscan = fitted["dbscan"]
     metadata = {
         "model_version": f"secflow-sk-3.0-{hashlib.sha256(material.encode()).hexdigest()[:10]}",
@@ -285,12 +317,7 @@ def train_models(train_path: Path, validation_path: Path, models_dir: Path, poli
             "selected": weights, "top": weightings, "rows": len(y), "fraud": int(y.sum()),
         },
         "threshold_selection": thresholds,
-        "segment_thresholds": {
-            name: {"requests": int((table["segment"][is_val] == name).sum()),
-                   "fraud": int(y[table["segment"][is_val] == name].sum()),
-                   "fallback": True, "reason": "one threshold pair for every segment"}
-            for name in SEGMENTS
-        },
+        "segment_thresholds": segment_report,
         "validation_component_average_precision": {
             **{name: _ap(y, components[:, i]) for i, name in enumerate(COMPONENTS)}, "combined": _ap(y, risk)},
         "training_seconds": round(time.perf_counter() - started, 2),

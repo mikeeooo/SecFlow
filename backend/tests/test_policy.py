@@ -55,6 +55,18 @@ def test_decision_follows_the_thresholds(policy) -> None:
     assert decide(90.0, TWO_FAMILIES, policy=policy) == "Block"
 
 
+def test_each_segment_uses_its_own_pair(policy) -> None:
+    point = OperatingPoint(50.0, 85.0, "validated", "op-test", {"business": (65.0, 90.0)})
+    assert point.segments == {"personal": (50.0, 85.0), "business": (65.0, 90.0)}
+    personal = decide_action(risk(60.0), NO_RULES, (), "assessed", point, policy, "personal")
+    business = decide_action(risk(60.0), NO_RULES, (), "assessed", point, policy, "business")
+    assert (personal.decision, business.decision) == ("Verify", "Permit")
+
+
+def test_business_goals_override_the_global_ones(policy) -> None:
+    assert policy.goals_for("business")["max_verify_rate"] < policy.goals_for("personal")["max_verify_rate"]
+
+
 def test_a_high_score_without_two_corroborating_families_is_only_verified(policy) -> None:
     one_family = RuleResult(0.6, (), ("velocity",))
     assert decide(99.0, one_family, policy=policy) == "Verify"
