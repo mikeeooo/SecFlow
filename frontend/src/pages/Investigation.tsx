@@ -25,7 +25,7 @@ export function InvestigationPage() {
   const a = data.assessment;
   return (
     <>
-      <Link to="/transactions" className="mb-3 inline-flex items-center gap-1 text-[14px] font-medium text-accent">
+      <Link to="/transactions" className="mb-4 inline-flex items-center gap-1 text-[14px] text-label-2 hover:text-navy">
         <ArrowLeft aria-hidden className="size-4" /> Transactions
       </Link>
       <PageHeader
@@ -98,10 +98,10 @@ function DecisionPanel({ a }: { a: AssessmentDetail }) {
       </div>
       {a.evidence.length ? (
         <div className="border-t border-separator p-5">
-          <h2 className="mb-2 text-[15px] font-semibold">Active security evidence at request time</h2>
+          <h2 className="mb-2 text-[15px] font-medium text-navy">Active security evidence at request time</h2>
           <ul className="space-y-2">
             {a.evidence.map((e) => (
-              <li key={e.evidence_id} className="rounded-[10px] bg-surface-2 p-3 text-[14px]">
+              <li key={e.evidence_id} className="rounded-[16px] bg-surface-2 p-3 text-[14px]">
                 <p className="font-medium">{humanize(e.evidence_type)} · {e.entity_type} {e.entity_id}</p>
                 <p className="text-[13px] text-label-2">
                   {e.evidence_id} · source {humanize(e.source)} · recorded {formatDateTime(e.recorded_at)} · effective from {formatDateTime(e.effective_from)}
@@ -133,7 +133,7 @@ function ScoreMeaning({ a }: { a: AssessmentDetail }) {
     <Card>
       <CardHeader title="What this risk percentage means" subtitle="The score ranks how unusual a request is. Its real meaning comes from how often each score band was fraud on labelled test data." />
       <div className="space-y-4 px-5 pb-5 text-[14px]">
-        <div className="rounded-[10px] bg-surface-2 p-3">
+        <div className="rounded-[16px] bg-surface-2 p-3">
           <p className="text-[12px] font-medium text-label-2">How it is computed</p>
           <p className="tabular mt-1 font-mono text-[13px]">
             risk = 100 × (0.35·IF + 0.25·LOF + 0.10·DBSCAN + 0.30·rules)
@@ -155,7 +155,7 @@ function ScoreMeaning({ a }: { a: AssessmentDetail }) {
             <p className="mt-1">
               Of <strong>{formatInt(band.requests)}</strong> test-period requests scoring {band.low}–{band.high},{" "}
               <strong>{formatInt(band.fraud)}</strong> were fraud: an observed fraud rate of{" "}
-              <strong className="text-block">{formatPercent(band.fraud_rate)}</strong>
+              <strong className="text-block-ink">{formatPercent(band.fraud_rate)}</strong>
               {band.fraud_rate_95ci ? <span className="text-label-2"> (95% CI {formatPercent(band.fraud_rate_95ci[0])}–{formatPercent(band.fraud_rate_95ci[1])})</span> : null}
               {band.lift != null && band.base_fraud_rate != null ? <>, {band.lift.toFixed(1)}× the base rate of {formatPercent(band.base_fraud_rate, 2)}.</> : "."}
             </p>
@@ -269,7 +269,7 @@ function Facts({ a }: { a: AssessmentDetail }) {
   return (
     <Card>
       <details>
-        <summary className="cursor-pointer px-5 py-4 text-[17px] font-semibold">Observed facts at request time</summary>
+        <summary className="cursor-pointer px-6 py-4 text-[17px] font-normal text-navy">Observed facts at request time</summary>
         <div className="px-5 pb-4">
           <p className="mb-2 text-[13px] text-label-2">Computed only from events before this request. Labels and generator metadata are never inputs.</p>
           <KeyValue items={Object.entries(a.facts).map(([k, v]) => ({ label: FACT_LABELS[k] ?? humanize(k), value: show(v) }))} />
@@ -329,9 +329,9 @@ function ReviewPanel({ data }: { data: Investigation }) {
       {data.reviews.length ? (
         <ul className="px-5 pb-4">
           {data.reviews.map((r) => (
-            <li key={r.review_id} className="rounded-[10px] bg-surface-2 p-3">
+            <li key={r.review_id} className="rounded-[16px] bg-surface-2 p-3">
               <p className="flex items-center gap-1.5 font-semibold">
-                {r.action === "approve" ? <CheckCircle2 aria-hidden className="size-4 text-permit" /> : <XCircle aria-hidden className="size-4 text-block" />}
+                {r.action === "approve" ? <CheckCircle2 aria-hidden className="size-4 text-permit-ink" /> : <XCircle aria-hidden className="size-4 text-block-ink" />}
                 {OUTCOME_TEXT[r.resulting_outcome]}
               </p>
               <p className="mt-1 text-[14px]">“{r.reason}”</p>
@@ -359,7 +359,7 @@ function ReviewPanel({ data }: { data: Investigation }) {
           <Field label="Reviewer" htmlFor="review-actor" hint="A display name for this local workflow; not an authenticated identity.">
             <input id="review-actor" className={inputClass} value={actor} onChange={(e) => setActor(e.target.value)} />
           </Field>
-          {review.error ? <p role="alert" className="text-[13px] text-block">{errorMessage(review.error)}</p> : null}
+          {review.error ? <p role="alert" className="text-[13px] text-block-ink">{errorMessage(review.error)}</p> : null}
           <Button type="submit" variant={action === "approve" ? "primary" : "destructive"} disabled={review.isPending} className="w-full">
             {review.isPending ? "Saving…" : action === "approve" ? "Approve payment" : "Reject payment"}
           </Button>

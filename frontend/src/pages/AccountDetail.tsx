@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { Link, useParams } from "react-router";
 import { useAccount } from "../api/hooks";
-import { AssessmentRow } from "../components/AssessmentRow";
+import { AssessmentRow, Avatar } from "../components/AssessmentRow";
 import { EmptyState, ErrorState, LoadingState } from "../components/States";
 import { Card, CardHeader, Chip, KeyValue, PageHeader } from "../components/ui";
 import { formatDateTime, formatInt, formatMoney, humanize } from "../lib/format";
@@ -15,8 +15,13 @@ export function AccountDetailPage() {
   const latest = context.latest;
   return (
     <>
-      <Link to="/accounts" className="mb-3 inline-flex items-center gap-1 text-[14px] font-medium text-accent"><ArrowLeft aria-hidden className="size-4" /> Accounts</Link>
-      <PageHeader title={account.display_name} subtitle={`${account.account_id} · ${humanize(account.account_type)} account · ${account.home_country} · opened ${formatDateTime(account.created_at)}`} />
+      <Link to="/accounts" className="mb-4 inline-flex items-center gap-1 text-[14px] text-label-2 hover:text-navy"><ArrowLeft aria-hidden className="size-4" /> Accounts</Link>
+      <div className="flex items-start gap-4">
+        <span className="mt-1"><Avatar name={account.display_name} size="lg" /></span>
+        <div className="min-w-0 flex-1">
+          <PageHeader title={account.display_name} subtitle={`${account.account_id} · ${humanize(account.account_type)} account · ${account.home_country} · opened ${formatDateTime(account.created_at)}`} />
+        </div>
+      </div>
       <div className="grid gap-5 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader title="Behaviour profile" subtitle="Observed from assessed payment requests and sign-ins" />

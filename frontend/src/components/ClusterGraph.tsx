@@ -27,14 +27,14 @@ function prefersReducedMotion(): boolean {
 type SimLink = SimulationLinkDatum<SimNode> & Pick<GraphEdge, "kind" | "distance" | "pairs">;
 
 /**
- * The network always renders on a dark canvas (in both appearances), like an observatory view:
- * light marks on near-black make dense structure readable. Decision colours use the dark-mode steps.
+ * The network renders on a deep navy panel (the Payno navy), like an observatory view: light marks
+ * on dark navy keep dense structure readable. Decision colours use the bright steps.
  */
 const GRAPH = {
-  background: "#08090c",
-  edge: "#8e8e99",
+  background: "#1c2a4d",
+  edge: "#93a3c4",
   core: "#c7c7cc",
-  hub: "#4da3ff",
+  hub: "#8db4ff",
   label: "#f5f5f7",
   ring: "#ffffff",
 };
@@ -381,7 +381,7 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
 
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
-      <div className="relative min-w-0 overflow-hidden rounded-[10px] bg-[#08090c]" ref={wrapRef}>
+      <div className="relative min-w-0 overflow-hidden rounded-[20px] bg-[#1c2a4d] shadow-[0_18px_40px_-20px_rgb(28_42_77/0.9)]" ref={wrapRef}>
         <canvas
           ref={canvasRef}
           role="img"
@@ -401,7 +401,7 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
       </div>
       <aside className="space-y-3 text-[13px]">
         {selectedInfo ? (
-          <div className="rounded-[10px] bg-surface-2 p-3">
+          <div className="rounded-[16px] bg-surface-2 p-3">
             <div className="flex items-center justify-between">
               <p className="text-[15px] font-semibold">Cluster C{selectedInfo.cluster}</p>
               <Button variant="plain" onClick={() => setSelected(null)}>Clear</Button>
@@ -431,7 +431,7 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
             ) : null}
           </div>
         ) : (
-          <div className="rounded-[10px] bg-surface-2 p-3 text-label-2">
+          <div className="rounded-[16px] bg-surface-2 p-3 text-label-2">
             Hover a node for details; rotation pauses while the pointer is over the graph. Click a cluster to highlight its connections,
             or click a diamond to open that request's investigation. Scroll to zoom, drag to pan.
           </div>
@@ -454,7 +454,7 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
 function Legend() {
   const item = "flex items-center gap-1.5";
   return (
-    <ul className="pointer-events-none absolute bottom-2 left-2 flex max-w-[calc(100%-1rem)] flex-wrap gap-x-3 gap-y-1 rounded-[8px] bg-black/70 px-2.5 py-1.5 text-[11px] text-[#d1d1d6] backdrop-blur">
+    <ul className="pointer-events-none absolute bottom-2 left-2 flex max-w-[calc(100%-1rem)] flex-wrap gap-x-3 gap-y-1 rounded-full bg-[#0f1a33]/75 px-3 py-1.5 text-[11px] text-[#d1d1d6] backdrop-blur">
       <li className={item}><span aria-hidden className="size-2.5 rounded-full" style={{ background: GRAPH.hub }} />Cluster (size = core samples)</li>
       <li className={item}><span aria-hidden className="size-1.5 rounded-full" style={{ background: GRAPH.core }} />Core sample</li>
       <li className={item}><span aria-hidden className="h-px w-4" style={{ background: GRAPH.edge }} />Link between nearby clusters</li>
@@ -472,7 +472,7 @@ function Legend() {
 function Tooltip({ node, x, y, width }: { node: SimNode; x: number; y: number; width: number }) {
   const left = x > width - 260 ? x - 250 : x + 14;
   return (
-    <div role="status" className="pointer-events-none absolute z-10 w-60 rounded-[10px] bg-surface p-3 text-[12px] shadow-xl ring-1 ring-separator" style={{ left, top: y + 12 }}>
+    <div role="status" className="pointer-events-none absolute z-10 w-60 rounded-[16px] bg-surface-solid/95 p-3 text-[12px] shadow-xl ring-1 ring-white backdrop-blur-xl" style={{ left, top: y + 12 }}>
       {node.kind === "anomaly" ? (
         <>
           <p className="font-semibold">{node.sender} → {node.recipient}</p>

@@ -75,7 +75,7 @@ function HistoryRow({ item }: { item: ReviewHistoryItem }) {
   const rejected = item.action === "reject";
   const title = (
     <span className="flex flex-wrap items-center gap-2">
-      {rejected ? <XCircle aria-hidden className="size-4 text-block" /> : <CheckCircle2 aria-hidden className="size-4 text-permit" />}
+      {rejected ? <XCircle aria-hidden className="size-4 text-block-ink" /> : <CheckCircle2 aria-hidden className="size-4 text-permit-ink" />}
       <span className="font-semibold">{OUTCOME_TEXT[item.resulting_outcome]}</span>
       <span className="text-label-2">·</span>
       <span className="min-w-0 truncate">{item.sender_name} → {item.recipient_name}</span>
@@ -95,7 +95,7 @@ function HistoryRow({ item }: { item: ReviewHistoryItem }) {
           </p>
         </div>
         <div className="flex flex-col items-end gap-1.5 text-right">
-          <span className="tabular text-[15px] font-semibold">{formatMoney(item.amount)}</span>
+          <span className="tabular text-[15px] font-medium text-navy">{formatMoney(item.amount)}</span>
           <span className="tabular text-[12px] text-label-2">risk {formatScore(item.original_risk_score)} / 100</span>
           <div className="flex flex-wrap justify-end gap-1">
             <DecisionBadge size="sm" label={item.original_decision_label} />
