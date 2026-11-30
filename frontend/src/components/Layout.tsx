@@ -28,8 +28,9 @@ export function Layout({ children }: { children: ReactNode }) {
       </a>
       {/*
         Payno-style rail: a column of circles that widens on hover (or keyboard focus) to show the
-        labels. The rail itself is fixed (cheap to widen); the page's left margin grows by the same
-        180px with the same timing, so all the content moves right together with it.
+        labels. The rail itself is fixed (cheap to widen). The page slides right by the same 180px
+        with the same timing, as a GPU transform: its width and layout never change, so nothing
+        re-wraps and no button moves away from under the pointer.
       */}
       <aside className="group/aside peer/aside glass fixed top-4 bottom-4 left-4 z-40 hidden w-[84px] flex-col overflow-hidden rounded-[30px] px-[18px] py-5 transition-[width] delay-150 duration-[420ms] ease-[cubic-bezier(0.32,0.72,0,1)] [contain:layout_paint] has-[:focus-visible]:w-[264px] hover:w-[264px] hover:delay-75 motion-reduce:transition-none lg:flex">
         <Wordmark rail />
@@ -70,7 +71,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       ) : null}
 
-      <main id="main" className="min-w-0 px-4 py-6 transition-[margin-left] delay-150 duration-[420ms] ease-[cubic-bezier(0.32,0.72,0,1)] sm:px-6 motion-reduce:transition-none lg:px-6 lg:py-3 lg:peer-hover/aside:ml-[180px] lg:peer-hover/aside:delay-75 lg:peer-has-[:focus-visible]/aside:ml-[180px]">
+      <main id="main" className="min-w-0 px-4 py-6 transition-transform delay-150 duration-[420ms] ease-[cubic-bezier(0.32,0.72,0,1)] sm:px-6 motion-reduce:transition-none lg:px-6 lg:py-3 lg:peer-hover/aside:translate-x-[180px] lg:peer-hover/aside:delay-75 lg:peer-has-[:focus-visible]/aside:translate-x-[180px]">
         <div ref={mainRef} className="mx-auto max-w-[1240px]">{children}</div>
       </main>
     </div>

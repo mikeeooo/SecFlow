@@ -16,6 +16,7 @@ import type { ClusterGraph as GraphData, DecisionLabel, GraphEdge, GraphNode } f
 import { formatMoney } from "../lib/format";
 import { DecisionBadge } from "./DecisionBadge";
 import { Button, Chip, cx } from "./ui";
+import type { ReactNode } from "react";
 
 type SimNode = GraphNode & SimulationNodeDatum & { r: number; px?: number; py?: number };
 
@@ -27,34 +28,38 @@ function prefersReducedMotion(): boolean {
 type SimLink = SimulationLinkDatum<SimNode> & Pick<GraphEdge, "kind" | "distance" | "pairs">;
 
 /**
- * The network renders on a deep navy panel (the Payno navy), like an observatory view: light marks
- * on dark navy keep dense structure readable. Decision colours use the bright steps.
+ * The network sits on the app's navy panel (same family as the Decision mix card): a soft glow in
+ * the middle, hairline white links, pearl-like cluster nodes and small pastel anomaly dots. Colour
+ * is kept for meaning only; structure is carried by light and size.
  */
 const GRAPH = {
-  background: "#1c2a4d",
-  edge: "#93a3c4",
-  core: "#c7c7cc",
-  hub: "#8db4ff",
-  label: "#f5f5f7",
+  bgCenter: "#2f4677",
+  bgEdge: "#17223f",
+  edge: "#ffffff",
+  core: "#ffffff",
+  hub: "#a9bdf2",
+  hubShade: "#7f98dc",
+  label: "#ffffff",
   ring: "#ffffff",
 };
+/** Pastel decision steps, identical to the Decision mix panel on Overview. */
 const DECISION_COLOR: Record<DecisionLabel, string> = {
-  Permitted: "#32d74b",
-  "Needs verification": "#ffb340",
-  "Preventive risk block": "#ff6961",
-  "Confirmed fraud evidence": "#f5f5f7",
+  Permitted: "#7fd6a4",
+  "Needs verification": "#ffc46b",
+  "Preventive risk block": "#ff8a80",
+  "Confirmed fraud evidence": "#ffffff",
 };
 
 function radius(node: GraphNode): number {
   if (node.kind === "cluster") return 3 + 1.6 * Math.log(1 + (node.size ?? 1));
-  if (node.kind === "anomaly") return 4.5;
-  return 1.8;
+  if (node.kind === "anomaly") return 3.2;
+  return 1.3;
 }
 
 /**
  * Force-directed view of the frozen DBSCAN clusters: hubs sized by core-sample count, a sample of core
  * samples as spokes, links between clusters whose cores lie within twice eps, and anomalous profiles
- * (outside every core neighbourhood) drawn as diamonds linked to their nearest cluster.
+ * (outside every core neighbourhood) drawn as small dots linked to their nearest cluster.
  */
 export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: boolean }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -87,6 +92,11 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
     return map;
   }, [data]);
 
+  const labelled = useMemo(
+    () => new Set(data.nodes.filter((n) => n.kind === "cluster").sort((a, b) => (b.size ?? 0) - (a.size ?? 0)).slice(0, 4).map((n) => n.cluster ?? -1)),
+    [data],
+  );
+
   const draw = () => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext?.("2d");
@@ -110,7 +120,10 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
     const dim = (cluster: number | null | undefined) => linked != null && (cluster == null || !linked.has(cluster));
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = GRAPH.background;
+    const glow = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.max(w, h) * 0.65);
+    glow.addColorStop(0, GRAPH.bgCenter);
+    glow.addColorStop(1, GRAPH.bgEdge);
+    ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h);
     ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (w / 2 + x), dpr * (h / 2 + y));
 
@@ -119,10 +132,11 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
       const t = link.target as SimNode;
       if (link.kind === "member" && !showCoresRef.current) continue;
       const faded = dim(s.cluster) && dim(t.cluster);
-      ctx.globalAlpha = faded ? 0.05 : link.kind === "member" ? 0.3 : link.kind === "anomaly" ? 0.5 : 0.45;
-      ctx.lineWidth = (link.kind === "near" ? 0.6 + Math.log1p(link.pairs) * 0.35 : 0.6) / Math.sqrt(k);
+      const base = link.kind === "member" ? 0.07 : link.kind === "anomaly" ? 0.22 : link.kind === "nearest" ? 0.1 : 0.16;
+      ctx.globalAlpha = faded ? 0.03 : link.kind === "near" && linked ? 0.45 : base;
+      ctx.lineWidth = (link.kind === "near" ? 0.5 + Math.log1p(link.pairs) * 0.25 : 0.5) / Math.sqrt(k);
       ctx.strokeStyle = link.kind === "anomaly" ? DECISION_COLOR[t.decision_label ?? "Permitted"] : GRAPH.edge;
-      ctx.setLineDash(link.kind === "nearest" || link.kind === "anomaly" ? [3 / k, 3 / k] : []);
+      ctx.setLineDash(link.kind === "nearest" ? [2 / k, 4 / k] : []);
       ctx.beginPath();
       ctx.moveTo(s.px ?? 0, s.py ?? 0);
       ctx.lineTo(t.px ?? 0, t.py ?? 0);
@@ -132,55 +146,89 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
 
     for (const node of nodes) {
       if (node.kind === "core" && !showCoresRef.current) continue;
-      ctx.globalAlpha = dim(node.cluster) ? 0.12 : 1;
+      const faded = dim(node.cluster);
       const nx = node.px ?? 0;
       const ny = node.py ?? 0;
       if (node.kind === "anomaly") {
-        const c = DECISION_COLOR[node.decision_label ?? "Permitted"];
-        ctx.fillStyle = c;
-        ctx.strokeStyle = GRAPH.background;
-        ctx.lineWidth = 1.5 / k;
-        ctx.beginPath();
-        ctx.moveTo(nx, ny - node.r);
-        ctx.lineTo(nx + node.r, ny);
-        ctx.lineTo(nx, ny + node.r);
-        ctx.lineTo(nx - node.r, ny);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.globalAlpha *= 0.35;
-        ctx.strokeStyle = c;
-        ctx.beginPath();
-        ctx.arc(nx, ny, node.r + 3, 0, Math.PI * 2);
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = node.kind === "cluster" ? GRAPH.hub : GRAPH.core;
+        // Small pastel dot with a dark hairline so it separates from links behind it.
+        ctx.globalAlpha = faded ? 0.15 : 0.95;
+        ctx.fillStyle = DECISION_COLOR[node.decision_label ?? "Permitted"];
+        ctx.strokeStyle = GRAPH.bgEdge;
+        ctx.lineWidth = 1 / k;
         ctx.beginPath();
         ctx.arc(nx, ny, node.r, 0, Math.PI * 2);
         ctx.fill();
-        if (node.kind === "cluster" && node.cluster === focus) {
+        ctx.stroke();
+      } else if (node.kind === "core") {
+        ctx.globalAlpha = faded ? 0.06 : 0.32;
+        ctx.fillStyle = GRAPH.core;
+        ctx.beginPath();
+        ctx.arc(nx, ny, node.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Pearl: a faint halo, a periwinkle body with a darker lower half, and a small highlight.
+        ctx.globalAlpha = faded ? 0.04 : 0.1;
+        ctx.fillStyle = GRAPH.hub;
+        ctx.beginPath();
+        ctx.arc(nx, ny, node.r * 1.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = faded ? 0.18 : 1;
+        ctx.fillStyle = GRAPH.hubShade;
+        ctx.beginPath();
+        ctx.arc(nx, ny, node.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = GRAPH.hub;
+        ctx.beginPath();
+        ctx.arc(nx - node.r * 0.12, ny - node.r * 0.12, node.r * 0.82, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = faded ? 0.08 : 0.45;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(nx - node.r * 0.35, ny - node.r * 0.35, node.r * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+        if (node.cluster === focus) {
+          ctx.globalAlpha = 1;
           ctx.strokeStyle = GRAPH.ring;
-          ctx.lineWidth = 2 / k;
+          ctx.lineWidth = 1.5 / k;
+          ctx.beginPath();
+          ctx.arc(nx, ny, node.r + 3 / k, 0, Math.PI * 2);
           ctx.stroke();
         }
       }
     }
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = GRAPH.label;
-    ctx.font = `${11 / k}px -apple-system, system-ui, sans-serif`;
+    // Labels only for the largest clusters (and the selected one), each in a small dark pill.
+    const fontPx = 10.5 / k;
+    ctx.font = `500 ${fontPx}px "Helvetica Neue", Helvetica, -apple-system, sans-serif`;
+    ctx.textBaseline = "middle";
     for (const node of nodes) {
-      if (node.kind === "cluster" && ((node.size ?? 0) > 400 || node.cluster === focus) && !dim(node.cluster)) {
-        ctx.fillText(`C${node.cluster}`, (node.px ?? 0) + node.r + 2 / k, (node.py ?? 0) - node.r);
-      }
+      if (node.kind !== "cluster" || dim(node.cluster)) continue;
+      if (!(labelled.has(node.cluster ?? -1) || node.cluster === focus)) continue;
+      const text = `C${node.cluster}`;
+      const tw = ctx.measureText(text).width;
+      const padX = 6 / k;
+      const bh = fontPx + 7 / k;
+      const bx = (node.px ?? 0) + node.r + 4 / k;
+      const by = (node.py ?? 0) - bh / 2;
+      ctx.globalAlpha = 0.72;
+      ctx.fillStyle = GRAPH.bgEdge;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") ctx.roundRect(bx, by, tw + padX * 2, bh, bh / 2);
+      else ctx.rect(bx, by, tw + padX * 2, bh);
+      ctx.fill();
+      ctx.globalAlpha = 0.92;
+      ctx.fillStyle = GRAPH.label;
+      ctx.fillText(text, bx + padX, by + bh / 2);
     }
     const hovered = hoverRef.current;
     if (hovered) {
+      ctx.globalAlpha = 0.9;
       ctx.strokeStyle = GRAPH.ring;
       ctx.lineWidth = 1.5 / k;
       ctx.beginPath();
-      ctx.arc(hovered.px ?? 0, hovered.py ?? 0, hovered.r + 4, 0, Math.PI * 2);
+      ctx.arc(hovered.px ?? 0, hovered.py ?? 0, hovered.r + 3.5 / k, 0, Math.PI * 2);
       ctx.stroke();
     }
+    ctx.globalAlpha = 1;
   };
 
   /** Fit by the layout's radius around its centroid, so the frame stays still while the graph rotates. */
@@ -193,8 +241,10 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
     }
     const cx = sx / nodes.length;
     const cy = sy / nodes.length;
-    let radius = 1;
-    for (const n of nodes) radius = Math.max(radius, Math.hypot((n.x ?? 0) - cx, (n.y ?? 0) - cy) + n.r);
+    // Fit the bulk of the network, not its single farthest straggler: the 97th percentile of the
+    // distances from the centroid (plus a margin) keeps the graph large in the panel.
+    const dists = nodes.map((n) => Math.hypot((n.x ?? 0) - cx, (n.y ?? 0) - cy) + n.r).sort((a, b) => a - b);
+    const radius = Math.max(1, (dists[Math.floor(dists.length * 0.97)] ?? dists[dists.length - 1] ?? 1) * 1.08);
     const k = Math.min(4, Math.max(0.05, (Math.min(w, h) - 32) / (2 * radius)));
     view.current = { k, x: -cx * k, y: -cy * k, cx, cy, auto: true };
   }
@@ -381,23 +431,28 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
 
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
-      <div className="relative min-w-0 overflow-hidden rounded-[20px] bg-[#1c2a4d] shadow-[0_18px_40px_-20px_rgb(28_42_77/0.9)]" ref={wrapRef}>
+      <div className="min-w-0">
+      <div
+        className="relative overflow-hidden rounded-[22px] bg-[#17223f] shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_0_0_1px_rgb(255_255_255/0.08),0_24px_48px_-24px_rgb(23_34_63/0.9)]"
+        ref={wrapRef}
+      >
         <canvas
           ref={canvasRef}
           role="img"
           aria-label={`Force-directed graph of ${data.summary.clusters} DBSCAN clusters with ${data.summary.near_links} links between nearby clusters and ${data.summary.anomalies_shown} anomalous profiles linked to their nearest cluster. A table version follows.`}
           className="block touch-none"
         />
-        <div className="absolute top-3 right-3 flex gap-1">
-          <Button aria-label={rotating ? "Pause rotation" : "Rotate graph"} aria-pressed={rotating} onClick={() => setRotating((r) => !r)}>
-            {rotating ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
-          </Button>
-          <Button aria-label="Zoom in" onClick={() => zoomAt(sizeRef.current.w / 2, sizeRef.current.h / 2, 1.4)}><Plus aria-hidden className="size-4" /></Button>
-          <Button aria-label="Zoom out" onClick={() => zoomAt(sizeRef.current.w / 2, sizeRef.current.h / 2, 1 / 1.4)}><Minus aria-hidden className="size-4" /></Button>
-          <Button aria-label="Fit graph to view" onClick={() => { view.current.auto = true; draw(); }}><Maximize2 aria-hidden className="size-4" /></Button>
+        <div className="absolute top-3 right-3 flex gap-1 rounded-full bg-white/[0.07] p-1 ring-1 ring-white/10">
+          <GraphButton label={rotating ? "Pause rotation" : "Rotate graph"} pressed={rotating} onClick={() => setRotating((r) => !r)}>
+            {rotating ? <Pause aria-hidden className="size-[15px]" /> : <Play aria-hidden className="size-[15px]" />}
+          </GraphButton>
+          <GraphButton label="Zoom in" onClick={() => zoomAt(sizeRef.current.w / 2, sizeRef.current.h / 2, 1.4)}><Plus aria-hidden className="size-[15px]" /></GraphButton>
+          <GraphButton label="Zoom out" onClick={() => zoomAt(sizeRef.current.w / 2, sizeRef.current.h / 2, 1 / 1.4)}><Minus aria-hidden className="size-[15px]" /></GraphButton>
+          <GraphButton label="Fit graph to view" onClick={() => { view.current.auto = true; draw(); }}><Maximize2 aria-hidden className="size-[15px]" /></GraphButton>
         </div>
         {hover ? <Tooltip node={hover.node} x={hover.x} y={hover.y} width={sizeRef.current.w} /> : null}
-        <Legend />
+      </div>
+      <Legend />
       </div>
       <aside className="space-y-3 text-[13px]">
         {selectedInfo ? (
@@ -433,7 +488,7 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
         ) : (
           <div className="rounded-[16px] bg-surface-2 p-3 text-label-2">
             Hover a node for details; rotation pauses while the pointer is over the graph. Click a cluster to highlight its connections,
-            or click a diamond to open that request's investigation. Scroll to zoom, drag to pan.
+            or click an anomaly dot to open that request's investigation. Scroll to zoom, drag to pan.
           </div>
         )}
         <div className="grid grid-cols-2 gap-2">
@@ -451,20 +506,41 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
   );
 }
 
-function Legend() {
-  const item = "flex items-center gap-1.5";
+/** Small round control on the navy panel. */
+function GraphButton({ label, pressed, onClick, children }: { label: string; pressed?: boolean; onClick: () => void; children: ReactNode }) {
   return (
-    <ul className="pointer-events-none absolute bottom-2 left-2 flex max-w-[calc(100%-1rem)] flex-wrap gap-x-3 gap-y-1 rounded-full bg-[#0f1a33]/90 px-3 py-1.5 text-[11px] text-[#d1d1d6]">
-      <li className={item}><span aria-hidden className="size-2.5 rounded-full" style={{ background: GRAPH.hub }} />Cluster (size = core samples)</li>
-      <li className={item}><span aria-hidden className="size-1.5 rounded-full" style={{ background: GRAPH.core }} />Core sample</li>
-      <li className={item}><span aria-hidden className="h-px w-4" style={{ background: GRAPH.edge }} />Link between nearby clusters</li>
+    <button
+      type="button"
+      aria-label={label}
+      aria-pressed={pressed}
+      onClick={onClick}
+      className="grid size-8 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-white"
+    >
+      {children}
+    </button>
+  );
+}
+
+/** Legend below the panel, on the light card, in the app's chip style. */
+function Legend() {
+  const item = "flex items-center gap-2";
+  return (
+    <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 px-1 text-[12px] text-label-2">
       <li className={item}>
-        <span aria-hidden className="flex gap-0.5">
-          {Object.values(DECISION_COLOR).map((c) => <span key={c} className="size-2 rotate-45" style={{ background: c }} />)}
+        <span aria-hidden className="size-3 rounded-full bg-gradient-to-br from-[#c4d3f8] to-[#7f98dc]" />
+        Cluster (size = core samples)
+      </li>
+      <li className={item}><span aria-hidden className="size-1.5 rounded-full bg-navy/35" />Core sample</li>
+      <li className={item}><span aria-hidden className="h-px w-4 bg-navy/40" />Link between nearby clusters</li>
+      <li className={item}><span aria-hidden className="w-4 border-t border-dashed border-navy/40" />Nearest-cluster link</li>
+      <li className={item}>
+        <span aria-hidden className="flex gap-1">
+          {Object.entries(DECISION_COLOR).map(([name, c]) => (
+            <span key={name} className="size-2.5 rounded-full ring-1 ring-navy/20" style={{ background: c }} />
+          ))}
         </span>
         Anomaly: permitted · verify · preventive block · evidence
       </li>
-      <li className={item}><span aria-hidden className="w-4 border-t border-dashed" style={{ borderColor: GRAPH.edge }} />Anomaly or nearest-cluster link</li>
     </ul>
   );
 }
