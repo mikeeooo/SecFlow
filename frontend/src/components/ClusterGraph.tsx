@@ -292,7 +292,9 @@ export function ClusterGraph({ data, showCores }: { data: GraphData; showCores: 
     if (!wrap || !canvas || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(() => {
       const w = wrap.clientWidth;
-      const h = Math.max(380, Math.min(680, Math.round(w * 0.62)));
+      // Height follows the window on wide screens (not the panel width), so opening the sidebar,
+      // which narrows the panel, never changes the graph's height or moves what sits below it.
+      const h = w < 640 ? Math.max(320, Math.round(w * 0.9)) : Math.max(420, Math.min(640, Math.round(window.innerHeight * 0.62)));
       sizeRef.current = { w, h };
       const dpr = window.devicePixelRatio || 1;
       canvas.width = w * dpr;

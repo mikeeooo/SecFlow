@@ -174,7 +174,7 @@ export function SimulatorPage() {
   return (
     <>
       <PageHeader title="Payment Simulator" subtitle="Compose an MIA Plăți Instant payment (MDL) and see the real assessment. Results are simulated and recorded in server memory; no money moves." />
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] xl:grid-cols-[560px_minmax(0,1fr)]">
         <Card>
           <CardHeader title="Request" subtitle="Presets fill the form from the sender's observed history. The decision always comes from the server." />
           <div className="flex flex-wrap gap-2 px-5 pb-4">

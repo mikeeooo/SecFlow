@@ -33,7 +33,7 @@ export function InvestigationPage() {
         subtitle={`${formatMoney(a.amount)} · ${formatDateTime(a.event_time)} · ${a.request_id} · ${a.origin === "simulation" ? "simulated request" : "test-period history"}`}
       />
       <DecisionPanel a={a} />
-      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0 space-y-5">
           <Card className="p-5">
             <RiskComposition details={a.component_details} total={a.risk_score} verify={a.thresholds.verify} block={a.thresholds.block} segment={a.thresholds.segment} />

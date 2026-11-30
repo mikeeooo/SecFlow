@@ -167,7 +167,7 @@ export function OverviewPage() {
                 </span>
                 <ChevronRight aria-hidden className="size-3.5 shrink-0" />
               </Link>
-              <div className="mt-auto pt-8">
+              <div className="pt-8">
               <p className="mb-4 text-[14px] text-navy">Quick actions</p>
               <div className="grid grid-cols-4 gap-2">
                 <QuickAction to="/simulator" label="Simulate"><FlaskConical aria-hidden className="size-5" strokeWidth={1.7} /></QuickAction>

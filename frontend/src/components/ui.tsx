@@ -19,24 +19,24 @@ export function Card({
 
 export function CardHeader({ title, subtitle, action }: { title: string; subtitle?: ReactNode; action?: ReactNode }) {
   return (
-    <header className="flex flex-wrap items-start justify-between gap-3 px-6 pt-5 pb-3">
-      <div className="min-w-0">
+    <header className="flex flex-wrap items-start justify-between gap-3 px-6 pt-5 pb-3 lg:flex-nowrap">
+      <div className="min-w-0 lg:flex-1">
         <h2 className="text-[17px] font-normal tracking-[-0.01em] text-navy">{title}</h2>
         {subtitle ? <p className="mt-0.5 text-[13px] text-label-2">{subtitle}</p> : null}
       </div>
-      {action}
+      {action ? <div className="lg:shrink-0">{action}</div> : null}
     </header>
   );
 }
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: ReactNode; action?: ReactNode }) {
   return (
-    <div data-page-header className="mb-7 flex flex-wrap items-end justify-between gap-4">
-      <div className="min-w-0">
+    <div data-page-header className="mb-7 flex flex-wrap items-end justify-between gap-4 lg:flex-nowrap">
+      <div className="min-w-0 lg:flex-1">
         <h1 className="font-display text-[32px] leading-[1.05] font-light tracking-[-0.03em] text-navy sm:text-[40px]">{title}</h1>
         {subtitle ? <p className="mt-2 max-w-3xl text-[15px] text-label-2">{subtitle}</p> : null}
       </div>
-      {action}
+      {action ? <div className="lg:shrink-0">{action}</div> : null}
     </div>
   );
 }

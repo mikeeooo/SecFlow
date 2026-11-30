@@ -22,7 +22,7 @@ export function AccountDetailPage() {
           <PageHeader title={account.display_name} subtitle={`${account.account_id} · ${humanize(account.account_type)} account · ${account.home_country} · opened ${formatDateTime(account.created_at)}`} />
         </div>
       </div>
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 lg:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_380px]">
         <Card className="lg:col-span-2">
           <CardHeader title="Behaviour profile" subtitle="Observed from assessed payment requests and sign-ins" />
           <div className="px-5 pb-4">

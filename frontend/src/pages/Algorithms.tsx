@@ -15,12 +15,13 @@ function Table({ head, rows, caption }: { head: string[]; rows: ReactNode[][]; c
       <table className={cx("tabular w-full text-left text-[13px]", head.length > 3 && "min-w-[520px]")}>
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead className="text-[12px] text-label-2">
-          <tr>{head.map((h, i) => <th key={h} className={i ? "py-2 pr-3 text-right font-medium" : "py-2 pr-3 font-medium"}>{h}</th>)}</tr>
+          <tr>{head.map((h, i) => <th key={h} className={i ? "py-2 pr-3 text-right font-medium whitespace-nowrap" : "py-2 pr-3 font-medium whitespace-nowrap"}>{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((row, r) => (
             <tr key={r} className="border-t border-separator">
-              {row.map((cell, i) => <td key={i} className={i ? "py-2 pr-3 text-right" : "py-2 pr-3"}>{cell}</td>)}
+              {/* one line per row: a narrower panel scrolls sideways instead of growing taller */}
+              {row.map((cell, i) => <td key={i} className={i ? "py-2 pr-3 text-right whitespace-nowrap" : "py-2 pr-3 whitespace-nowrap"}>{cell}</td>)}
             </tr>
           ))}
         </tbody>
@@ -65,13 +66,13 @@ function ClusterGraphView() {
   const { data, error, isPending, isFetching, refetch } = useClusterGraph(Number(anomalies));
   return (
     <Card className="p-4 sm:p-5">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3 lg:flex-nowrap">
+        <div className="min-w-0 lg:flex-1">
           <h2 className="text-[17px] font-normal text-navy">DBSCAN account-context clusters</h2>
           <p className="text-[13px] text-label-2">How the frozen training clusters connect, and which recorded profiles fall outside all of them.</p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-[13px]">
+        <div className="flex flex-wrap items-center gap-3 lg:shrink-0 lg:flex-nowrap">
+          <label className="flex items-center gap-2 text-[13px] whitespace-nowrap">
             <input type="checkbox" className="size-4 accent-[var(--sf-accent)]" checked={showCores} onChange={(e) => setShowCores(e.target.checked)} />
             Show core samples
           </label>

@@ -23,7 +23,7 @@ export function StreamControls({ compact = false, status: external }: { compact?
   const failure = stop.error ?? start.error ?? mode.error;
   return (
     <div className="flex flex-col items-start gap-2 sm:items-end">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
         <span className="glass-pill inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[13px] font-medium text-navy">
           <span aria-hidden className={cx("size-2 rounded-full", running ? "bg-permit" : "bg-label-2")} />
           {status ? (running ? "Stream running" : "Stream stopped") : "Stream status unknown"}

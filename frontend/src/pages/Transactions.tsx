@@ -33,7 +33,7 @@ export function TransactionsPage() {
     <>
       <PageHeader title="Transactions" subtitle="Every assessed payment request: the test-period history (storage/test.json) plus this session's simulations." />
       <Card className="mb-5 space-y-4 p-5">
-        <div className="flex flex-wrap items-end gap-3">
+        <div className="flex flex-wrap items-end gap-3 lg:flex-nowrap [&>*:not(:first-child)]:shrink-0">
           <div className="min-w-[240px] flex-1">
             <Field label="Search" htmlFor="tx-search">
               <input

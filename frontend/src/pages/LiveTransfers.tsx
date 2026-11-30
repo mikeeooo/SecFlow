@@ -42,7 +42,7 @@ export function LiveTransfersPage() {
           <span>Live updates are unavailable ({errorMessage(feed.error)}). Retrying automatically; Stop and Start still work.</span>
         </div>
       ) : null}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_420px]">
         <Card>
           <CardHeader title="Incoming assessments" subtitle={`${feed.items.length} shown, newest first`} />
           {!feed.loaded ? <LoadingState rows={6} /> : feed.items.length === 0 ? (

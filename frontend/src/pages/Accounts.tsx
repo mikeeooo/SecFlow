@@ -50,7 +50,7 @@ export function AccountsPage() {
           <Stat label="With activity" value={formatInt(data.active)} hint="Sent at least one request" />
         </Card>
       ) : null}
-      <Card className="mb-5 flex flex-wrap items-end gap-3 p-5">
+      <Card className="mb-5 flex flex-wrap items-end gap-3 p-5 lg:flex-nowrap [&>*:not(:first-child)]:shrink-0">
         <form className="min-w-[240px] flex-1" onSubmit={(e) => { e.preventDefault(); set("q", draft.trim()); }} role="search">
           <Field label="Search accounts" htmlFor="acct-search">
             <input id="acct-search" type="search" className={inputClass} placeholder="Name or account ID" value={draft}

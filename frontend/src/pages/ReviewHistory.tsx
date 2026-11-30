@@ -43,7 +43,7 @@ export function ReviewHistoryPage() {
           <Stat label="Storage" value={data.persisted ? "Saved" : "Memory"} hint={data.persisted ? "Survives a restart" : data.storage_note ?? "Not persisted"} tone={data.persisted ? undefined : "verify"} />
         </Card>
       ) : null}
-      <Card className="mb-5 flex flex-wrap items-end gap-3 p-5">
+      <Card className="mb-5 flex flex-wrap items-end gap-3 p-5 lg:flex-nowrap [&>*:not(:first-child)]:shrink-0">
         <form className="min-w-[240px] flex-1" onSubmit={(e) => { e.preventDefault(); set("q", draft.trim()); }} role="search">
           <Field label="Search history" htmlFor="history-search">
             <input id="history-search" type="search" className={inputClass} placeholder="Name, account, request ID, reviewer or reason" value={draft}

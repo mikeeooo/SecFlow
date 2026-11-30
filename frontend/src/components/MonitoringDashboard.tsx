@@ -46,7 +46,7 @@ export function MonitoringDashboard() {
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 lg:flex-nowrap">
         <p className="flex items-center gap-1.5 text-[13px] text-label-2">
           <Clock aria-hidden className="size-4" />
           {data ? `${x(data.range.from)} – ${x(data.range.to)} · ${data.label}` : "Loading range…"}
