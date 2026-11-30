@@ -162,7 +162,7 @@ export function SimulatorPage() {
             {presets.map((p) => (
               <button key={p.id} type="button" disabled={!sender || p.disabled}
                 onClick={() => change(p.apply())}
-                className="min-h-11 rounded-[10px] bg-surface-2 px-3 py-1.5 text-left hover:bg-surface-3 disabled:cursor-not-allowed disabled:opacity-50">
+                className="min-h-11 rounded-[16px] bg-surface-2 px-3 py-1.5 text-left hover:bg-surface-3 disabled:cursor-not-allowed disabled:opacity-50">
                 <span className="block text-[14px] font-semibold">{p.label}</span>
                 <span className="block text-[12px] text-label-2">{p.hint}</span>
               </button>
@@ -233,10 +233,10 @@ export function SimulatorPage() {
                 </div>
               </Field>
             </div>
-            {errors.form ? <p role="alert" className="text-[13px] text-block">{errors.form}</p> : null}
+            {errors.form ? <p role="alert" className="text-[13px] text-block-ink">{errors.form}</p> : null}
             {simulate.error && !errors.form ? (
-              <div role="alert" className="flex flex-wrap items-center gap-3 rounded-[10px] bg-block-soft p-3 text-[14px]">
-                <span className="flex-1 text-block">{errorMessage(simulate.error)}</span>
+              <div role="alert" className="flex flex-wrap items-center gap-3 rounded-[16px] bg-block-soft p-3 text-[14px]">
+                <span className="flex-1 text-block-ink">{errorMessage(simulate.error)}</span>
                 {failedAttempt ? <Button type="submit"><RotateCw aria-hidden className="size-4" /> Retry same request</Button> : null}
               </div>
             ) : null}
@@ -251,7 +251,7 @@ export function SimulatorPage() {
         <div aria-live="polite">
           {result ? <ResultCard result={result} /> : (
             <Card className="p-6">
-              <h2 className="text-[17px] font-semibold">Assessment</h2>
+              <h2 className="text-[17px] font-normal text-navy">Assessment</h2>
               <p className="mt-2 text-[14px] text-label-2">
                 Submit a request to see its anomaly-risk index, the four model and rule components, the corroborating signals,
                 and whether the action came from the risk policy or from confirmed security evidence.
@@ -289,10 +289,10 @@ function ResultCard({ result }: { result: AssessmentDetail }) {
         </div>
       ) : null}
       <div className="flex flex-wrap gap-2 border-t border-separator p-5">
-        <Link to={`/investigations/${encodeURIComponent(result.request_id)}`} className="inline-flex min-h-9 items-center gap-1 rounded-[10px] bg-accent-strong px-3.5 font-medium text-white hover:brightness-110">
+        <Link to={`/investigations/${encodeURIComponent(result.request_id)}`} className="inline-flex min-h-10 items-center gap-1 rounded-full bg-navy px-4.5 font-medium text-white shadow-[0_8px_20px_-10px_rgb(39_59_105/0.8)] hover:bg-navy-800">
           Open investigation <ArrowRight aria-hidden className="size-4" />
         </Link>
-        <Link to="/live" className="inline-flex min-h-9 items-center rounded-[10px] px-3.5 font-medium text-accent hover:bg-accent-soft">See it in Live Transfers</Link>
+        <Link to="/live" className="inline-flex min-h-10 items-center rounded-full px-4 font-medium text-navy hover:bg-white/60">See it in Live Transfers</Link>
       </div>
       <p className="border-t border-separator px-5 py-3 text-[12px] text-label-2">Simulated assessment recorded in server memory. No funds moved.</p>
     </Card>

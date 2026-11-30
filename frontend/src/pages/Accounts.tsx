@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useAccounts } from "../api/hooks";
 import type { AccountSummary, Decision, DecisionLabel } from "../api/types";
+import { Avatar } from "../components/AssessmentRow";
 import { DecisionBadge } from "../components/DecisionBadge";
 import { EmptyState, ErrorState, LoadingState } from "../components/States";
 import { Card, Chip, Field, PageHeader, Segmented, Stat, inputClass } from "../components/ui";
@@ -72,14 +73,17 @@ export function AccountsPage() {
             <ul>
               {items.map((a) => (
                 <li key={a.account_id} className="border-b border-separator last:border-0">
-                  <Link to={`/accounts/${a.account_id}`} className="grid grid-cols-[1fr_auto] items-center gap-3 px-5 py-3 hover:bg-surface-2 sm:grid-cols-[minmax(0,1fr)_150px_150px_auto]">
-                    <div className="min-w-0">
+                  <Link to={`/accounts/${a.account_id}`} className="grid grid-cols-[1fr_auto] items-center gap-3 px-6 py-3 transition-colors hover:bg-white/50 sm:grid-cols-[minmax(0,1fr)_150px_150px_auto]">
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <Avatar name={a.display_name} />
+                      <div className="min-w-0">
                       <p className="truncate text-[15px] font-medium">{a.display_name}</p>
                       <p className="text-[12px] text-label-2">{a.account_id} · {a.account_type} · {a.home_country}</p>
                     </div>
+                    </div>
                     <div className="tabular hidden text-[13px] text-label-2 sm:block">
                       {formatInt(a.requests)} requests<br />{formatInt(a.flagged)} flagged
-                      {a.rejected ? <> · <span className="text-block">{formatInt(a.rejected)} rejected</span></> : null}
+                      {a.rejected ? <> · <span className="text-block-ink">{formatInt(a.rejected)} rejected</span></> : null}
                     </div>
                     <div className="hidden text-[12px] text-label-2 sm:block">{a.last_activity ? formatDateTime(a.last_activity) : "No activity"}</div>
                     <div className="flex items-center gap-1">

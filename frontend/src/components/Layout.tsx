@@ -26,18 +26,21 @@ export const NAV = [
 
 function Wordmark() {
   return (
-    <div className="flex items-center gap-2.5">
-      <span aria-hidden className="grid size-8 place-items-center rounded-[9px] bg-accent-strong text-white">
-        <Activity className="size-[18px]" strokeWidth={2.4} />
+    <div className="flex items-center gap-3">
+      <span
+        aria-hidden
+        className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-[#4a6494] via-navy to-[#1b2a4f] text-white shadow-[0_0_0_3px_rgb(255_255_255/0.85),0_10px_22px_-8px_rgb(39_59_105/0.75)]"
+      >
+        <Activity className="size-5" strokeWidth={2.2} />
       </span>
-      <span className="font-display text-[19px] font-bold tracking-[-0.02em]">SecFlow</span>
+      <span className="font-display text-[25px] font-light tracking-[-0.03em] text-navy">SecFlow</span>
     </div>
   );
 }
 
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <ul className="space-y-0.5">
+    <ul className="space-y-1.5">
       {NAV.map(({ to, label, Icon, end }) => (
         <li key={to}>
           <NavLink
@@ -46,13 +49,27 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             className={({ isActive }) =>
               cx(
-                "flex min-h-10 items-center gap-3 rounded-[10px] px-3 text-[15px] font-medium transition-colors",
-                isActive ? "bg-accent-soft text-accent" : "text-label hover:bg-surface-2",
+                "group flex min-h-12 items-center gap-3 rounded-full py-1.5 pr-4 pl-1.5 text-[15px] transition-colors",
+                isActive
+                  ? "bg-white/75 font-medium text-navy shadow-[0_0_0_1px_rgb(255_255_255/0.9),0_8px_20px_-12px_rgb(39_59_105/0.45)]"
+                  : "text-label-2 hover:bg-white/45 hover:text-navy",
               )
             }
           >
-            <Icon aria-hidden className="size-[18px]" strokeWidth={2} />
-            {label}
+            {({ isActive }) => (
+              <>
+                <span
+                  aria-hidden
+                  className={cx(
+                    "grid size-9 shrink-0 place-items-center rounded-full transition-colors",
+                    isActive ? "bg-navy text-white shadow-[0_6px_14px_-6px_rgb(39_59_105/0.8)]" : "glass-pill text-navy",
+                  )}
+                >
+                  <Icon className="size-[17px]" strokeWidth={1.9} />
+                </span>
+                {label}
+              </>
+            )}
           </NavLink>
         </li>
       ))}
@@ -75,27 +92,32 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [open]);
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[248px_1fr]">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[272px_1fr] lg:gap-2 lg:p-4">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
         Skip to content
       </a>
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-separator bg-surface px-3 py-5 lg:flex">
-        <div className="px-3 pb-6">
+      <aside className="glass sticky top-4 hidden h-[calc(100dvh-2rem)] flex-col rounded-[30px] px-4 py-6 lg:flex">
+        <div className="px-2 pb-8">
           <Wordmark />
         </div>
         <nav aria-label="Main">
           <NavItems />
         </nav>
+        <p className="mt-auto rounded-[18px] bg-white/45 px-4 py-3 text-[12px] leading-snug text-label-2 shadow-[0_0_0_1px_rgb(255_255_255/0.8)]">
+          Simulated payments only.
+          <br />
+          No real funds move.
+        </p>
       </aside>
 
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-separator bg-surface/90 px-4 py-2.5 backdrop-blur-xl lg:hidden">
+      <header className="glass sticky top-0 z-30 flex items-center justify-between rounded-b-[22px] px-4 py-2.5 lg:hidden">
         <Wordmark />
         <button
           type="button"
           aria-label="Open navigation"
           aria-expanded={open}
           onClick={() => setOpen(true)}
-          className="grid size-11 place-items-center rounded-[10px] hover:bg-surface-2"
+          className="glass-pill grid size-11 place-items-center rounded-full text-navy"
         >
           <Menu aria-hidden className="size-6" />
         </button>
@@ -103,11 +125,11 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {open ? (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-          <button type="button" aria-label="Close navigation" className="absolute inset-0 bg-black/30" onClick={() => setOpen(false)} />
-          <nav aria-label="Main" className="absolute inset-x-0 top-0 rounded-b-[18px] bg-surface px-3 pt-3 pb-5 shadow-xl">
+          <button type="button" aria-label="Close navigation" className="absolute inset-0 bg-[#1c2a4a]/25 backdrop-blur-[2px]" onClick={() => setOpen(false)} />
+          <nav aria-label="Main" className="absolute inset-x-0 top-0 rounded-b-[26px] bg-surface-solid/95 px-3 pt-3 pb-5 shadow-xl backdrop-blur-2xl">
             <div className="mb-3 flex items-center justify-between px-1">
               <Wordmark />
-              <button ref={closeRef} type="button" aria-label="Close navigation" onClick={() => setOpen(false)} className="grid size-11 place-items-center rounded-[10px] hover:bg-surface-2">
+              <button ref={closeRef} type="button" aria-label="Close navigation" onClick={() => setOpen(false)} className="glass-pill grid size-11 place-items-center rounded-full text-navy">
                 <X aria-hidden className="size-6" />
               </button>
             </div>
@@ -116,7 +138,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       ) : null}
 
-      <main id="main" className="min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
+      <main id="main" className="min-w-0 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
         <div className="mx-auto max-w-[1240px]">{children}</div>
       </main>
     </div>

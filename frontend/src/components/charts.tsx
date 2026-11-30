@@ -87,7 +87,7 @@ export function ColumnChart({
         {active ? (
           <div
             role="status"
-            className="pointer-events-none absolute -top-2 z-10 min-w-36 -translate-x-1/2 rounded-[10px] bg-surface px-3 py-2 text-[12px] shadow-lg ring-1 ring-separator"
+            className="pointer-events-none absolute -top-2 z-10 min-w-36 -translate-x-1/2 rounded-[14px] bg-surface-solid/95 px-3 py-2 text-[12px] backdrop-blur-xl shadow-lg ring-1 ring-separator"
             style={{ left: `${((hover! + 0.5) / columns.length) * 100}%` }}
           >
             <div className="font-semibold">{active.label}</div>
@@ -189,7 +189,7 @@ export function LineChart({
         {active ? (
           <div
             role="status"
-            className="pointer-events-none absolute -top-2 z-10 -translate-x-1/2 rounded-[10px] bg-surface px-3 py-2 text-[12px] whitespace-nowrap shadow-lg ring-1 ring-separator"
+            className="pointer-events-none absolute -top-2 z-10 -translate-x-1/2 rounded-[14px] bg-surface-solid/95 px-3 py-2 text-[12px] backdrop-blur-xl whitespace-nowrap shadow-lg ring-1 ring-separator"
             style={{ left: `${(hover! / n) * 100}%` }}
           >
             <div className="font-semibold">{active.label}</div>
@@ -226,7 +226,7 @@ export function ShareBar({ parts }: { parts: { key: string; label: string; value
               <span aria-hidden className={cx("mt-0.5 size-2.5 shrink-0 rounded-sm", p.swatch)} />
               <span>{p.label}</span>
             </div>
-            <div className="tabular font-semibold">
+            <div className="tabular font-medium text-navy">
               {p.value.toLocaleString("en-IE")} <span className="font-normal text-label-2">· {((p.value / total) * 100).toFixed(1)}%</span>
             </div>
           </li>

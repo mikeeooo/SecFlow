@@ -5,9 +5,9 @@ import { cx } from "./ui";
 
 export function Panel({ title, children, info, className }: { title: string; children: ReactNode; info?: ReactNode; className?: string }) {
   return (
-    <section className={cx("flex min-w-0 flex-col rounded-[10px] bg-surface shadow-[0_0_0_1px_var(--sf-separator)]", className)}>
+    <section className={cx("glass flex min-w-0 flex-col rounded-[22px]", className)}>
       <header className="flex items-center justify-between gap-2 px-4 pt-3 pb-1">
-        <h3 className="truncate text-[14px] font-semibold">{title}</h3>
+        <h3 className="truncate text-[14px] font-normal text-navy">{title}</h3>
         {info ? <span className="shrink-0 text-[12px] text-label-2">{info}</span> : null}
       </header>
       <div className="min-h-0 flex-1 px-4 pb-3">{children}</div>
@@ -143,7 +143,7 @@ export function TimeSeries({
         {active ? (
           <div
             role="status"
-            className="pointer-events-none absolute top-0 z-10 min-w-40 rounded-[8px] bg-surface px-3 py-2 text-[12px] shadow-lg ring-1 ring-separator"
+            className="pointer-events-none absolute top-0 z-10 min-w-40 rounded-[14px] bg-surface-solid/95 px-3 py-2 text-[12px] backdrop-blur-xl shadow-lg ring-1 ring-separator"
             style={hover! > n / 2 ? { right: `${100 - x(hover!)}%` } : { left: `calc(${x(hover!)}% + 2.5rem)` }}
           >
             <div className="mb-1 font-semibold">{xFormat(active.t)}</div>
@@ -260,7 +260,7 @@ export function Stat({ value, color, spark, caption }: { value: string; color: s
         <path d={`${line}L100,100L0,100Z`} fill={color} fillOpacity="0.14" />
         <path d={line} fill="none" stroke={color} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
       </svg>
-      <div className="tabular relative text-center font-display text-[34px] leading-none font-semibold" style={{ color }}>{value}</div>
+      <div className="tabular relative text-center font-display text-[34px] leading-none font-light tracking-[-0.03em]" style={{ color }}>{value}</div>
       {caption ? <p className="relative mt-1 text-center text-[11px] text-label-2">{caption}</p> : null}
     </div>
   );

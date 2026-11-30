@@ -6,13 +6,13 @@ import { MonitoringDashboard } from "../components/MonitoringDashboard";
 import type { Report } from "../api/types";
 import { ColumnChart } from "../components/charts";
 import { ErrorState, LoadingState } from "../components/States";
-import { Card, CardHeader, Chip, KeyValue, PageHeader, Segmented, Stat } from "../components/ui";
+import { Card, CardHeader, Chip, KeyValue, PageHeader, Segmented, Stat, cx } from "../components/ui";
 import { FAMILY_TEXT, formatDay, formatInt, formatPercent, humanize } from "../lib/format";
 
 function Table({ head, rows, caption }: { head: string[]; rows: ReactNode[][]; caption?: string }) {
   return (
     <div className="overflow-x-auto">
-      <table className="tabular w-full min-w-[520px] text-left text-[13px]">
+      <table className={cx("tabular w-full text-left text-[13px]", head.length > 3 && "min-w-[520px]")}>
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead className="text-[12px] text-label-2">
           <tr>{head.map((h, i) => <th key={h} className={i ? "py-2 pr-3 text-right font-medium" : "py-2 pr-3 font-medium"}>{h}</th>)}</tr>
@@ -67,7 +67,7 @@ function ClusterGraphView() {
     <Card className="p-4 sm:p-5">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-[17px] font-semibold">DBSCAN account-context clusters</h2>
+          <h2 className="text-[17px] font-normal text-navy">DBSCAN account-context clusters</h2>
           <p className="text-[13px] text-label-2">How the frozen training clusters connect, and which recorded profiles fall outside all of them.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -120,8 +120,8 @@ function ModelsAndEvaluation() {
   return (
     <>
       <Card className="mb-5 p-5">
-        <h2 className="text-[17px] font-semibold">How the anomaly-risk index is built</h2>
-        <p className="tabular mt-3 rounded-[10px] bg-surface-2 p-3 font-mono text-[13px] break-words">
+        <h2 className="text-[17px] font-normal text-navy">How the anomaly-risk index is built</h2>
+        <p className="tabular mt-3 rounded-[16px] bg-surface-2 p-3 font-mono text-[13px] break-words">
           risk = 100 × ({policy.weights.isolation_forest} × IF + {policy.weights.lof} × LOF + {policy.weights.dbscan} × DBSCAN + {policy.weights.rules} × rules)
         </p>
         <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -196,7 +196,7 @@ function ModelsAndEvaluation() {
           </Card>
         </div>
       ) : (
-        <Card className="mt-5 p-5"><p className="text-block">Model bundle unavailable: {a.model_error}</p></Card>
+        <Card className="mt-5 p-5"><p className="text-block-ink">Model bundle unavailable: {a.model_error}</p></Card>
       )}
 
       {a.training ? (
@@ -257,7 +257,7 @@ function EvaluationSection({ query }: { query: ReturnType<typeof useEvaluation> 
     `${b.confusion_matrix.true_positive} / ${b.confusion_matrix.false_positive} / ${b.confusion_matrix.false_negative} / ${b.confusion_matrix.true_negative}`];
   return (
     <section className="mt-8" aria-labelledby="eval-title">
-      <h2 id="eval-title" className="font-display text-[24px] font-bold tracking-[-0.02em]">Evaluation on the final test period</h2>
+      <h2 id="eval-title" className="font-display text-[26px] font-light tracking-[-0.03em] text-navy">Evaluation on the final test period</h2>
       <p className="mt-1 max-w-3xl text-[14px] text-label-2">{e.scope}</p>
       <Card className="mt-4 grid grid-cols-2 gap-6 p-5 md:grid-cols-4">
         <Stat label="Fraud flagged (Verify or Block)" value={formatPercent(full.verify_or_block.recall)} hint={`${e.test_fraud} fraud among ${formatInt(e.test_requests)} requests`} />
